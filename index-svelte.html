@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head><meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <!--
+      NO SITE-WIDE MARKETING METADATA. Removed 2026-09-10.
+
+      What stood here was a `title`, a `description`, a `keywords` list and a
+      full og:/twitter: set that all named "Anymatix Beta 8.1 - The Most
+      Beautiful Way to Create AI Art" and advertised Wan Animate, Qwen Image
+      Edit and voice cloning. Because this block sat BEFORE the head
+      placeholder below, it won: `build/product.html` shipped two `og:title`
+      tags and a scraper takes the first, so the redesigned front page was
+      being shared under the previous era's headline. Measured before the
+      removal: `grep -o 'og:[a-z]*' build/product.html` -> 2 og:title,
+      2 og:description, 2 og:type.
+
+      (Do not write the head placeholder's own name in this comment. It is
+      substituted inside HTML comments too, and the stylesheet links land in
+      the middle of the sentence — which is how this paragraph was first
+      written, and how it was caught.)
+
+      A page's metadata is now the page's own, in its `<svelte:head>`, where it
+      can say what THAT page is. /download and /wow/5 carry a complete set;
+      /product carries title, description and og text but no og:image, and
+      /beta carries title and description only — so those two now share without
+      a picture rather than with the wrong one. An og:image of their own is a
+      small edit on each of those pages and belongs to whoever owns them. A
+      page with no description is better than every page sharing one that is
+      false, so nothing generic replaces this.
+    -->
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1e293b" />
+
+    
+		<link href="./_app/immutable/assets/0.HcLQNOwi.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ui.c6i8ireL.css" rel="stylesheet">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.DnBbXiZ3.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CjbWSpdE.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.2KCdJRcr.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/0.CIZcJAyu.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DKo_gd9K.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DX-3YOQD.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DoitNBrZ.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/3.Cs8ysPrY.js"><!--[--><!--[!--><!--]--><!--]--><!--[--><!--]--><title>Anymatix</title>
+
+    <!--
+      No Meta Pixel here, and that is deliberate: it loads only after the
+      visitor accepts cookies — see src/lib/metaPixel.ts, called from
+      CookieBanner.svelte. The inline loader and its <noscript> beacon that
+      stood here contacted Meta on every page load, before any consent.
+    -->
+  </head>
+
+  <body data-sveltekit-preload-data="hover" data-theme="crimson">
+    <div style="display: contents"><!--[--><!--[--><!----><!----> <div id="appShell" class="w-full h-full flex flex-col overflow-hidden " data-testid="app-shell"><!--[!--><!--]--> <div class="flex-auto w-full h-full flex overflow-hidden"><!--[!--><!--]--> <div style="scrollbar-gutter: auto;" id="page" class=" flex-1 overflow-x-hidden flex flex-col"><!--[!--><!--]--> <main id="page-content" class="flex-auto "><!----><!----><!--[!--><!----><a href="/" data-sveltekit-reload="">Anymatix</a><!----><!--]--><!----><!----></main> <!--[!--><!--]--></div> <!--[!--><!--]--></div> <!--[!--><!--]--></div><!----><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1lbp1fg = {
+						base: new URL(".", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.DnBbXiZ3.js"),
+						import("./_app/immutable/entry/app.2KCdJRcr.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

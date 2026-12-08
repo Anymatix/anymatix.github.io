@@ -1,0 +1,1 @@
+const a={name:"Pagina 46 Italia S.r.l. unipersonale",seat:"Lucca (LU), Italy",registeredAddress:"Via Carlo Lorenzini 106, San Vito",vatNumber:"IT02579350469",supportEmail:"info.anymatix@gmail.com",privacyEmail:"info.anymatix@gmail.com",authorCredit:"Author: Vincenzo Ciancia — produced and distributed by Pagina 46 Italia S.r.l. unipersonale"};export{a as S};
