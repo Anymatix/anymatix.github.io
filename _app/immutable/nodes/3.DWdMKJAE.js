@@ -1,1 +1,0 @@
-import{t as a,D as t,k as s,$ as e}from"../chunks/C_AY84p0.js";var n=a('<a href="/" data-sveltekit-reload="">Anymatix</a>');function o(a){var o=n();t((a=>{e.title="Anymatix"})),s(a,o)}export{o as component};

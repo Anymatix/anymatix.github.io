@@ -1,1 +1,0 @@
-import{p as e}from"../chunks/C_AY84p0.js";import"../chunks/J3bUF51a.js";import"../chunks/C8Cyk3d4.js";const o=Object.freeze(Object.defineProperty({__proto__:null,prerender:!1},Symbol.toStringTag,{value:"Module"}));function r(o,r){throw e(r,!1),new Error("Users admin is only available in debug mode")}export{r as component,o as universal};
