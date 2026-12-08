@@ -1,0 +1,1 @@
+import{I as o,p as n}from"../chunks/C_AY84p0.js";import"../chunks/BtaA638a.js";import"../chunks/J3bUF51a.js";import"../chunks/C8Cyk3d4.js";function s(o,s){throw n(s,!1),new Error("Backoffice is only available in debug mode")}o(["change"]);export{s as component};
