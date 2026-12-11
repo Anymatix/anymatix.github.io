@@ -28,8 +28,8 @@
     if (q === '0') { localStorage.removeItem('anymatix.internal'); localStorage.removeItem('umami.disabled'); }
     internal = localStorage.getItem('anymatix.internal') === '1'; } catch (e) {}
   if (navigator.webdriver === true || internal || ['anymatix.com', 'www.anymatix.com'].indexOf(location.hostname) < 0) return;
-  var s = document.createElement('script'); s.defer = true; s.src = 'https://cloud.umami.is/script.js';
-  s.setAttribute('data-website-id', 'bc6e5c16-cb55-4842-956b-40c55086076c'); s.setAttribute('data-do-not-track', 'true');
+  var s = document.createElement('script'); s.defer = true; s.src = 'https://stats.anymatix.com/script.js';
+  s.setAttribute('data-website-id', 'a1c379bf-b971-4ff4-9614-ce905a74873b'); s.setAttribute('data-do-not-track', 'true');
   s.setAttribute('data-domains', 'anymatix.com,www.anymatix.com'); s.setAttribute('data-before-send', 'umamiOnlyUtm');
   document.head.appendChild(s);
 })();
