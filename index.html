@@ -423,8 +423,14 @@ a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2
   // autoplay starts it; play() only if it is still paused once it can play (an early play() gets aborted by the load)
   const go = () => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(e => finish('play ' + e.name)); } };
   v.addEventListener('canplay', go, { once: true }); v.load();
+  // A browser that refuses autoplay (Safari with its own rules) says so at once: ask right away instead of after the
+  // download, so the page is not left black for two seconds (owner, 2026-12-11). Any other refusal waits for canplay.
+  { const p = v.play(); if (p && p.catch) p.catch(e => { if (e.name === 'NotAllowedError') finish('play ' + e.name); }); }
   setTimeout(() => { if (!stage && v.currentTime === 0) finish('stalled'); }, 3000);
-  for (const e of ['click', 'wheel', 'touchstart', 'keydown']) addEventListener(e, ev => ev.isTrusted && finish(e), { passive: true });
+  // Safari can hand a new page a keydown within its first 0.1 s (seen 2026-12-10/11, the key that opened it), which closed
+  // the intro unseen: a gesture skips only once the film has been playing for 0.3 s; before that the rules above decide.
+  for (const e of ['click', 'wheel', 'touchstart', 'keydown'])
+    addEventListener(e, ev => ev.isTrusted && !ev.repeat && began && performance.now() - began > 300 && finish(e), { passive: true });
   setTimeout(() => finish('timeout', true), 9000);      // never longer than this, whatever happens
 })();
 </script>
