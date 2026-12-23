@@ -815,6 +815,8 @@ function reveal(k) {
   if (P[seen][2] && seen != k) F[seen].pause()
   seen = k
   F[k].classList.add('on')
+  // the edges fade to nothing: the picture before must not show through them
+  setTimeout(() => { if (seen == k) F.forEach(f => f.classList.remove('gi')) }, 300)
   if (P[k][2]) { F[k].currentTime = 0; F[k].play().catch(() => {}) }
 }
 // the prompt is written first, then the picture comes
