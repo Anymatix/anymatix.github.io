@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../../favicon.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <!--
+      NO SITE-WIDE MARKETING METADATA. Removed 2026-09-10.
+
+      What stood here was a `title`, a `description`, a `keywords` list and a
+      full og:/twitter: set that all named "Anymatix Beta 8.1 - The Most
+      Beautiful Way to Create AI Art" and advertised Wan Animate, Qwen Image
+      Edit and voice cloning. Because this block sat BEFORE the head
+      placeholder below, it won: `build/product.html` shipped two `og:title`
+      tags and a scraper takes the first, so the redesigned front page was
+      being shared under the previous era's headline. Measured before the
+      removal: `grep -o 'og:[a-z]*' build/product.html` -> 2 og:title,
+      2 og:description, 2 og:type.
+
+      (Do not write the head placeholder's own name in this comment. It is
+      substituted inside HTML comments too, and the stylesheet links land in
+      the middle of the sentence — which is how this paragraph was first
+      written, and how it was caught.)
+
+      A page's metadata is now the page's own, in its `<svelte:head>`, where it
+      can say what THAT page is. /download and /wow/5 carry a complete set;
+      /product carries title, description and og text but no og:image, and
+      /beta carries title and description only — so those two now share without
+      a picture rather than with the wrong one. An og:image of their own is a
+      small edit on each of those pages and belongs to whoever owns them. A
+      page with no description is better than every page sharing one that is
+      false, so nothing generic replaces this.
+    -->
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1e293b" />
+
+    
+		<link href="../../_app/immutable/assets/0.HcLQNOwi.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/ui.c6i8ireL.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/14.rKskSnIN.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/TopBar.CXeQ6Dl-.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DTceVR8r.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/1h70Hmeg.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.Dc50v0Vm.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CJnnZAUh.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BXRFoqc0.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.CqUYomqx.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CCQmz7hn.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CI2BfEP9.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DoitNBrZ.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/14.CGHO2omc.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/B6qFS3w-.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bn8ufIaS.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CpAQlfwD.js"><!--[--><!--[!--><!--]--><!--]--><!--[--><meta name="description" content="AIアートを作る、いちばん美しい方法。全面的に作り直したインターフェース、強力な新しいワークフロー、100%ローカルでの生成。"> <meta property="og:title" content="Beta 8.1が登場！"> <meta property="og:description" content="AIアートを作る、いちばん美しい方法。全面的に作り直したインターフェース、強力な新しいワークフロー、100%ローカルでの生成。"> <!--[!--><!--]--> <meta property="og:type" content="article"> <meta property="og:url" content="https://www.anymatix.com/blog/beta-8-1-release-ja"> <link rel="canonical" href="https://www.anymatix.com/blog/beta-8-1-release-ja"> <!--[--><link rel="alternate" hreflang="en" href="https://www.anymatix.com/blog/beta-8-1-release"><link rel="alternate" hreflang="de" href="https://www.anymatix.com/blog/beta-8-1-release-de"><link rel="alternate" hreflang="fr" href="https://www.anymatix.com/blog/beta-8-1-release-fr"><link rel="alternate" hreflang="es" href="https://www.anymatix.com/blog/beta-8-1-release-es"><link rel="alternate" hreflang="it" href="https://www.anymatix.com/blog/beta-8-1-release-it"><link rel="alternate" hreflang="ja" href="https://www.anymatix.com/blog/beta-8-1-release-ja"><link rel="alternate" hreflang="ko" href="https://www.anymatix.com/blog/beta-8-1-release-ko"><!--]--><!--]--><title>Beta 8.1が登場！ - Anymatix</title>
+
+    <!--
+      No Meta Pixel here, and that is deliberate: it loads only after the
+      visitor accepts cookies — see src/lib/metaPixel.ts, called from
+      CookieBanner.svelte. The inline loader and its <noscript> beacon that
+      stood here contacted Meta on every page load, before any consent.
+    -->
+  </head>
+
+  <body data-sveltekit-preload-data="hover" data-theme="crimson">
+    <div style="display: contents"><!--[--><!--[--><!----><!----> <div id="appShell" class="w-full h-full flex flex-col overflow-hidden " data-testid="app-shell"><!--[!--><!--]--> <div class="flex-auto w-full h-full flex overflow-hidden"><!--[!--><!--]--> <div style="scrollbar-gutter: auto;" id="page" class=" flex-1 overflow-x-hidden flex flex-col"><!--[!--><!--]--> <main id="page-content" class="flex-auto "><!----><!----><!--[!--><!----><div class="min-h-screen bg-white selection:bg-[#d21d3d]/10 selection:text-[#d21d3d]"><div class="fixed top-0 left-0 h-[2px] bg-[#d21d3d] z-[100] transition-all duration-150" style="width: 0%"></div> <header class="tb svelte-1yiklva"><a class="brand svelte-1yiklva" href="/ja/" data-sveltekit-reload="" aria-label="Anymatix"><img class="mk svelte-1yiklva" src="/mark/anymatix-mark-small.svg" alt="" width="32" height="32"> <span class="wm svelte-1yiklva">Anymatix</span></a> <a class="tby svelte-1yiklva" href="https://make-become.github.io/">by make become</a> <nav aria-label="Pages" class="svelte-1yiklva"><a class="features svelte-1yiklva " href="/ja/features" data-sveltekit-reload="true">機能</a> <a href="/ja/blog" data-sveltekit-reload="true" class="svelte-1yiklva on">ブログ</a> <details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>日本語</span></summary> <div class="langmenu"><!--[--><a href="/blog/beta-8-1-release/#lang" lang="en" hreflang="en" data-sveltekit-reload="">English</a><a href="/blog/beta-8-1-release-de/#lang" lang="de" hreflang="de" data-sveltekit-reload="">Deutsch</a><a href="/blog/beta-8-1-release-fr/#lang" lang="fr" hreflang="fr" data-sveltekit-reload="">Français</a><a href="/blog/beta-8-1-release-es/#lang" lang="es" hreflang="es" data-sveltekit-reload="">Español</a><a href="/blog/beta-8-1-release-it/#lang" lang="it" hreflang="it" data-sveltekit-reload="">Italiano</a><a href="/blog/beta-8-1-release-ja/#lang" lang="ja" hreflang="ja" data-sveltekit-reload="" aria-current="true">日本語</a><a href="/blog/beta-8-1-release-ko/#lang" lang="ko" hreflang="ko" data-sveltekit-reload="">한국어</a><!--]--></div></details><!----> <a class="dl svelte-1yiklva" href="/ja/download" data-sveltekit-reload="true">ダウンロード</a></nav></header><!----> <!--[!--><!--]--> <section class="px-6 pb-20" id="tell-us"><div class="max-w-3xl mx-auto"><div class="rounded-3xl border border-gray-100 bg-white p-8 md:p-10 text-center"><h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">感想をお聞かせください</h3> <p class="text-gray-500 mb-6 max-w-md mx-auto">試してみましたか？ 違う意見がありますか？ 記事の公開スレッドでもメールでも、いただいた返信はすべて読んでいます。</p> <button type="button" class="px-8 py-3.5 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-800 transition-colors">感想を送る</button></div></div></section> <!--[!--><!--]--><!----> <footer class="border-t border-gray-100 bg-white"><div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-sm text-gray-400"><div class="flex items-center gap-2"><img src="/icon.png" alt="Anymatix" class="w-5 h-5 rounded opacity-50"> <a href="/ja/blog" data-sveltekit-reload="" class="hover:text-gray-600 transition-colors">ほかのニュース</a></div> <a href="https://discord.gg/R8egMfqxNw" target="_blank" class="hover:text-gray-600 transition-colors">Discord</a></div> <div class="max-w-6xl mx-auto px-6 pb-6 text-xs text-gray-400"><!--[--><p class="small">Author: Vincenzo Ciancia — produced and distributed by Pagina 46 Italia S.r.l. unipersonale · VAT IT02579350469</p><!--]--><!----></div></footer></div><!----><!--]--><!----><!----></main> <!--[!--><!--]--></div> <!--[!--><!--]--></div> <!--[!--><!--]--></div><!----><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_189jy9l = {
+						base: new URL("../..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DTceVR8r.js"),
+						import("../../_app/immutable/entry/app.Dc50v0Vm.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 14],
+							data: [null,{"type":"data","data":{post:{slug:"beta-8-1-release-ja",title:"Beta 8.1が登場！",excerpt:"AIアートを作る、いちばん美しい方法。全面的に作り直したインターフェース、強力な新しいワークフロー、100%ローカルでの生成。",content:"![Anymatix Beta 8.1の画面](/wow/5/Main-screenshot.png)\n\n## お待たせしました\n\n数か月にわたる開発を経て、Anymatix Beta 8.1をお届けできることをとてもうれしく思います。これまでで最も大きなアップデートです。\n\n## 新機能\n\n### 全面的に作り直したインターフェース\n\n1ピクセルずつ見直しました。新しいインターフェースは、これまで以上にシンプルで、すっきりとして、直感的です。複雑さを取り除いたので、大切なこと、つまり創作に集中できます。\n\n### 強力な新しいワークフロー\n\nそのままで見事な結果が出る、すばらしいワークフローを追加しました。たとえば：\n\n- **Qwen Image Edit** - Qwenモデルを使った、AIによる高度な画像編集。変えたいところを言葉で伝えれば、そのとおりに変わります。\n\n- **Wan Animate** - 話題のキャラクター置き換えモデル。AIが生成する動きで、写真に命を吹き込みます。\n\n- **Chatterbox Voice Cloning** - どんな声も驚くほど正確にクローンします。動画に自分らしいナレーションを付けるのに最適です。\n\nポートレートの補正からスタイル変換まで、ComfyUIの力がわずか2クリックで手に入ります。\n\n### 音声と動画の録音・録画と編集\n\nワークフローに直接記録できます。ファイルをあれこれやり取りする必要はもうありません。ただ作るだけです。コンテンツクリエイターにぴったりです！\n\n![動画エディター](/wow/5/Video-editor-screenshot.png)\n\n内蔵エディターで、記録した素材を必要な長さぴったりに切り詰め、ワークフローに取り込む前にプレビューし、納得がいくまで撮り直せます。\n\n### どこからでもコピー＆ペースト\n\nドラッグ、ドロップ、ペースト。画像が創作の流れに自然に入ってきます。どこからでもインスピレーションを拾って、すぐにワークフローに取り込めます。\n\n## 100%ローカルでプライベート\n\nすべてがあなたのマシンで動きます。クラウドへのアップロードも、第三者のアクセスもありません。作品はあなただけのものです。\n\n## 今すぐダウンロード\n\nAIアートの未来を体験する準備はできましたか？\n\n[無料のBeta 8.1をダウンロード](/ja/download)\n\n[Discordコミュニティ](https://discord.gg/R8egMfqxNw)に参加して、作品を共有したり、ほかのクリエイターに助けてもらったりしてください。\n\n## 次の予定：ワークフローのプログラミングを考え直す\n\n今のAnymatixに感心していただけたなら、これからにもご期待ください。今後数か月のうちに、**これまでにないワークフローのプログラミング**を発表します。AIワークフローを作り、カスタマイズし、共有する革新的な方法で、創作ツールについての考え方を変えるものです。これはまだ始まりにすぎません。\n\n---\n\n*Anymatix：すべての人にAIアートの創作を。ローカルで、プライベートに、限りなく。*",htmlContent:"\u003Cp>\u003Cimg src=\"/wow/5/Main-screenshot.png\" alt=\"Anymatix Beta 8.1の画面\">\u003C/p>\n\u003Ch2>お待たせしました\u003C/h2>\n\u003Cp>数か月にわたる開発を経て、Anymatix Beta 8.1をお届けできることをとてもうれしく思います。これまでで最も大きなアップデートです。\u003C/p>\n\u003Ch2>新機能\u003C/h2>\n\u003Ch3>全面的に作り直したインターフェース\u003C/h3>\n\u003Cp>1ピクセルずつ見直しました。新しいインターフェースは、これまで以上にシンプルで、すっきりとして、直感的です。複雑さを取り除いたので、大切なこと、つまり創作に集中できます。\u003C/p>\n\u003Ch3>強力な新しいワークフロー\u003C/h3>\n\u003Cp>そのままで見事な結果が出る、すばらしいワークフローを追加しました。たとえば：\u003C/p>\n\u003Cul>\n\u003Cli>\u003Cp>\u003Cstrong>Qwen Image Edit\u003C/strong> - Qwenモデルを使った、AIによる高度な画像編集。変えたいところを言葉で伝えれば、そのとおりに変わります。\u003C/p>\n\u003C/li>\n\u003Cli>\u003Cp>\u003Cstrong>Wan Animate\u003C/strong> - 話題のキャラクター置き換えモデル。AIが生成する動きで、写真に命を吹き込みます。\u003C/p>\n\u003C/li>\n\u003Cli>\u003Cp>\u003Cstrong>Chatterbox Voice Cloning\u003C/strong> - どんな声も驚くほど正確にクローンします。動画に自分らしいナレーションを付けるのに最適です。\u003C/p>\n\u003C/li>\n\u003C/ul>\n\u003Cp>ポートレートの補正からスタイル変換まで、ComfyUIの力がわずか2クリックで手に入ります。\u003C/p>\n\u003Ch3>音声と動画の録音・録画と編集\u003C/h3>\n\u003Cp>ワークフローに直接記録できます。ファイルをあれこれやり取りする必要はもうありません。ただ作るだけです。コンテンツクリエイターにぴったりです！\u003C/p>\n\u003Cp>\u003Cimg src=\"/wow/5/Video-editor-screenshot.png\" alt=\"動画エディター\">\u003C/p>\n\u003Cp>内蔵エディターで、記録した素材を必要な長さぴったりに切り詰め、ワークフローに取り込む前にプレビューし、納得がいくまで撮り直せます。\u003C/p>\n\u003Ch3>どこからでもコピー＆ペースト\u003C/h3>\n\u003Cp>ドラッグ、ドロップ、ペースト。画像が創作の流れに自然に入ってきます。どこからでもインスピレーションを拾って、すぐにワークフローに取り込めます。\u003C/p>\n\u003Ch2>100%ローカルでプライベート\u003C/h2>\n\u003Cp>すべてがあなたのマシンで動きます。クラウドへのアップロードも、第三者のアクセスもありません。作品はあなただけのものです。\u003C/p>\n\u003Ch2>今すぐダウンロード\u003C/h2>\n\u003Cp>AIアートの未来を体験する準備はできましたか？\u003C/p>\n\u003Cp>\u003Ca href=\"/ja/download\">無料のBeta 8.1をダウンロード\u003C/a>\u003C/p>\n\u003Cp>\u003Ca href=\"https://discord.gg/R8egMfqxNw\">Discordコミュニティ\u003C/a>に参加して、作品を共有したり、ほかのクリエイターに助けてもらったりしてください。\u003C/p>\n\u003Ch2>次の予定：ワークフローのプログラミングを考え直す\u003C/h2>\n\u003Cp>今のAnymatixに感心していただけたなら、これからにもご期待ください。今後数か月のうちに、\u003Cstrong>これまでにないワークフローのプログラミング\u003C/strong>を発表します。AIワークフローを作り、カスタマイズし、共有する革新的な方法で、創作ツールについての考え方を変えるものです。これはまだ始まりにすぎません。\u003C/p>\n\u003Chr>\n\u003Cp>\u003Cem>Anymatix：すべての人にAIアートの創作を。ローカルで、プライベートに、限りなく。\u003C/em>\u003C/p>\n",date:"2025-12-19",image:void 0,video:void 0,type:"release",featured:void 0,tags:["release","beta","8.1","announcement"],author:"Anymatix Team",campaign:"beta-8.1-launch",trackingId:void 0,discussion:{},seo:void 0},lang:"ja",versions:[{lang:"en",slug:"beta-8-1-release",title:"Beta 8.1 is Here!"},{lang:"de",slug:"beta-8-1-release-de",title:"Beta 8.1 ist da!"},{lang:"fr",slug:"beta-8-1-release-fr",title:"La bêta 8.1 est là !"},{lang:"es",slug:"beta-8-1-release-es",title:"¡Ya está aquí la Beta 8.1!"},{lang:"it",slug:"beta-8-1-release-it",title:"La Beta 8.1 è arrivata!"},{lang:"ja",slug:"beta-8-1-release-ja",title:"Beta 8.1が登場！"},{lang:"ko",slug:"beta-8-1-release-ko",title:"Beta 8.1이 나왔습니다!"}],ui:{Tutorial:"チュートリアル",By:"文：","Ready to try it?":"試してみませんか？","Ready to create?":"さっそく作ってみませんか？","Pictures, video and voices with AI, on your own computer.":"AIで画像も動画も声も。自分のパソコンで。","Download Anymatix, free":"Anymatixを無料でダウンロード","Join Discord":"Discordに参加","Share this post":"この記事をシェア","Tell us what you think":"感想をお聞かせください","Tried it? Disagree? We read every reply, on the post's public threads or by email.":"試してみましたか？ 違う意見がありますか？ 記事の公開スレッドでもメールでも、いただいた返信はすべて読んでいます。","Tell us":"感想を送る","More news":"ほかのニュース","About \"{title}\"":"「{title}」について","If you want to talk about it, we can do it by email. We want to know how it went for you, especially when it did not work.":"この記事について話したいことがあれば、メールでどうぞ。やってみてどうだったか、ぜひ教えてください。うまくいかなかったときこそ知りたいです。","Write us an email":"メールを書く",Close:"閉じる"},dict:{Features:"機能",Blog:"ブログ",Download:"ダウンロード"}},"uses":{"params":["slug"]}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

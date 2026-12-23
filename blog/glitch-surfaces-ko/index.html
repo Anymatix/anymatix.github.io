@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../../favicon.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <!--
+      NO SITE-WIDE MARKETING METADATA. Removed 2026-09-10.
+
+      What stood here was a `title`, a `description`, a `keywords` list and a
+      full og:/twitter: set that all named "Anymatix Beta 8.1 - The Most
+      Beautiful Way to Create AI Art" and advertised Wan Animate, Qwen Image
+      Edit and voice cloning. Because this block sat BEFORE the head
+      placeholder below, it won: `build/product.html` shipped two `og:title`
+      tags and a scraper takes the first, so the redesigned front page was
+      being shared under the previous era's headline. Measured before the
+      removal: `grep -o 'og:[a-z]*' build/product.html` -> 2 og:title,
+      2 og:description, 2 og:type.
+
+      (Do not write the head placeholder's own name in this comment. It is
+      substituted inside HTML comments too, and the stylesheet links land in
+      the middle of the sentence — which is how this paragraph was first
+      written, and how it was caught.)
+
+      A page's metadata is now the page's own, in its `<svelte:head>`, where it
+      can say what THAT page is. /download and /wow/5 carry a complete set;
+      /product carries title, description and og text but no og:image, and
+      /beta carries title and description only — so those two now share without
+      a picture rather than with the wrong one. An og:image of their own is a
+      small edit on each of those pages and belongs to whoever owns them. A
+      page with no description is better than every page sharing one that is
+      false, so nothing generic replaces this.
+    -->
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1e293b" />
+
+    
+		<link href="../../_app/immutable/assets/0.HcLQNOwi.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/ui.c6i8ireL.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/14.rKskSnIN.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/TopBar.CXeQ6Dl-.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DTceVR8r.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/1h70Hmeg.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.Dc50v0Vm.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CJnnZAUh.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BXRFoqc0.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.CqUYomqx.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CCQmz7hn.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CI2BfEP9.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DoitNBrZ.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/14.CGHO2omc.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/B6qFS3w-.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bn8ufIaS.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CpAQlfwD.js"><!--[--><!--[!--><!--]--><!--]--><!--[--><meta name="description" content="코드로 쓴 형태를 AI로 만든 곡의 비트로 움직이고, LTX Control Video로 영상에 담았습니다. 모두 저희 GPU에서 했습니다. 세 가지 형태, 잘 버텨 준 모델, 그리고 Anymatix 1.2에 들어올 기능을 소개합니다."> <meta property="og:title" content="Glitch Surfaces: 음악으로 움직이고 AI로 촬영한 3D 형태"> <meta property="og:description" content="코드로 쓴 형태를 AI로 만든 곡의 비트로 움직이고, LTX Control Video로 영상에 담았습니다. 모두 저희 GPU에서 했습니다. 세 가지 형태, 잘 버텨 준 모델, 그리고 Anymatix 1.2에 들어올 기능을 소개합니다."> <!--[--><meta property="og:image" content="/blog/glitch-surfaces/glitch-surfaces.jpg"><!--]--> <meta property="og:type" content="article"> <meta property="og:url" content="https://www.anymatix.com/blog/glitch-surfaces-ko"> <link rel="canonical" href="https://www.anymatix.com/blog/glitch-surfaces-ko"> <!--[--><link rel="alternate" hreflang="en" href="https://www.anymatix.com/blog/glitch-surfaces"><link rel="alternate" hreflang="de" href="https://www.anymatix.com/blog/glitch-surfaces-de"><link rel="alternate" hreflang="fr" href="https://www.anymatix.com/blog/glitch-surfaces-fr"><link rel="alternate" hreflang="es" href="https://www.anymatix.com/blog/glitch-surfaces-es"><link rel="alternate" hreflang="it" href="https://www.anymatix.com/blog/glitch-surfaces-it"><link rel="alternate" hreflang="ja" href="https://www.anymatix.com/blog/glitch-surfaces-ja"><link rel="alternate" hreflang="ko" href="https://www.anymatix.com/blog/glitch-surfaces-ko"><!--]--><!--]--><title>Glitch Surfaces: 음악으로 움직이고 AI로 촬영한 3D 형태 - Anymatix</title>
+
+    <!--
+      No Meta Pixel here, and that is deliberate: it loads only after the
+      visitor accepts cookies — see src/lib/metaPixel.ts, called from
+      CookieBanner.svelte. The inline loader and its <noscript> beacon that
+      stood here contacted Meta on every page load, before any consent.
+    -->
+  </head>
+
+  <body data-sveltekit-preload-data="hover" data-theme="crimson">
+    <div style="display: contents"><!--[--><!--[--><!----><!----> <div id="appShell" class="w-full h-full flex flex-col overflow-hidden " data-testid="app-shell"><!--[!--><!--]--> <div class="flex-auto w-full h-full flex overflow-hidden"><!--[!--><!--]--> <div style="scrollbar-gutter: auto;" id="page" class=" flex-1 overflow-x-hidden flex flex-col"><!--[!--><!--]--> <main id="page-content" class="flex-auto "><!----><!----><!--[!--><!----><div class="min-h-screen bg-white selection:bg-[#d21d3d]/10 selection:text-[#d21d3d]"><div class="fixed top-0 left-0 h-[2px] bg-[#d21d3d] z-[100] transition-all duration-150" style="width: 0%"></div> <header class="tb svelte-1yiklva"><a class="brand svelte-1yiklva" href="/ko/" data-sveltekit-reload="" aria-label="Anymatix"><img class="mk svelte-1yiklva" src="/mark/anymatix-mark-small.svg" alt="" width="32" height="32"> <span class="wm svelte-1yiklva">Anymatix</span></a> <a class="tby svelte-1yiklva" href="https://make-become.github.io/">by make become</a> <nav aria-label="Pages" class="svelte-1yiklva"><a class="features svelte-1yiklva " href="/ko/features" data-sveltekit-reload="true">기능</a> <a href="/ko/blog" data-sveltekit-reload="true" class="svelte-1yiklva on">블로그</a> <details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>한국어</span></summary> <div class="langmenu"><!--[--><a href="/blog/glitch-surfaces/#lang" lang="en" hreflang="en" data-sveltekit-reload="">English</a><a href="/blog/glitch-surfaces-de/#lang" lang="de" hreflang="de" data-sveltekit-reload="">Deutsch</a><a href="/blog/glitch-surfaces-fr/#lang" lang="fr" hreflang="fr" data-sveltekit-reload="">Français</a><a href="/blog/glitch-surfaces-es/#lang" lang="es" hreflang="es" data-sveltekit-reload="">Español</a><a href="/blog/glitch-surfaces-it/#lang" lang="it" hreflang="it" data-sveltekit-reload="">Italiano</a><a href="/blog/glitch-surfaces-ja/#lang" lang="ja" hreflang="ja" data-sveltekit-reload="">日本語</a><a href="/blog/glitch-surfaces-ko/#lang" lang="ko" hreflang="ko" data-sveltekit-reload="" aria-current="true">한국어</a><!--]--></div></details><!----> <a class="dl svelte-1yiklva" href="/ko/download" data-sveltekit-reload="true">다운로드</a></nav></header><!----> <!--[!--><!--]--> <section class="px-6 pb-20" id="tell-us"><div class="max-w-3xl mx-auto"><div class="rounded-3xl border border-gray-100 bg-white p-8 md:p-10 text-center"><h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">여러분의 생각을 들려주세요</h3> <p class="text-gray-500 mb-6 max-w-md mx-auto">직접 해 보셨나요? 생각이 다르신가요? 이 글의 공개 스레드에 남긴 댓글도, 이메일도 빠짐없이 읽습니다.</p> <button type="button" class="px-8 py-3.5 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-800 transition-colors">의견 보내기</button></div></div></section> <!--[!--><!--]--><!----> <footer class="border-t border-gray-100 bg-white"><div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-sm text-gray-400"><div class="flex items-center gap-2"><img src="/icon.png" alt="Anymatix" class="w-5 h-5 rounded opacity-50"> <a href="/ko/blog" data-sveltekit-reload="" class="hover:text-gray-600 transition-colors">다른 소식</a></div> <a href="https://discord.gg/R8egMfqxNw" target="_blank" class="hover:text-gray-600 transition-colors">Discord</a></div> <div class="max-w-6xl mx-auto px-6 pb-6 text-xs text-gray-400"><!--[--><p class="small">Author: Vincenzo Ciancia — produced and distributed by Pagina 46 Italia S.r.l. unipersonale · VAT IT02579350469</p><!--]--><!----></div></footer></div><!----><!--]--><!----><!----></main> <!--[!--><!--]--></div> <!--[!--><!--]--></div> <!--[!--><!--]--></div><!----><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_189jy9l = {
+						base: new URL("../..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DTceVR8r.js"),
+						import("../../_app/immutable/entry/app.Dc50v0Vm.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 14],
+							data: [null,{"type":"data","data":{post:{slug:"glitch-surfaces-ko",title:"Glitch Surfaces: 음악으로 움직이고 AI로 촬영한 3D 형태",excerpt:"코드로 쓴 형태를 AI로 만든 곡의 비트로 움직이고, LTX Control Video로 영상에 담았습니다. 모두 저희 GPU에서 했습니다. 세 가지 형태, 잘 버텨 준 모델, 그리고 Anymatix 1.2에 들어올 기능을 소개합니다.",content:"킥이 울릴 때마다 가시를 터뜨리는 유리 구, 비트에 맞춰 비틀어 짜이는 바다 해면, 몸이 심장처럼 한 마디씩 부풀어 오르는 지렁이. 어느 것도 촬영하지 않았고, 어느 것도 손으로 애니메이션을 만들지 않았습니다. 형태는 모두 코드로 썼고, 음악이 그것을 움직이며, Anymatix가 영상으로 바꿉니다.\n\n**직접 해 보세요.** Windows, Mac, Linux용 [Anymatix를 무료로 다운로드](/ko/download)하세요. 음악과 영상 카드는 지금 앱에 들어 있고, 형태를 쓰는 3D 코드 카드는 Anymatix 1.2와 함께 나옵니다. 무엇을 만드셨는지 보고 싶습니다. [저희에게 알려 주세요](#tell-us).\n\n## 세 가지 형태, 세 가지 춤\n\n**성게.** 비트 사이에는 맑은 유리 구입니다. 킥마다 가시를 터뜨렸다가 다음 킥 전에 가라앉습니다. 리듬이 보일 만큼 빠르고, 실제 물체처럼 보일 만큼 부드럽습니다.\n\n**해면.** 진짜 구멍이 난 울퉁불퉁한 통입니다. 비트마다 눌리고 짜이면서 한쪽으로, 다시 반대쪽으로 비틀립니다. 그동안 카메라가 천천히 주위를 돕니다. 옛 가정용 컴퓨터 데모의 로토주머에 바치는 인사입니다.\n\n**지렁이 매듭.** 매듭지은 관이고, 피부를 따라 고리가 있습니다. 킥마다 몸의 다른 부분이 심장 박동처럼 부풀었다가 풀리고, 하이햇마다 작은 떨림이 지나갑니다.\n\n카메라에도 자기 악기가 있습니다. 거친 소리가 카메라를 흔들면, 카메라는 용수철처럼 제자리로 돌아옵니다.\n\n## 모델 비교\n\n같은 카드, 같은 입력, 같은 시드. 바뀌는 것은 모델뿐입니다.\n\n| 비교 | 저희가 본 것 |\n|---|---|\n| LTX 2.3과 LTX 2.5 Control Video, 해면 | 2.5에서는 비틀림이 보이고, 2.3에서는 대체로 보이지 않음 |\n| LTX 2.3 FP4와 BF16 체크포인트, 성게, 시드 3개 | 떠다니는 얼룩이 있는 프레임(217개 중): FP4 15, 46, 59; BF16 3, 3, 1 |\n\n\u003Cfigure>\u003Cvideo src=\"/blog/glitch-surfaces/sponge-ltx23-vs-ltx25.mp4\" poster=\"/blog/glitch-surfaces/sponge-ltx23-vs-ltx25.jpg\" controls playsinline preload=\"metadata\">\u003C/video>\u003Cfigcaption>왼쪽은 LTX 2.3, 오른쪽은 LTX 2.5 Control Video. 시드와 입력은 같습니다.\u003C/figcaption>\u003C/figure>\n\n\u003Cfigure>\u003Cvideo src=\"/blog/glitch-surfaces/urchin-fp4-vs-bf16.mp4\" poster=\"/blog/glitch-surfaces/urchin-fp4-vs-bf16.jpg\" controls playsinline preload=\"metadata\">\u003C/video>\u003Cfigcaption>왼쪽은 FP4 체크포인트, 오른쪽은 BF16. 시드는 같습니다. FP4의 얼룩은 음악이 아니라 아티팩트입니다.\u003C/figcaption>\u003C/figure>\n\n4비트 체크포인트는 더 빠르고 가볍지만, 이런 영상에서는 그 대가로 얼룩이 생깁니다. LTX 2.5는 빠른 변형을 더 잘 따라가며, 음악으로 움직이는 형태에 필요한 것이 바로 그 점입니다. 짧은 프롬프트가 긴 프롬프트를 이겼습니다. 성게의 가장 좋은 테이크는 \"luminous sphere deformation\"이라는 세 단어에서 나왔고, 빛나는 분홍빛 유리는 모델이 스스로 만들어 낸 것입니다.\n\n\u003Cfigure>\u003Cvideo src=\"/blog/glitch-surfaces/sponge-ltx25.mp4\" poster=\"/blog/glitch-surfaces/sponge-ltx25.jpg\" controls playsinline preload=\"metadata\">\u003C/video>\u003Cfigcaption>다시 해면, LTX 2.5 Control Video로.\u003C/figcaption>\u003C/figure>\n\n## Anymatix 1.2에 들어올 기능\n\n3D 코드 카드입니다. 형태를 쓰고, 실시간으로 보고, 음악으로 움직이고, 영상으로 뽑아냅니다. 카드 몇 개로, 내 컴퓨터에서 할 수 있습니다. 그때까지도 음악(ACE-Step 1.5)과 LTX Control Video 카드는 지금 [Anymatix](/ko/download)에 있으며, 무료입니다.\n\n## AI 에이전트와 함께 만들었습니다\n\nAI 코딩 에이전트(Claude Code)가 형태를 쓰고, 음악을 측정하고, 앱의 에이전트 액션으로 Anymatix 카드를 조작했습니다. 그동안 사람이 음악을 작곡하고, 모든 비주얼을 고르고, 최종 테이크를 선택했습니다. 모두 저희 GPU에서 실행했습니다.\n\n> **이 글에서 떠오른 것이 있다면.** 이 글은 CC BY 4.0으로 공유합니다. 일부라도 여러분의 작업에 쓰였다면 Anymatix를 언급하고 이 페이지를 링크해 주세요. 예: *Anymatix의 \"Glitch Surfaces\"에서 영감을 받았습니다, https://anymatix.com/blog/glitch-surfaces-ko.* 그리고 [만든 것을 보여 주세요](#tell-us). 할 수 있을 때는 저희도 공유하고 링크를 걸겠습니다.\n\n*기획 및 연출: make become · Anymatix와 Claude Code로 제작*",htmlContent:"\u003Cp>킥이 울릴 때마다 가시를 터뜨리는 유리 구, 비트에 맞춰 비틀어 짜이는 바다 해면, 몸이 심장처럼 한 마디씩 부풀어 오르는 지렁이. 어느 것도 촬영하지 않았고, 어느 것도 손으로 애니메이션을 만들지 않았습니다. 형태는 모두 코드로 썼고, 음악이 그것을 움직이며, Anymatix가 영상으로 바꿉니다.\u003C/p>\n\u003Cp>\u003Cstrong>직접 해 보세요.\u003C/strong> Windows, Mac, Linux용 \u003Ca href=\"/ko/download\">Anymatix를 무료로 다운로드\u003C/a>하세요. 음악과 영상 카드는 지금 앱에 들어 있고, 형태를 쓰는 3D 코드 카드는 Anymatix 1.2와 함께 나옵니다. 무엇을 만드셨는지 보고 싶습니다. \u003Ca href=\"#tell-us\">저희에게 알려 주세요\u003C/a>.\u003C/p>\n\u003Ch2>세 가지 형태, 세 가지 춤\u003C/h2>\n\u003Cp>\u003Cstrong>성게.\u003C/strong> 비트 사이에는 맑은 유리 구입니다. 킥마다 가시를 터뜨렸다가 다음 킥 전에 가라앉습니다. 리듬이 보일 만큼 빠르고, 실제 물체처럼 보일 만큼 부드럽습니다.\u003C/p>\n\u003Cp>\u003Cstrong>해면.\u003C/strong> 진짜 구멍이 난 울퉁불퉁한 통입니다. 비트마다 눌리고 짜이면서 한쪽으로, 다시 반대쪽으로 비틀립니다. 그동안 카메라가 천천히 주위를 돕니다. 옛 가정용 컴퓨터 데모의 로토주머에 바치는 인사입니다.\u003C/p>\n\u003Cp>\u003Cstrong>지렁이 매듭.\u003C/strong> 매듭지은 관이고, 피부를 따라 고리가 있습니다. 킥마다 몸의 다른 부분이 심장 박동처럼 부풀었다가 풀리고, 하이햇마다 작은 떨림이 지나갑니다.\u003C/p>\n\u003Cp>카메라에도 자기 악기가 있습니다. 거친 소리가 카메라를 흔들면, 카메라는 용수철처럼 제자리로 돌아옵니다.\u003C/p>\n\u003Ch2>모델 비교\u003C/h2>\n\u003Cp>같은 카드, 같은 입력, 같은 시드. 바뀌는 것은 모델뿐입니다.\u003C/p>\n\u003Ctable>\n\u003Cthead>\n\u003Ctr>\n\u003Cth>비교\u003C/th>\n\u003Cth>저희가 본 것\u003C/th>\n\u003C/tr>\n\u003C/thead>\n\u003Ctbody>\u003Ctr>\n\u003Ctd>LTX 2.3과 LTX 2.5 Control Video, 해면\u003C/td>\n\u003Ctd>2.5에서는 비틀림이 보이고, 2.3에서는 대체로 보이지 않음\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>LTX 2.3 FP4와 BF16 체크포인트, 성게, 시드 3개\u003C/td>\n\u003Ctd>떠다니는 얼룩이 있는 프레임(217개 중): FP4 15, 46, 59; BF16 3, 3, 1\u003C/td>\n\u003C/tr>\n\u003C/tbody>\u003C/table>\n\u003Cfigure>\u003Cvideo src=\"/blog/glitch-surfaces/sponge-ltx23-vs-ltx25.mp4\" poster=\"/blog/glitch-surfaces/sponge-ltx23-vs-ltx25.jpg\" controls playsinline preload=\"metadata\">\u003C/video>\u003Cfigcaption>왼쪽은 LTX 2.3, 오른쪽은 LTX 2.5 Control Video. 시드와 입력은 같습니다.\u003C/figcaption>\u003C/figure>\n\n\u003Cfigure>\u003Cvideo src=\"/blog/glitch-surfaces/urchin-fp4-vs-bf16.mp4\" poster=\"/blog/glitch-surfaces/urchin-fp4-vs-bf16.jpg\" controls playsinline preload=\"metadata\">\u003C/video>\u003Cfigcaption>왼쪽은 FP4 체크포인트, 오른쪽은 BF16. 시드는 같습니다. FP4의 얼룩은 음악이 아니라 아티팩트입니다.\u003C/figcaption>\u003C/figure>\n\n\u003Cp>4비트 체크포인트는 더 빠르고 가볍지만, 이런 영상에서는 그 대가로 얼룩이 생깁니다. LTX 2.5는 빠른 변형을 더 잘 따라가며, 음악으로 움직이는 형태에 필요한 것이 바로 그 점입니다. 짧은 프롬프트가 긴 프롬프트를 이겼습니다. 성게의 가장 좋은 테이크는 &quot;luminous sphere deformation&quot;이라는 세 단어에서 나왔고, 빛나는 분홍빛 유리는 모델이 스스로 만들어 낸 것입니다.\u003C/p>\n\u003Cfigure>\u003Cvideo src=\"/blog/glitch-surfaces/sponge-ltx25.mp4\" poster=\"/blog/glitch-surfaces/sponge-ltx25.jpg\" controls playsinline preload=\"metadata\">\u003C/video>\u003Cfigcaption>다시 해면, LTX 2.5 Control Video로.\u003C/figcaption>\u003C/figure>\n\n\u003Ch2>Anymatix 1.2에 들어올 기능\u003C/h2>\n\u003Cp>3D 코드 카드입니다. 형태를 쓰고, 실시간으로 보고, 음악으로 움직이고, 영상으로 뽑아냅니다. 카드 몇 개로, 내 컴퓨터에서 할 수 있습니다. 그때까지도 음악(ACE-Step 1.5)과 LTX Control Video 카드는 지금 \u003Ca href=\"/ko/download\">Anymatix\u003C/a>에 있으며, 무료입니다.\u003C/p>\n\u003Ch2>AI 에이전트와 함께 만들었습니다\u003C/h2>\n\u003Cp>AI 코딩 에이전트(Claude Code)가 형태를 쓰고, 음악을 측정하고, 앱의 에이전트 액션으로 Anymatix 카드를 조작했습니다. 그동안 사람이 음악을 작곡하고, 모든 비주얼을 고르고, 최종 테이크를 선택했습니다. 모두 저희 GPU에서 실행했습니다.\u003C/p>\n\u003Cblockquote>\n\u003Cp>\u003Cstrong>이 글에서 떠오른 것이 있다면.\u003C/strong> 이 글은 CC BY 4.0으로 공유합니다. 일부라도 여러분의 작업에 쓰였다면 Anymatix를 언급하고 이 페이지를 링크해 주세요. 예: \u003Cem>Anymatix의 &quot;Glitch Surfaces&quot;에서 영감을 받았습니다, \u003Ca href=\"https://anymatix.com/blog/glitch-surfaces-ko\">https://anymatix.com/blog/glitch-surfaces-ko\u003C/a>.\u003C/em> 그리고 \u003Ca href=\"#tell-us\">만든 것을 보여 주세요\u003C/a>. 할 수 있을 때는 저희도 공유하고 링크를 걸겠습니다.\u003C/p>\n\u003C/blockquote>\n\u003Cp>\u003Cem>기획 및 연출: make become · Anymatix와 Claude Code로 제작\u003C/em>\u003C/p>\n",date:"2026-11-22",image:"/blog/glitch-surfaces/glitch-surfaces.jpg",video:"/blog/glitch-surfaces/glitch-surfaces.mp4",type:"workflow",featured:void 0,tags:["ltx","comfyui","3d","music","video"],author:"Vincenzo",campaign:void 0,trackingId:void 0,discussion:{facebook:"https://www.facebook.com/groups/comfyui/permalink/1144910804948285/",reddit:"https://www.reddit.com/r/comfyui/comments/1y701z3/musicdriven_3d_shapes_filmed_by_ltx_control_video/"},seo:void 0},lang:"ko",versions:[{lang:"en",slug:"glitch-surfaces",title:"Glitch Surfaces: music-driven 3D shapes, filmed by AI"},{lang:"de",slug:"glitch-surfaces-de",title:"Glitch Surfaces: 3D-Formen, von Musik bewegt, von KI gefilmt"},{lang:"fr",slug:"glitch-surfaces-fr",title:"Glitch Surfaces : des formes 3D animées par la musique, filmées par l’IA"},{lang:"es",slug:"glitch-surfaces-es",title:"Glitch Surfaces: formas 3D movidas por la música, filmadas por la IA"},{lang:"it",slug:"glitch-surfaces-it",title:"Glitch Surfaces: forme 3D guidate dalla musica, filmate dall'AI"},{lang:"ja",slug:"glitch-surfaces-ja",title:"Glitch Surfaces：音楽で動く3Dの形を、AIで映像に"},{lang:"ko",slug:"glitch-surfaces-ko",title:"Glitch Surfaces: 음악으로 움직이고 AI로 촬영한 3D 형태"}],ui:{Tutorial:"튜토리얼",By:"글","Ready to try it?":"직접 해 볼까요?","Ready to create?":"이제 만들어 볼까요?","Pictures, video and voices with AI, on your own computer.":"AI로 만드는 이미지, 영상, 목소리. 모두 내 컴퓨터에서.","Download Anymatix, free":"Anymatix 무료 다운로드","Join Discord":"Discord 참여하기","Share this post":"이 글 공유하기","Tell us what you think":"여러분의 생각을 들려주세요","Tried it? Disagree? We read every reply, on the post's public threads or by email.":"직접 해 보셨나요? 생각이 다르신가요? 이 글의 공개 스레드에 남긴 댓글도, 이메일도 빠짐없이 읽습니다.","Tell us":"의견 보내기","More news":"다른 소식","About \"{title}\"":"\"{title}\"에 대해","If you want to talk about it, we can do it by email. We want to know how it went for you, especially when it did not work.":"이야기를 나누고 싶다면 이메일로 보내 주세요. 해 보니 어땠는지 궁금합니다. 잘 안 됐을 때는 더욱 그렇습니다.","Write us an email":"이메일 쓰기",Close:"닫기"},dict:{Features:"기능",Blog:"블로그",Download:"다운로드"}},"uses":{"params":["slug"]}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
