@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="it">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anymatix · Sbaglia quanto vuoi</title>
+<meta name="description" content="Un'app per fare foto, video, voci e canzoni con l'AI, sul tuo computer e senza cloud. Niente crediti. Gratis per Windows, Mac e Linux.">
+<link rel="canonical" href="https://www.anymatix.com/it/">
+<link rel="alternate" hreflang="en" href="https://www.anymatix.com/">
+<link rel="alternate" hreflang="de" href="https://www.anymatix.com/de/">
+<link rel="alternate" hreflang="fr" href="https://www.anymatix.com/fr/">
+<link rel="alternate" hreflang="es" href="https://www.anymatix.com/es/">
+<link rel="alternate" hreflang="it" href="https://www.anymatix.com/it/">
+<link rel="alternate" hreflang="ja" href="https://www.anymatix.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://www.anymatix.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://www.anymatix.com/">
+<style>/* Japanese needs its own typeface, untightened letters and taller lines. Read by the SvelteKit pages and by the static
+   home (scripts/i18n.mjs puts it in). */
+html[lang='ja'] body *:not(code, .name, .wm) { font-family: 'Instrument Sans', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif !important; letter-spacing: 0 !important; }
+html[lang='ja'] :is(h1:not(.hl), h2, h3, .tag, .line, .sub) { line-height: 1.4 !important; }
+html[lang='ja'] :is(h1, h2, h3) { word-break: auto-phrase; }
+/* Korean: its own typeface, untightened letters, lines that break between words and never inside one. */
+html[lang='ko'] body *:not(code, .name, .wm) { font-family: 'Instrument Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif !important; letter-spacing: 0 !important; word-break: keep-all; overflow-wrap: break-word; }
+html[lang='ko'] :is(h1:not(.hl), h2, h3, .tag, .line, .sub) { line-height: 1.35 !important; }
+/* Long German and French words break instead of leaving their box. */
+html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .ititle) { overflow-wrap: break-word; hyphens: manual; }
+.langsw { position: relative; font-size: 16px; font-weight: 500; }
+.langsw summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: inherit; padding: 6px 0; }
+.langsw summary::-webkit-details-marker { display: none; }
+.langsw summary svg { width: 18px; height: 18px; }
+.langmenu { position: absolute; top: calc(100% + 10px); inset-inline-end: -8px; min-width: 160px; padding: 6px; display: grid; background: #17120d; border-radius: 14px; }
+.langmenu a { padding: 9px 12px; border-radius: 9px; color: #f0dfcc !important; text-decoration: none !important; font-size: 15px; line-height: 1.3; }
+.langmenu a:hover { background: #3a2f25; }
+.langmenu a[aria-current] { color: #fff !important; font-weight: 700; }
+@media (max-width: 800px) { .langsw summary span { display: none; } }
+</style>
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#debb97">
+
+
+<link rel="preload" href="/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/prova/home/tries/fermo.webp" as="image">
+<style>
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/instrument-sans-latin-wght.woff2') format('woff2')}
+*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0}
+.dl{display:inline-block;margin-top:22px;background:var(--rosso);color:#fff;font:600 13.5px 'Instrument Sans';padding:9px 18px;border-radius:7px;}
+.film{position:relative;background:#050505;border-radius:10px;padding:13px 0;overflow:hidden}
+.film::before,.film::after{content:"";position:absolute;left:6px;right:6px;height:6px;background:repeating-linear-gradient(90deg,#2b2b2e 0 7px,transparent 7px 14px);border-radius:1px}
+.film::before{top:4px}
+.film::after{bottom:4px}
+.film video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.film .play{position:absolute;left:10px;bottom:20px;width:26px;height:26px;border-radius:50%;background:var(--rosso);display:grid;place-items:center;}
+.film .play::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+@keyframes fadein{to{opacity:1}}
+.band{max-width:1040px;margin:0 auto;padding:110px clamp(16px,4vw,40px) 0;text-align:center}
+.band h2{font:700 clamp(30px,4.2vw,42px)/1.08 'Instrument Sans';letter-spacing:-.03em;color:var(--ink);max-width:20ch;margin:0 auto}
+.band .sub{margin-top:12px;font:400 17px/1.5 'Instrument Sans';color:var(--ink2)}
+.screen{margin:40px auto 0;max-width:860px;border-radius:16px;overflow:hidden;}
+.screen video{display:block;width:100%}
+.pair{display:grid;grid-template-columns:1fr 260px 1fr;gap:34px;align-items:center;margin:44px auto 0;max-width:900px;text-align:start}
+.pair.two{grid-template-columns:300px 1fr;max-width:680px}
+.pic{margin:0;border-radius:14px;overflow:hidden;;transform:rotate(var(--r,0deg)) translateY(var(--y,0));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.pic img,.pic video{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pic:hover,.pcard:hover,.band.three .col:hover .pic{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-10px) scale(1.02);}
+.pcard{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform:rotate(var(--r,0deg))}
+@media (prefers-reduced-motion:reduce){.pic,.pcard{transition:none}}
+.pic.film{background:#050505;padding:16px 0;position:relative;border-radius:2px}
+.pic.film::before,.pic.film::after{content:"";position:absolute;left:8px;right:8px;height:7px;background:repeating-linear-gradient(90deg,#2b2b2e 0 8px,transparent 8px 16px)}
+.pic.film::before{top:5px}
+.pic.film::after{bottom:5px}
+.pic figcaption{font:400 13px 'Instrument Sans';color:var(--ink2);padding:10px 12px;background:var(--sabbia)}
+.pcard{background:var(--sabbia);border:1px solid #17120d2e;border-radius:16px;padding:16px;}
+.pcard b{display:block;font:600 15px 'Instrument Sans';color:var(--ink);margin-bottom:10px}
+.pcard p{font:400 14px/1.5 'Instrument Sans';color:var(--ink)}
+.pcard small{display:block;margin-top:12px;font:400 12.5px 'Instrument Sans';color:var(--ink2)}
+.band.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1040px;text-align:start}
+.band.three h3{margin-top:20px;font:700 20px/1.2 'Instrument Sans';letter-spacing:-.02em;color:var(--ink)}
+.band.three p{margin-top:8px;color:var(--ink2);font-size:15px}
+.more{display:inline-block;margin-top:10px;color:var(--ink);font:600 15px 'Instrument Sans';border-bottom:1px solid var(--ink);text-decoration:none}
+.dl.big{display:inline-block;margin-top:24px;padding:11px 22px;font:700 16px 'Instrument Sans';background:var(--rosso);color:#fff;border-radius:9px;}
+.foot2{text-align:center;padding:90px 32px 70px;color:var(--ink2);font-size:13.5px}
+.foot2 .by{margin-top:8px;color:var(--ink2)}
+@media (max-width:900px){.screen video{object-fit:contain}
+.band{padding:80px 24px 0}
+.pair .pic,.band.three .pic{width:86%;margin:0 auto}
+.pair .pcard{width:92%;margin:0 auto}
+.band{padding:84px 16px 0}
+.band h2{font-size:38px}
+.pair,.pair.two{grid-template-columns:1fr;gap:22px}
+.band.three{grid-template-columns:1fr}}
+.foot2 .fby a{color:inherit}
+.uiv{position:fixed;inset:0;z-index:1100;background:rgba(8,8,9,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s ease;cursor:pointer}
+.uiv.on{opacity:1;pointer-events:auto}
+.uiframe{position:absolute;border-radius:12px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.uifly{position:fixed!important;margin:0!important;z-index:2;pointer-events:none;transform-origin:50% 50%}
+.pcard.opens{cursor:pointer}
+.foot2 .flinks a{color:inherit;text-decoration:none}
+.foot2 .flinks a:hover{color:var(--ink)}
+.foot2 .legal{font-size:12.5px;color:var(--ink2)}
+a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2s}
+a.dl:hover{background:var(--rosso);}
+.pic.opens{cursor:pointer}
+.pcard.opens{position:relative}
+.opens-badge{position:absolute;z-index:3;right:-12px;top:-17px;display:inline-flex;align-items:center;gap:9px;padding:9px 15px 9px 12px;border-radius:999px;
+  font:700 14px/1 'Instrument Sans';letter-spacing:.01em;color:#fff;background:#d21d3d;white-space:nowrap;
+  box-shadow:0 8px 22px rgba(210,29,61,.45);transform:rotate(calc(var(--r,0deg) * -1));transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+.opens-badge i{position:relative;width:8px;height:8px;border-radius:50%;background:#fff}
+.opens-badge i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:beacon 2.2s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes beacon{0%{transform:scale(.4);opacity:1}70%,100%{transform:scale(1.9);opacity:0}}
+.pcard.opens::after{content:"";position:absolute;z-index:0;inset:-1px;border-radius:16px;pointer-events:none;;}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
+.pcard.opens:hover .opens-badge{transform:rotate(calc(var(--r,0deg) * -1)) scale(1.07);background:#e3264a}
+.uiv{cursor:default}
+.amxstage{position:absolute;left:0;top:0;width:1440px;height:818px;transform-origin:0 0;overflow:hidden;border-radius:14px;font-family:Inter,"Instrument Sans",system-ui,sans-serif}
+.amxstage .base{position:absolute;inset:0;width:1440px;height:818px;display:block;opacity:0;transition:opacity .9s ease .2s}
+.uiv.on .amxstage .base{opacity:1}
+.amxstage .base.b2{opacity:0!important;transition:opacity .5s ease}
+.amxstage .base.b2.on{opacity:1!important}
+.gpanel{position:absolute;left:0;top:0;width:527px;height:756px;background:#1a1917;opacity:0;transition:opacity .9s ease .2s,box-shadow .6s}
+.uiv.on .gpanel{opacity:1}
+.gpanel.glow{box-shadow:inset 0 0 0 2px rgba(232,87,111,.55),inset 0 0 60px rgba(232,87,111,.12)}
+.tabs{position:absolute;left:22px;top:13px;height:44px;display:flex;align-items:center;gap:4px;padding:0 4px;border-radius:22px;background:#141413;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.tabs span{padding:9px 16px;border-radius:18px;font-size:15px;color:#a8a39b}
+.tabs span.on{background:#22201d;color:#f2f0ec}
+.wsl{position:absolute;left:29px;top:82px;font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d6d2cb}
+.tile{all:unset;position:absolute;width:124px;cursor:pointer;text-align:center}
+.tile img{display:block;width:124px;height:124px;object-fit:cover;border-radius:12px;transition:transform .3s,filter .3s}
+.tile span{display:block;margin:12px -12px 0;font-size:14.5px;line-height:1.3;color:#c9c4bc}
+.tile:hover img{transform:scale(1.04)}
+.gpanel.glow .tile:not(.cur) img{animation:tilepulse 1.6s ease-in-out infinite}
+@keyframes tilepulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.uilit{position:absolute;box-sizing:border-box;border:4px solid #e8576f;border-radius:14px;opacity:0;pointer-events:none;box-shadow:0 0 0 0 rgba(232,87,111,0);transition:opacity .6s ease,box-shadow 1.2s ease,left .4s,top .4s}
+.uilit.on{opacity:1;box-shadow:0 0 22px 4px rgba(232,87,111,.45)}
+.uilit.blink{animation:litblink .5s ease-in-out 4 alternate}
+@keyframes litblink{from{opacity:1}to{opacity:.15}}
+.veil{position:absolute;background:#0e0d0c;opacity:0;pointer-events:none;transition:opacity .7s ease;display:grid;place-content:center;gap:14px;justify-items:center}
+.veil.quick{transition:none}
+.veil.on{opacity:1}
+.prog{width:220px;height:6px;border-radius:3px;background:#24221f;overflow:hidden;opacity:0;transition:opacity .3s}
+.prog i{display:block;height:100%;width:0;background:#e8264f;border-radius:3px}
+.plab{font-size:14px;color:#a8a39b;opacity:0;transition:opacity .3s}
+.veil.busy .prog,.veil.busy .plab{opacity:1}
+.runplay{position:absolute;left:951px;top:473px;width:63px;height:63px;border-radius:50%;background:#e01d46;color:#fff;display:grid;place-items:center;
+  pointer-events:none;opacity:0;transition:opacity .9s ease .2s}
+.uiv.on .runplay{opacity:1}
+.uiv.closing .runplay{opacity:0;transition:opacity .7s ease .5s}
+.runhalo{all:unset;position:absolute;width:68px;height:68px;border-radius:50%;cursor:pointer;opacity:0;pointer-events:none}
+.runhalo.on{opacity:1}
+.uiv.on .runhalo{pointer-events:auto}
+.runhalo.on::before,.runhalo.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,90,120,.9);animation:runring 1.3s cubic-bezier(.2,.7,.2,1) infinite}
+.runhalo.on::after{animation-delay:.65s}
+@keyframes runring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.hint{position:absolute;transform:translate(-50%,-100%);padding:.56em .94em;border-radius:999px;background:#f2f0ec;color:#15171a;font:600 var(--hs,16px) 'Instrument Sans',system-ui,sans-serif;white-space:nowrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s ease}
+.hint::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#f2f0ec}
+.hint.on{opacity:1;animation:hintbob 1.6s ease-in-out infinite}
+@keyframes hintbob{0%,100%{margin-top:0}50%{margin-top:-5px}}
+.hint.gh{left:263px;top:128px}
+.uix{position:absolute;right:-14px;top:-14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:#f2f0ec;color:#15171a;font:400 24px/36px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:5}
+@media (max-width:700px){.uix{right:0;top:-50px;width:40px;height:40px;font-size:26px;line-height:40px}}
+.pedit{position:absolute;margin:0;padding:0;border:0;outline:0;resize:none;background:#1a1917;color:#ebe9e5;font:400 16.8px/22.6px Inter,"Instrument Sans",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .4s;caret-color:#e8264f}
+.pedit.on{opacity:1;pointer-events:auto}
+.pedit:focus{box-shadow:0 0 0 2px rgba(232,38,79,.35);border-radius:6px}
+.dropimg{position:absolute;object-fit:cover;border-radius:8px;opacity:0;transition:opacity .4s;pointer-events:none}
+.dropimg.on{opacity:1}
+.amxstage.drag::after{content:attr(aria-description);position:absolute;inset:0;display:grid;place-items:center;font:600 34px 'Instrument Sans',system-ui,sans-serif;color:#f2f0ec;background:rgba(232,38,79,.12);box-shadow:inset 0 0 0 4px rgba(232,38,79,.6);pointer-events:none}
+.needapp{position:fixed;z-index:6;left:50%;top:50%;width:min(560px,calc(100vw - 32px));box-sizing:border-box;transform:translate(-50%,-46%);padding:30px 32px 28px;border-radius:20px;background:#f2f0ec;color:#15171a;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);font-family:'Instrument Sans',system-ui,sans-serif;text-align:start}
+.needapp.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.needapp b{display:block;font:700 clamp(22px,3vw,28px)/1.15 'Instrument Sans';letter-spacing:-.02em}
+.needapp p{margin:12px 0 22px;font:400 clamp(16px,2vw,18px)/1.5 'Instrument Sans';color:#3b3e44}
+.needapp div{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.needapp .dl{margin:0;font:700 17px 'Instrument Sans';padding:12px 22px;border-radius:10px}
+.needapp .keep{all:unset;cursor:pointer;font:600 16px 'Instrument Sans';color:#3b3e44;padding:10px 6px}
+.uiv.closing .amxstage .base,.uiv.closing .gpanel{opacity:0;transition:opacity .7s ease .5s}
+.uiv.closing{transition-delay:.9s}
+.atile{display:flex;align-items:center;gap:10px;margin-top:12px;padding:6px;border-radius:10px;background:#15171b;border:1px solid rgba(255,255,255,.07)}
+.atile img{width:44px;height:44px;border-radius:7px;object-fit:cover;display:block}
+.atile span{font:500 12.5px 'Instrument Sans';color:#c9ced4}
+.pic.film{position:relative}
+.sound{position:absolute;right:10px;bottom:10px;font:600 12px/1 'Instrument Sans';color:#f2f3f5;background:rgba(14,16,19,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 11px;cursor:pointer}
+.sound.on{background:#d21d3d;border-color:transparent}
+@media (prefers-reduced-motion: reduce){.opens-badge i::after,.pcard.opens::after{animation:none}}
+.filmbox{position:relative;width:min(980px,100%);margin:72px auto 0;border-radius:14px;overflow:hidden;background:#000;
+  box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07)}
+.filmbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.bigplay{position:absolute;inset:0;margin:auto;width:clamp(72px,9vw,104px);height:clamp(72px,9vw,104px);border-radius:50%;border:0;cursor:pointer;
+  background:rgba(14,16,19,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.4);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),background .4s}
+.bigplay i{position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:clamp(13px,1.6vw,19px) 0 clamp(13px,1.6vw,19px) clamp(22px,2.7vw,32px);border-color:transparent transparent transparent #f2f3f5}
+.bigplay:hover{transform:scale(1.06);background:rgba(210,29,61,.78)}
+.filmbox.playing .bigplay{opacity:0;pointer-events:none}
+.filmbox .turn{position:absolute;inset:0;margin:0;background:#0b0c0d;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.filmbox .turn.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.filmbox .turn img,.filmbox .turn video{display:block;width:100%;height:100%;object-fit:cover}
+.turns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px auto 0}
+.turns button{font:600 15px/1 'Instrument Sans';color:var(--ink2);background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;transition:color .3s,background .3s}
+.turns button:hover{color:var(--ink)}
+.turns button[aria-pressed="true"]{color:var(--ink);background:#17120d2e}
+.turns button:focus-visible{outline:2px solid #ece6dc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.filmbox .turn,.filmbox .turn.on{transition:none}}
+.sr{opacity:0;filter:blur(10px);transition:opacity 1s ease var(--d,0s),filter 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.sr.in{opacity:1;filter:none}
+@media (hover:none){.pic.up,.pcard.up,.band.three .col.up .pic{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-10px) scale(1.02);}}
+.filmbox video{object-fit:cover}
+.chap{margin:0 0 12px!important;font:600 17px/1 'Instrument Sans';color:var(--ink2)}
+.band h2{text-wrap:balance}
+.band .sub{max-width:52ch;margin-left:auto;margin-right:auto;text-wrap:balance}
+.band .screen{position:relative;width:auto;max-width:none;margin:44px 0 0;border-radius:14px;overflow:hidden;background:var(--sabbia);}
+.screen img,.screen video{display:block;width:100%;height:auto}
+.screen video.t{display:none}
+.band.jobs{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(28px,6vw,80px);align-items:center;text-align:start}
+.band.jobs .screen{margin:0}
+.jobs h2,.jobs .sub{margin-left:0;margin-right:0;text-align:start}
+.jobs dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font:400 16.5px/1.45 'Instrument Sans'}
+.jobs dt{font-weight:600;color:var(--ink)}
+.jobs dd{margin:0;color:var(--ink2)}
+.band.duo{display:grid;grid-template-columns:1fr 1fr;gap:32px;text-align:start}
+.band.duo .screen{margin:0;aspect-ratio:3/2}
+.duo .screen img{width:100%;height:100%;object-fit:cover}
+.duo h3{margin-top:20px;font:700 20px/1.2 'Instrument Sans';letter-spacing:-.02em;color:var(--ink)}
+.duo p{margin-top:8px;color:var(--ink2);font-size:15px;line-height:1.5}
+.cut .wipe{position:absolute;inset:0;background:repeating-conic-gradient(#d9dadd 0 25%,#f4f4f5 0 50%) 0 0/28px 28px;animation:wipe 6s ease-in-out infinite alternate;border-left:3px solid #e8264f}
+@keyframes wipe{0%,12%{clip-path:inset(0 0 0 100%)}88%,100%{clip-path:inset(0 0 0 0)}}
+.band.duo .ext{background:repeating-linear-gradient(45deg,#17191d 0 10px,#23272d 10px 20px)}
+.band.duo .ext img{animation:grow 7s cubic-bezier(.6,0,.2,1) infinite alternate}
+.ext i{position:absolute;left:17.0%;top:0.9%;width:65.6%;height:98.4%;border:2px solid #fff;border-radius:4px;}
+@keyframes grow{0%,22%{clip-path:inset(.9% 17.4% .7% 17%)}78%,100%{clip-path:inset(0)}}
+.snd{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;text-align:start}
+.snd div{background:var(--sabbia);border:1px solid #17120d2e;border-radius:16px;padding:18px}
+.snd.four{grid-template-columns:repeat(4,1fr);margin-top:28px}
+.snd b{font:700 17px/1.2 'Instrument Sans';letter-spacing:-.02em;color:var(--ink)}
+.snd p{margin-top:8px;color:var(--ink2);font-size:15px;line-height:1.45}
+.band.three .all{grid-column:1/-1;margin:8px 0 0;text-align:center;font-size:16px}
+.band.three .all + .all{margin-top:-12px}
+.all .more{margin:0}
+@media (prefers-reduced-motion:reduce){.cut .wipe{animation:none;clip-path:inset(0 0 0 50%)}
+.band.duo .ext img{animation:none}}
+@media (max-width:900px){.snd,.snd.four{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.band.jobs,.band.duo{grid-template-columns:1fr}
+.snd{gap:12px}
+.snd div{padding:16px}
+.screen video.w{display:none}
+.screen video.t{display:block}
+.jobs dl{grid-template-columns:1fr;gap:4px}
+.jobs dd{margin-bottom:12px}}
+.band h2{font-size:clamp(38px,5vw,76px);letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.band .sub{font-size:clamp(18px,1.5vw,22px);line-height:1.4}
+.band .screen,.pic,.filmbox{border-radius:var(--r);box-shadow:none}
+.pic.film{padding:0;background:none}.pic.film::before,.pic.film::after{display:none}
+.pcard,.snd div{background:var(--sabbia);border:0}
+.turns button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.foot2 a{color:inherit}
+/* The page above the old sections (owner, 2026-12-23): sand, flat, no shadows. Tokens shared with src/lib/site.css. */
+:root{--sabbia:#debb97;--chiaro:#f0dfcc;--ink:#17120d;--ink2:#17120dc4;--rosso:#df1c3c;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+html,body{overflow-x:clip}
+body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--sabbia);-webkit-font-smoothing:antialiased}
+h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.055em;text-wrap:balance}
+.gal h2,.sv h2,.av h2{font-size:clamp(44px,6.6vw,112px);line-height:.95}
+.su a,.gal a,.sv a,.av a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.su img,.gal img{display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.b{display:inline-block;border:0;border-radius:999px;background:var(--ink);color:#fff!important;font-weight:600;font-size:18px;line-height:1;padding:18px 28px;text-decoration:none}
+.b:hover{background:#3a2f25}.b:active{transform:scale(.96)}
+
+/* the bar: src/lib/TopBar.svelte is the same one, change both together */
+.topbar{position:absolute;z-index:40;left:var(--m);right:var(--m);top:18px;display:flex;align-items:center;gap:26px;font-size:16px;font-weight:500}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.03em;margin-inline-end:14px;color:inherit;text-decoration:none}
+.topbar .mk{width:30px;height:30px;display:block;border-radius:50%}
+.topbar a{color:inherit;text-decoration:none}.topbar .no:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.topbar .langsw{margin-inline-start:auto}.topbar .b{font-size:15px;padding:12px 18px}
+
+/* first screen */
+.su{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden}
+.foto{position:absolute;right:0;top:0;bottom:0;width:46%;-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
+.foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 0;visibility:hidden}
+.foto>.gi{visibility:visible}.foto>.on{visibility:visible;z-index:1}.foto>.gi~.on,.foto>.on:has(~.gi){animation:sc .26s cubic-bezier(.3,0,.2,1)}
+@keyframes sc{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.di{position:absolute;z-index:2;left:var(--m);top:clamp(78px,11.5vh,126px);bottom:calc(clamp(18px,3.4vh,36px) + var(--fila) + clamp(52px,7.6vh,74px));width:56%;display:flex;flex-direction:column;align-items:flex-start}
+.su{--fila:clamp(60px,10.5vh,104px)}
+.di dl{margin-top:auto;margin-bottom:auto}
+h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88}
+.so{font-size:clamp(20px,2.05vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin:2vh 0 2.2vh}
+.di dl{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:740px}
+.di dt{font-weight:700;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.03em;margin-bottom:4px}
+.di dd{font-size:clamp(16px,1.2vw,19px);line-height:1.38}
+.az{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:740px;align-items:center;justify-items:center}
+.ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ri:hover{background:#c41432}.ri:hover svg{transform:rotate(90deg)}
+.ri:active,.ri.giu{transform:scale(.92);background:#a90f29}.ri.giu svg{transform:rotate(180deg)}
+
+/* the tries, playing: the prompt being written, a pause, and a bar that runs under the one on show */
+.demo{position:absolute;z-index:3;left:var(--m);bottom:clamp(18px,3.4vh,36px);width:52%}
+.conta{font-size:clamp(20px,1.9vw,29px);font-weight:700;letter-spacing:-.035em;line-height:1.15;margin-bottom:clamp(8px,1.3vh,13px);white-space:nowrap}
+.conta i{font-style:normal;color:var(--rosso)}
+.conta span::after{content:"";display:inline-block;width:3px;height:.95em;margin-left:4px;vertical-align:-.12em;background:var(--ink);animation:cu .9s steps(1) infinite}
+@keyframes cu{50%{opacity:0}}
+.prove{display:flex;gap:6px;height:var(--fila)}
+.prove button{position:relative;flex:none;height:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--chiaro)}
+.pv{display:flex;gap:6px;min-width:0}.pv button{animation:cade .18s ease-out}
+.pv img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.pv .qui{outline:3px solid var(--ink);outline-offset:-3px}
+.pv .cl::before{content:"";position:absolute;right:7px;top:7px;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff}
+.pv i{position:absolute;left:0;bottom:0;height:7px;width:100%;background:var(--rosso);transform:scaleX(0);transform-origin:0 0}
+.pv .qui i{animation:va var(--t) linear forwards}
+@keyframes va{to{transform:none}}
+.demo.ferma-qui .pv i,.demo.ferma-qui .conta span::after{animation-play-state:paused}
+.prove .pau{display:grid;place-items:center;background:var(--ink);color:#fff}.pau svg{width:52%;display:block}.pau:hover{background:#3a2f25}
+@keyframes cade{from{transform:translateY(18px) scale(.9);opacity:0}}
+.cr{position:absolute;z-index:3;right:var(--m);bottom:clamp(18px,3.4vh,36px);text-align:right;font-weight:700;letter-spacing:-.04em;line-height:1}
+.cr b,.cr span{display:block}.cr p{font-size:clamp(20px,1.7vw,27px)}
+.cr b{font-size:clamp(44px,4.2vw,66px);line-height:.95;font-variant-numeric:tabular-nums}
+.cr .ze{margin-top:14px;color:var(--rosso);font-size:clamp(22px,1.9vw,30px)}
+.cr .ze b{font-size:clamp(110px,min(12.5vw,22vh),210px);line-height:.8;margin-bottom:.06em;transform-origin:100% 100%}
+.batte{animation:ba .2s ease-out}@keyframes ba{40%{transform:scale(1.09)}}
+
+/* the videos */
+.gal{background:var(--chiaro);padding:clamp(64px,8vw,130px) var(--m)}
+.gal h2,.sv h2{margin-bottom:clamp(30px,4vw,64px)}
+.gr{position:relative;display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,1fr);gap:clamp(8px,.9vw,14px)}
+.bx{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden}
+.bx>a{position:absolute;inset:0;display:block}.bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx.g{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.bx.d{grid-column:-3/-1;grid-row:3/5}
+.pl{position:absolute;left:50%;top:45.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffffff0;color:var(--ink);display:grid;place-items:center}
+.pl::before{content:"";width:34%;aspect-ratio:.86;margin-left:9%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.g .pl{width:14%}
+.bx:hover .pl,a:focus-visible .pl{background:var(--rosso);color:#fff}.bx>a:focus-visible{outline:0}
+.du{position:absolute;right:6%;bottom:3%;font-size:13px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}.g .du{font-size:16px}
+.pp{position:absolute;inset:0;background:#000;color:#fff}
+.pp video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}.fs video{object-fit:contain!important}
+.pp button{border:0;background:none;color:inherit;padding:0}
+.co{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:6px 8px;background:#000000b8;transition:opacity .12s}
+.co button{width:40px;height:40px;flex:none;display:grid;place-items:center}
+.co svg{width:22px;height:22px;display:block}
+.co input{flex:1;min-width:0;height:24px;margin:0 4px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.co input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),#ffffff55 0)}
+.co input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4px}
+.co input::-moz-range-track{height:4px;border-radius:4px;background:#ffffff55}
+.co input::-moz-range-progress{height:4px;border-radius:4px;background:#fff}
+.co input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+@media(hover:hover){.pp:not(.fermo):not(:hover):not(:focus-within) .co{opacity:0}}
+.fi{position:absolute;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+.finito .fi{display:flex}.finito .co{display:none}
+.fi b{font-size:30px;line-height:1.05;letter-spacing:-.04em;text-wrap:balance;margin-bottom:8px}
+.fi p{font-size:15px;margin-top:14px}
+.fi div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.fi button{border-radius:999px;background:#ffffff24;padding:12px 15px;font:600 15px/1 'Instrument Sans',system-ui}
+.fi .nx2{background:var(--rosso);padding:16px 24px;font-size:17px}.fi .an{background:#fff;color:#000}
+.ferma{overflow:hidden}
+.pp.fs{position:fixed;inset:0!important;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw!important;height:100dvh;animation:none}
+.fs .co{left:50%;right:auto;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));min-width:min(100vw,320px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+
+/* on a phone the video grows to the middle and the others almost go away */
+.velo{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:color-mix(in srgb,var(--chiaro) 93%,transparent);animation:ve .2s;overscroll-behavior:contain;touch-action:none}
+@keyframes ve{from{background:#f0dfcc00}}
+.velo .pp{position:relative;inset:auto;width:min(100vw - 20px,(100dvh - 24px)*9/16);aspect-ratio:9/16;border-radius:20px;overflow:hidden}
+.velo .co button{width:46px;height:46px}.velo .co svg{width:25px;height:25px}
+
+/* what do I need */
+.sv{background:var(--chiaro);padding:0 var(--m) clamp(70px,9vw,150px)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,70px)}
+.tre h3{margin:0 0 16px;padding-top:18px;border-top:2px solid var(--ink);font-size:clamp(25px,2.2vw,35px);line-height:1.08;letter-spacing:-.04em}
+.tre p{font-size:clamp(18px,1.45vw,22px);line-height:1.35;margin-bottom:10px}
+.tre .pi{font-size:16px;color:var(--ink2);margin-top:18px}
+.sp{margin-top:clamp(30px,3.6vw,56px);font-size:clamp(17px,1.3vw,20px);line-height:1.45;max-width:46em}
+
+/* how do I get it */
+.av{padding:clamp(64px,8vw,130px) var(--m) clamp(50px,6vw,90px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(34px,5vw,90px);align-items:end}
+.av .b{background:var(--rosso);font-size:clamp(20px,1.7vw,26px);padding:26px 38px;margin-top:clamp(28px,3.4vw,54px)}.av .b:hover{background:#c41432}
+.av small{display:block;margin-top:14px;font-size:16px}
+.av ol{list-style:none;margin:0;padding:0;counter-reset:a}
+.av li{counter-increment:a;position:relative;padding:16px 0 16px 44px;font-size:18px;border-top:2px solid var(--ink)}
+.av li:before{content:counter(a);position:absolute;left:0;font-weight:700;font-size:24px;line-height:1.2;color:var(--rosso)}
+.av li b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.035em}
+
+/* the sections of the page as it was */
+.vecchi{background:var(--chiaro);padding:1px 0 clamp(70px,8vw,120px)}
+.vecchi .filmbox{margin-top:0;width:100%}
+.foot2{background:var(--sabbia)}
+:lang(ja) .gal h2,:lang(ja) .sv h2,:lang(ja) .av h2,:lang(ko) .gal h2,:lang(ko) .sv h2,:lang(ko) .av h2{font-size:clamp(36px,5.2vw,84px)}
+html[lang=de]{--h1:.86}html[lang=fr]{--h1:.72}html[lang=es]{--h1:.84}html[lang=ja],html[lang=ko]{--h1:.74}
+html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
+
+@media(max-width:1150px){.gr{grid-template-columns:repeat(4,1fr)}.bx.d{grid-row:4/6}}
+@media(max-width:800px){
+.topbar{top:14px;left:18px;right:18px;gap:16px}.topbar .no{display:none}
+.su{height:auto;max-height:none;min-height:0;padding:72px 18px 34px;display:grid;grid-template-columns:1fr auto 1fr;align-content:start}
+.di,.demo,.az,.cr,.prove{display:contents}
+h1,.so,.foto,.conta,.pv,.sc,.di dl{grid-column:1/-1}
+h1{order:1;font-size:calc(17.2vw*var(--h1))}.so{order:2;margin:12px 0 0}
+.foto{order:3;position:relative;inset:auto;width:auto;height:29svh;margin:10px -18px 0;-webkit-mask:none;mask:none}.foto>*{object-position:50% 0}
+.conta{order:4;margin:12px 0 10px;font-size:clamp(15px,4.45vw,20px);min-height:1.15em}
+.ri{order:6;grid-column:2;align-self:end;font-size:27px;margin:0 12px}
+.cr p{order:7;font-size:16px;align-self:end;position:relative;z-index:3}.cr p:first-child{order:5;grid-column:1;text-align:left}.cr .ze{grid-column:3;margin:0;font-size:16px;text-align:right}.cr b{font-size:52px}.cr .ze b{font-size:92px;margin-bottom:.06em}
+.pv{order:8;height:78px;margin:22px -18px 0;padding:0 18px 0 78px;overflow-x:auto;scrollbar-width:none}.pv button{flex:none}
+.prove .pau{order:8;grid-column:1/-1;grid-row:7;justify-self:start;width:54px;height:78px;margin-top:22px;z-index:2}.pv{grid-row:7}
+h1{grid-row:1}.so{grid-row:2}.foto{grid-row:3}.conta{grid-row:4}.ri,.cr p{grid-row:5}.sc{grid-row:8}.di dl{grid-row:9}
+.sc{justify-self:start;margin-top:26px}.di dl{margin:28px 0 0;grid-template-columns:1fr;gap:18px}.di dd{font-size:17px}
+.gr{grid-template-columns:1fr 1fr}.bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}
+.av{grid-template-columns:1fr}.tre{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.su *,.gal *{animation:none!important;transition:none!important}}
+.b{text-align:center;white-space:nowrap}
+.opens-badge,a.dl{box-shadow:none!important}
+@media(min-width:801px){html[lang=fr] .sc{font-size:16px;padding:17px 22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/prova/it/" translate="no"><img class="mk" src="/prova/mark/anymatix-round.png" alt="" width="30" height="30">Anymatix</a><a class="no" href="/prova/it/features">Funzioni</a><a class="no" href="/prova/it/blog">Blog</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Italiano</span></summary><div class="langmenu"><a href="/prova/#lang" lang="en" hreflang="en">English</a><a href="/prova/de/#lang" lang="de" hreflang="de">Deutsch</a><a href="/prova/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/prova/es/#lang" lang="es" hreflang="es">Español</a><a href="/prova/it/#lang" lang="it" hreflang="it" aria-current="true">Italiano</a><a href="/prova/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/prova/ko/#lang" lang="ko" hreflang="ko">한국어</a></div></details><a class="b" href="/prova/it/download">Scarica</a>
+</header>
+<main class="su">
+  <div class="foto"></div>
+  <div class="di">
+    <h1>Sbaglia quanto vuoi.</h1>
+    <p class="so">Non servono crediti per usare Anymatix.</p>
+    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>Rifalla</span></button><a class="b sc scarica" href="/prova/it/download">Scarica Anymatix gratis</a></div>
+    <dl>
+      <div><dt>«Che cos'è?»</dt><dd>Un'app per fare foto, video, voci e canzoni con l'AI. Scrivi cosa vuoi e lei lo fa sul tuo computer, senza cloud.</dd></div>
+      <div><dt>«Quanto costa?»</dt><dd>Niente! È gratis. Se il tuo computer non ce la fa, noleggi una scheda grafica al minuto.</dd></div>
+    </dl>
+  </div>
+  <div class="demo">
+    <p class="conta" aria-hidden="true"><i>Prompt:</i> <span></span></p>
+    <div class="prove"><button class="pau" type="button"></button><div class="pv"></div></div>
+  </div>
+  <div class="cr"><p><b class="pr">1</b><span>prova</span></p><p class="ze"><b>0</b><span>crediti usati</span></p></div>
+</main>
+<section class="gal" id="videos">
+  <h2>Cosa può fare per me?</h2>
+  <div class="gr">
+    <div class="bx g"><a href="/prova/it/video/change-outfit/"><img src="/prova/home/v/it/change-outfit.webp" alt="Cambiare abito a una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:43</span></a></div>
+    <div class="bx"><a href="/prova/it/video/change-background/"><img src="/prova/home/v/it/change-background.webp" alt="Cambiare lo sfondo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:49</span></a></div>
+    <div class="bx"><a href="/prova/it/video/remove-background/"><img src="/prova/home/v/it/remove-background.webp" alt="Rimuovere lo sfondo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
+    <div class="bx"><a href="/prova/it/video/create-a-character/"><img src="/prova/home/v/it/create-a-character.webp" alt="Creare un personaggio" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:38</span></a></div>
+    <div class="bx"><a href="/prova/it/video/edit-a-photo/"><img src="/prova/home/v/it/edit-a-photo.webp" alt="Modificare una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+    <div class="bx"><a href="/prova/it/video/make-a-song/"><img src="/prova/home/v/it/make-a-song.webp" alt="Fare una canzone" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
+    <div class="bx"><a href="/prova/it/video/video-from-a-prompt/"><img src="/prova/home/v/it/video-from-a-prompt.webp" alt="Fare un video da un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:19</span></a></div>
+    <div class="bx"><a href="/prova/it/video/extend-a-photo/"><img src="/prova/home/v/it/extend-a-photo.webp" alt="Allargare una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
+    <div class="bx"><a href="/prova/it/video/photo-from-a-prompt/"><img src="/prova/home/v/it/photo-from-a-prompt.webp" alt="Fare una foto da un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+    <div class="bx"><a href="/prova/it/video/use-collections/"><img src="/prova/home/v/it/use-collections.webp" alt="Usare le Collezioni di Anymatix" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
+    <div class="bx"><a href="/prova/it/video/video-from-keyframes/"><img src="/prova/home/v/it/video-from-keyframes.webp" alt="Fare un video da keyframes" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:41</span></a></div>
+    <div class="bx"><a href="/prova/it/video/transcribe-a-video/"><img src="/prova/home/v/it/transcribe-a-video.webp" alt="Trascrivere un video" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
+    <div class="bx"><a href="/prova/it/video/ask-claude/"><img src="/prova/home/v/it/ask-claude.webp" alt="Chiedere a Claude foto, video e montaggi" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
+    <div class="bx g d"><a href="/prova/it/video/make-a-photo-speak/"><img src="/prova/home/v/it/make-a-photo-speak.webp" alt="Far parlare una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:40</span></a></div>
+    <div class="bx"><a href="/prova/it/video/video-from-a-laptop/"><img src="/prova/home/v/it/video-from-a-laptop.webp" alt="Fare video anche da un portatile" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
+    <div class="bx"><a href="/prova/it/video/queue-photos-and-videos/"><img src="/prova/home/v/it/queue-photos-and-videos.webp" alt="Mettere in coda foto e video" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
+    <div class="bx"><a href="/prova/it/video/connect-two-cards/"><img src="/prova/home/v/it/connect-two-cards.webp" alt="Collegare due card" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:55</span></a></div>
+    <div class="bx"><a href="/prova/it/video/remake-a-photo/"><img src="/prova/home/v/it/remake-a-photo.webp" alt="Rifare una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+  </div>
+</section>
+<section class="sv"><h2>Cosa mi serve?</h2><div class="tre">
+  <div><h3>Un PC con scheda NVIDIA</h3><p><b>Da 16 GB</b> fai tutto.</p><p><b>Da 10 GB</b> fai foto, voci e canzoni. I video sono lenti.</p><p class="pi">Windows 10 o 11, oppure Linux. I GB sono la memoria della scheda grafica.</p></div>
+  <div><h3>Oppure un Mac</h3><p><b>Più comodo: noleggi una scheda grafica</b> dentro l'app e fai tutto, anche i video.</p><p>Sul Mac stesso, <b>da 16 GB</b> fai le foto con Stable Diffusion, <b>da 48 GB</b> quasi tutto, ma i video sono lenti.</p><p class="pi">Con chip Apple e macOS 13 o successivo.</p></div>
+  <div><h3>Hai un altro computer?</h3><p><b>Noleggi una scheda grafica</b> dentro l'app e fai tutto anche da un portatile.</p><p class="pi">La paghi al minuto a RunPod, con il tuo account. La spegni quando hai finito.</p></div>
+</div><p class="sp"><b>E spazio sul disco.</b> Circa 10 GB per l'app, più i modelli che scegli: i più grandi arrivano a 70 GB l'uno. Se noleggi, basta meno di 1 GB. <a href="/prova/it/download">Tutti i requisiti</a></p></section>
+<section class="av"><div><h2>Come faccio ad averla?</h2><a class="b scarica" href="/prova/it/download">Scarica Anymatix gratis</a><small>Per Windows, Mac e Linux. <a href="/prova/it/download">Oppure chiedi a Claude di installarla</a></small></div>
+<ol><li><b>Scaricala</b>Sono circa 330 MB.</li><li><b>Aprila</b>Installa da sola quello che le serve.</li><li><b>Scegli una card e scrivi cosa vuoi</b>La prima volta scarica il modello. Poi sbagli quanto vuoi.</li></ol></section>
+<div class="vecchi">
+<section class="band wide">
+  <h2>Anymatix 1.2 in un minuto</h2>
+  <figure style="margin:40px 0 0">
+  <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="Anymatix 1.2 in un minuto"></video><button class="bigplay" type="button" aria-label="Guarda il video"><i></i></button>
+    <figure class="turn"><img src="/home/collections.webp" alt="Cinque immagini dalle collezioni di Anymatix: una donna in completo giallo sul bordo di una piscina, una donna anziana in kimono azzurro sotto i ciliegi in fiore, un fornaio al lavoro, un uomo in cappotto cammello con un caffè e nastri di cromo liquido"></figure>
+    <figure class="turn"><video src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="none" aria-label="Una clip in riproduzione accanto alla sua timeline dei keyframes, con il cursore che passa su tre immagini"></video></figure>
+  </div>
+  <div class="turns"><button type="button" aria-pressed="true">Video</button><button type="button" aria-pressed="false">Collezioni</button><button type="button" aria-pressed="false">Keyframes</button></div>
+  </figure>
+</section>
+
+<section class="band jobs">
+  <figure class="screen"><img src="/home/start-jobs.webp" alt="La pagina Start di Anymatix: creare, modificare, allargare e controllare un'immagine; creare e controllare un video; creare audio, una voce, un parlato"></figure>
+  <div class="jt">
+    <h2>Card</h2>
+    <p class="sub">Ogni strumento è una card: un prompt, le tue immagini e il pulsante Avvia. Apri quella che ti serve dalla pagina Start e usala.</p>
+    <dl>
+      <dt>Immagini</dt><dd>Generazione immagini, Modifica foto con prompt, Rimozione background, Allarga foto, Upscale</dd>
+      <dt>Video</dt><dd>Keyframes, Da foto a video, Lip Sync, Motion Control, Upscale</dd>
+      <dt>Audio</dt><dd>Clonazione vocale, Da testo a voce, Musica, Effetti sonori, Trascrizione</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="band wide">
+  <h2>Workspace</h2>
+  <p class="sub">L'intero progetto in una schermata: tutte le card che usi, con i loro risultati.</p>
+  <figure class="screen"><img src="/home/workspace.webp" alt="Il workspace di Anymatix: a sinistra una sezione con gli abiti di un personaggio, a destra uno degli abiti aperto"></figure>
+  <div class="snd four">
+    <div><b>Sezioni</b><p>Tieni insieme abiti, pose, voci e sfondi, pronti da trascinare in una card.</p></div>
+    <div><b>Card collegate</b><p>Il risultato di una card diventa l'input della successiva.</p></div>
+    <div><b>Coda delle generazioni</b><p>Metti in coda le generazioni e lascia lavorare la scheda grafica.</p></div>
+    <div><b>Cronologia delle generazioni</b><p>Ogni generazione resta salvata nella sua card. Puoi tornare a quella che vuoi.</p></div>
+  </div>
+</section>
+
+<section class="band wide">
+  <h2>Collezioni</h2>
+  <p class="sub">Card raggruppate per tema, ognuna con l'immagine che ha creato. Iscriviti a una collezione e apri le sue card nell'app.</p>
+  <figure class="screen"><img src="/home/collections.webp" alt="Cinque immagini dalle collezioni di Anymatix: una donna in completo giallo sul bordo di una piscina, una donna anziana in kimono azzurro sotto i ciliegi in fiore, un fornaio al lavoro, un uomo in cappotto cammello con un caffè e nastri di cromo liquido"></figure>
+</section>
+
+<section class="band">
+  <p class="chap">Immagini</p>
+  <h2>Modifica foto con prompt</h2>
+  <p class="sub">Modifica una foto scrivendo cosa vuoi.</p>
+  <div class="pair" data-ui="qwen">
+    <figure class="pic" style="--r:-1.6deg"><img src="/home/vespa-red-900.jpg" alt="Uno scooter rosso parcheggiato sui sampietrini bagnati davanti a un palazzo color ocra chiaro"></figure>
+    <div class="pcard" style="--r:1.3deg"><p>Rendi lo scooter verde menta e aggiungi dietro un cesto di vimini pieno di fiori.</p><small>Card Qwen Image 2.1 Edit</small></div>
+    <figure class="pic" style="--r:2.1deg"><img src="/home/vespa-mint.jpg" alt="Lo stesso scooter nella stessa strada, ora verde menta, con dietro un cesto di vimini pieno di rose e lavanda"></figure>
+  </div>
+</section>
+
+<section class="band duo">
+  <div class="col"><figure class="screen cut"><img src="/home/cut-before.jpg" alt="Un uomo con una giacca blu corre sotto la pioggia, alle sue spalle un parcheggio"><span class="wipe"><img src="/home/cut-after.webp" alt="Lo stesso uomo su sfondo trasparente"></span></figure><h3>Rimozione background</h3><p>Ritaglia una persona o un oggetto e lascia lo sfondo trasparente.</p></div>
+  <div class="col"><figure class="screen ext"><img src="/home/extend-after.jpg" alt="La foto di un loft vuoto che diventa più larga dell'originale"><i></i></figure><h3>Allarga foto</h3><p>Rende una foto più larga o più alta. Dentro il riquadro c'è l'originale, il resto è generato.</p></div>
+</section>
+
+<section class="band">
+  <h2>Generazione immagini</h2>
+  <p class="sub">Una foto a partire da una descrizione scritta.</p>
+  <div class="pair two" data-ui="moss">
+    <div class="pcard" style="--r:-2deg"><p>Ritratto iperrealistico in primo piano di un uomo di mezza età qualunque, dall'aspetto ordinario, con un grosso naso a patata, barba corta grigia a chiazze, vecchie cicatrici da acne, doppio mento e occhi stanchi con le borse, mezzo sorriso un po' impacciato, luce principale da studio morbida e perfetta, sfondo grigio neutro, 85mm, ogni poro visibile, fotografia non ritoccata.</p><small>Card Moss Image</small></div>
+    <figure class="pic" style="--r:1.2deg"><img src="/home/plain-face.jpg" alt="Primo piano di un uomo di mezza età dall'aspetto comune, con il naso grosso, la barba corta e vecchie cicatrici da acne, che accenna un mezzo sorriso impacciato in una luce morbida e uniforme"></figure>
+  </div>
+</section>
+
+<section class="band wide">
+  <p class="chap">Video</p>
+  <h2>Keyframes</h2>
+  <p class="sub">Una timeline per le tue immagini. Metti ognuna nel punto che vuoi e ottieni un unico video che passa da tutte.</p>
+  <figure class="screen"><video class="w" src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="metadata" data-inview aria-label="Una clip in riproduzione accanto alla sua timeline dei keyframes, con il cursore che passa su tre immagini"></video><video class="t" src="/home/keyframes-tall.mp4" poster="/home/keyframes-tall.jpg" muted loop playsinline preload="none" data-inview aria-label="Una clip in riproduzione sopra la sua timeline dei keyframes"></video></figure>
+  <p class="note">Card MiniMax H3 Keyframes. Anche con LTX 2.5. Keyframes e MiniMax H3 sono in beta chiusa.</p>
+</section>
+
+<section class="band">
+  <h2>Da foto a video</h2>
+  <p class="sub">Fa muovere e parlare una foto, con un prompt.</p>
+  <div class="pair" data-ui="i2v">
+    <figure class="pic" style="--r:-2.2deg"><img src="/home/still-balcony.jpg" alt="Una donna che ride su un balcone soleggiato in riva al mare"><figcaption>L'immagine di partenza.</figcaption></figure>
+    <div class="pcard" style="--r:1.5deg"><p>Gira la testa verso il mare e la risata si scioglie in un sorriso. Dice: «Adoro questo posto». …</p><small>Card LTX 2.3 Image to Video</small></div>
+    <figure class="pic film" style="--r:1.7deg"><video src="/home/balcony.mp4" poster="/home/still-balcony.jpg" muted loop playsinline preload="metadata" data-inview></video></figure>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Lip Sync</h2>
+  <p class="sub">Trascina una canzone o una voce: la persona nella foto canta o parla.</p>
+  <div class="pair" data-ui="ia2v">
+    <figure class="pic" style="--r:-1.8deg"><img src="/home/sing-still.jpg" alt="Una ragazza con un bomber di raso verde petrolio, di notte sul tetto di un palazzo, alle sue spalle una città piena di neon"><figcaption>L'immagine di partenza.</figcaption></figure>
+    <div class="pcard" style="--r:1.2deg"><p>Canta guardando in camera, con un lip sync preciso, voce soffiata e atteggiamento pop. Prima legge lo schermo del tablet, poi guarda dritto in camera. La camera arretra lentamente dall'inquadratura iniziale.</p><div class="atile"><img src="/home/sing-audio.jpg" alt=""><span>song.mp3, trascinato nella card</span></div><small>Card LTX 2.3 Image Audio to Video</small></div>
+    <figure class="pic film" style="--r:1.9deg"><video src="/home/sing.mp4" poster="/home/sing-poster.jpg" muted loop playsinline preload="metadata" data-inview></video><button class="sound" type="button">Attiva audio</button></figure>
+  </div>
+</section>
+
+<section class="band wide">
+  <h2>Motion Control</h2>
+  <p class="sub">Il tuo personaggio ripete i movimenti di una persona in un altro video.</p>
+  <figure class="screen"><video src="/home/control-two.mp4" poster="/home/control-two.jpg" muted loop playsinline preload="metadata" data-inview aria-label="Una donna saluta con la mano e parla; a destra un'altra donna fa lo stesso gesto, a tempo con lei"></video></figure>
+  <p class="note">Card LTX 2.5 Control Video</p>
+</section>
+
+<section class="band">
+  <p class="chap">Audio</p>
+  <h2>Voci, musica ed effetti sonori</h2>
+  <div class="snd">
+    <div><b>Clonazione vocale</b><p>Legge qualsiasi testo con una voce che hai registrato.</p></div>
+    <div><b>Da testo a voce</b><p>Legge un testo ad alta voce, in molte lingue.</p></div>
+    <div><b>Musica</b><p>Crea una canzone dal tuo testo e da uno stile, oppure fa il remix di una esistente.</p></div>
+    <div><b>Effetti sonori</b><p>Crea un suono da una descrizione.</p></div>
+    <div><b>Trascrizione</b><p>Trascrive ogni parola di una clip, con il momento in cui viene detta.</p></div>
+  </div>
+</section>
+
+<section class="band three">
+  <div class="col"><figure class="pic" style="--r:-1.1deg"><img src="/home/new-model.jpg" alt="Due minuscoli traslocatori in tuta rossa portano una scatola di cartone luminosa su un portatile, come in un trasloco"></figure><h3>Libreria modelli</h3><p>Installa un modello con un clic. Cerca anche su Civitai; l'installazione da Civitai è in beta chiusa.</p></div>
+  <div class="col"><figure class="pic" style="--r:2.4deg"><img src="/home/rent-gpu.jpg" alt="Un piccolo portatile su una scrivania davanti a una finestra, di notte; fuori, una scheda grafica grande come un grattacielo illumina di rosso la città"></figure><h3>Noleggio GPU</h3><p>Una scheda grafica potente al minuto, sul tuo account RunPod.</p></div>
+  <div class="col"><figure class="pic" style="--r:-1.8deg"><img src="/home/ask-ai.jpg" alt="Un piccolo robot bianco su una sedia da regista rossa parla in un megafono, in un set cinematografico in miniatura"></figure><h3>Agenti</h3><p>Chiedi un video a Claude o Codex. Lo fanno in Anymatix.</p><a href="/prova/film" class="more">Guarda come Claude ha fatto il nostro video</a></div>
+  <p class="all">Nano Banana, Seedance e Veo girano online, con i tuoi crediti Comfy.</p>
+  <p class="all"><a href="/prova/it/features" class="more">Tutte le funzioni</a></p>
+</section>
+
+</div>
+
+<footer class="foot2"><p class="fby">Realizzato da: <a href="https://make-become.github.io/" translate="no">make become</a></p><p class="flinks"><a href="/prova/it/features">Tutte le funzioni</a> · <a href="/prova/it/download">Scarica</a> · <a href="/prova/terms">Termini</a> · <a href="/prova/privacy">Privacy</a></p><p>Tutte le immagini e le clip di questa pagina sono state fatte con Anymatix.</p><p class="legal" translate="no">Author: Vincenzo Ciancia — produced and distributed by Pagina 46 Italia S.r.l. unipersonale · VAT IT02579350469</p><p class="by" translate="no">by make become</p></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></svg>
+
+<script>
+// videos start only when they come into view, and pause when they leave it
+(function(){
+  const vids=[...document.querySelectorAll('video')].filter(v=>!v.closest('.filmbox, .foto, .gal'));
+  vids.forEach(v=>{v.removeAttribute('autoplay');v.autoplay=false;v.pause();});
+  if(!('IntersectionObserver' in window)){vids.forEach(v=>v.play().catch(()=>{}));return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.5){v.play().catch(()=>{});}else{v.pause();}}),{threshold:[0,.5]});
+  vids.forEach(v=>io.observe(v));
+})();
+</script>
+<div class="uiv" aria-hidden="true"><div class="uiframe"><div class="amxstage" aria-description="Trascina qui un'immagine">
+  <img class="base" alt=""><img class="base b2" alt="">
+  <div class="gpanel"><div class="tabs" translate="no"><span>Start</span><span>Library</span><span>Collections</span><span class="on">Workspace</span></div>
+    <div class="wsl" translate="no">WORKSPACE</div><div class="tiles"></div><div class="hint gh">Ora prova un'altra card</div></div>
+  <span class="uilit"></span>
+  <div class="veil"><div class="prog"><i></i></div><div class="plab">In esecuzione su questo computer</div></div>
+  <textarea class="pedit" spellcheck="false" aria-label="Prompt"></textarea><img class="dropimg" alt="">
+  <span class="runplay"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><button class="runhalo" type="button" aria-label="Avvia"></button><div class="hint rh">Premi Avvia</div>
+</div><button class="uix" type="button" aria-label="Chiudi">×</button></div><div class="needapp" role="dialog"><b>Questo gira sul tuo computer</b><p>Per usare i tuoi prompt e le tue immagini scarica Anymatix. È gratis. Usa la tua scheda grafica, se ce l'hai, oppure noleggiane una al minuto dentro l'app.</p>
+    <div><a class="dl" href="/prova/it/download">Scarica Anymatix</a><button class="keep" type="button">Continua a esplorare</button></div></div></div>
+<script>
+(() => {
+  // One Anymatix screen for every use case, and it can be (fake) used. Clicking a use case flies its parts into that card;
+  // its result fades out and Run blinks; Run shows a quick progress bar and the result comes back; then the gallery,
+  // which holds all the showcase cards, lights up to suggest another one. The x at the top right closes it, by playing
+  // the opening backwards. Screenshots (1440 x 818) from the throwaway showcase install (tools/anymatix-showcase-install.ts);
+  // the left pane is drawn here, as the workspace holding the four cards.
+  const UW = 1440, UH = 818, RUN = [980, 505];
+  const UI = {
+    qwen: { name: 'Qwen Image 2.1 Edit', tile: '/home/vespa-mint.jpg', src: '/home/ui-qwen-image-2-1-edit.webp', res: [814, 80, 334, 334],
+      fly: [['figure.pic:nth-of-type(1)', [1108, 598, 138, 162]], ['.pcard', [554, 560, 540, 233], 'top'], ['figure.pic:nth-of-type(2)', [814, 80, 334, 334]]] },
+    moss: { name: 'Moss Image', tile: '/home/plain-face.jpg', src: '/home/ui-moss-image.webp', res: [814, 80, 334, 334],
+      fly: [['.pcard', [554, 560, 855, 233], 'top'], ['figure.pic', [814, 80, 334, 334]]] },
+    i2v: { name: 'LTX 2.3 Image to Video', tile: '/home/still-balcony.jpg', src: '/home/ui-ltx-2-3-image-to-video.webp', res: [807, 74, 348, 348],
+      fly: [['figure.pic:nth-of-type(1)', [1212, 594, 192, 192]], ['.pcard', [554, 560, 641, 233], 'top'], ['figure.pic:nth-of-type(2)', [807, 74, 348, 348]]] },
+    ia2v: { name: 'LTX 2.3 Image Audio to Video', tile: '/home/sing-still.jpg', src: '/home/ui-ltx-2-3-image-audio-to-video.webp', res: [807, 74, 348, 348],
+      fly: [['figure.pic:nth-of-type(1)', [1232, 594, 172, 192]], ['.pcard', [554, 560, 473, 233], 'top'], ['.atile', [1040, 600, 172, 186]], ['figure.pic:nth-of-type(2)', [807, 74, 348, 348]]] } };
+  const KEYS = Object.keys(UI), TILE = k => { const n = KEYS.indexOf(k); return [21 + (n % 3) * 151, 146 + Math.floor(n / 3) * 190, 124, 124]; };
+  const ov = document.querySelector('.uiv'), fr = ov.querySelector('.uiframe'), st = fr.querySelector('.amxstage');
+  const [b1, b2] = st.querySelectorAll('.base'), lit = st.querySelector('.uilit'), veil = st.querySelector('.veil'), bar = veil.querySelector('i'), plab = veil.querySelector('.plab');
+  const halo = st.querySelector('.runhalo'), rh = st.querySelector('.rh'), gh = st.querySelector('.gh'), tiles = st.querySelector('.tiles'), gp = st.querySelector('.gpanel');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const k of KEYS) { const i = new Image(); i.src = UI[k].src;
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'tile'; t.dataset.k = k; const [x, y] = TILE(k);
+    t.style.left = x + 'px'; t.style.top = y + 'px'; t.innerHTML = `<img src="${UI[k].tile}" alt=""><span>${UI[k].name}</span>`; tiles.appendChild(t); }
+  Object.assign(halo.style, { left: RUN[0] - 34 + 'px', top: RUN[1] - 34 + 'px' }); Object.assign(rh.style, { left: RUN[0] + 'px', top: RUN[1] - 58 + 'px' });
+  const ped = st.querySelector('.pedit'), dimg = st.querySelector('.dropimg'), need = ov.querySelector('.needapp');
+  let dirty = false;
+  const pairOf = k => document.querySelector(`.pair[data-ui="${k}"]`);
+  const slotOf = k => { const f = UI[k].fly.find(([q]) => q === 'figure.pic:nth-of-type(1)'); return f && f[1]; };
+  const setPrompt = () => { const f = UI[card].fly.find(([, , how]) => how === 'top'), [x, y, w, h] = f[1];
+    Object.assign(ped.style, { left: x + 12 + 'px', top: y + 36 + 'px', width: w - 26 + 'px', height: h - 48 + 'px' });
+    const pc = pairOf(card) && pairOf(card).querySelector('.pcard p'); ped.value = pc ? pc.textContent.trim() : '';
+    dimg.classList.remove('on'); dimg.removeAttribute('src'); dirty = false; need.classList.remove('on'); };
+  ped.addEventListener('input', () => { dirty = true; });
+  st.addEventListener('dragover', e => { e.preventDefault(); st.classList.add('drag'); });
+  st.addEventListener('dragleave', () => st.classList.remove('drag'));
+  st.addEventListener('drop', e => { e.preventDefault(); st.classList.remove('drag'); const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f || !f.type.startsWith("image/") || !card) return; const sl = slotOf(card); dirty = true;
+    if (sl) { const [x, y, w, h] = sl; Object.assign(dimg.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); dimg.src = URL.createObjectURL(f); dimg.classList.add('on'); } });
+  need.querySelector('.keep').addEventListener('click', e => { e.stopPropagation(); need.classList.remove('on'); phase = 'run'; halo.classList.add('on'); });
+  let opened = null, card = null, flights = [], hidden = [], timers = [], busy = false, phase = '';
+  const T = (f, ms) => timers.push(setTimeout(f, ms));
+  const clearT = () => { timers.forEach(clearTimeout); timers = []; };
+  const place = () => { const fw = Math.min(innerWidth * .94, 1280, innerHeight * .86 * UW / UH), fh = fw * UH / UW;
+    const L = (innerWidth - fw) / 2, Tp = (innerHeight - fh) / 2, k = fw / UW;
+    Object.assign(fr.style, { left: L + 'px', top: Tp + 'px', width: fw + 'px', height: fh + 'px' }); st.style.transform = `scale(${k})`;
+    st.style.setProperty('--hs', Math.max(16, 13 / k) + 'px'); return [L, Tp, k]; };
+  const setVeil = (on, quick) => { const [x, y, w, h] = UI[card].res; Object.assign(veil.style, { left: x - 8 + 'px', top: y - 8 + 'px', width: w + 16 + 'px', height: h + 16 + 'px' });
+    veil.classList.toggle('quick', !!quick); veil.classList.toggle('on', on); };
+  const setLit = () => { const [x, y, w, h] = TILE(card); Object.assign(lit.style, { left: x - 3 + 'px', top: y - 3 + 'px', width: w + 6 + 'px', height: h + 6 + 'px' });
+    tiles.querySelectorAll('.tile').forEach(t => t.classList.toggle('cur', t.dataset.k === card)); };
+  const invite = () => { if (phase === 'running' || phase === 'need') return; phase = 'run'; setVeil(true);
+    T(() => { if (phase === 'run') { halo.classList.add('on'); rh.classList.add('on'); } }, 500); };
+  // Run plays the fake run on every press while the card is untouched (the result blanks, the bar fills, the result comes back);
+  // after an edit to the prompt or a dropped picture it says the app is needed. The ring is only an invitation: the button takes
+  // presses whenever the screen is open, not only while the ring shows (it used to take one press, then the result screenshot took the rest).
+  const run = () => { if (!opened || busy || !card || phase === 'running' || phase === 'need') return; halo.classList.remove('on'); rh.classList.remove('on');
+    gp.classList.remove('glow'); lit.classList.remove('blink'); gh.classList.remove('on'); setVeil(true);
+    if (dirty) { phase = 'need'; need.classList.add('on'); return; }
+    phase = 'running';
+    veil.classList.add('busy'); bar.style.transition = 'none'; bar.style.width = '0%'; plab.textContent = "In esecuzione su questo computer"; void bar.offsetWidth;
+    bar.style.transition = 'width 2.1s cubic-bezier(.55,0,.25,1)'; bar.style.width = '100%';
+    T(() => { plab.textContent = "Fatto"; }, 2100);
+    T(() => { veil.classList.remove('busy'); setVeil(false); }, 2400);
+    T(() => { phase = 'pick'; gp.classList.add('glow'); lit.classList.add('blink'); gh.classList.add('on'); }, 3300); };
+  const pick = k => { if (busy || !opened || k === card || phase === 'running') return; clearT();
+    gp.classList.remove('glow'); lit.classList.remove('blink'); gh.classList.remove('on'); halo.classList.remove('on'); rh.classList.remove('on');
+    card = k; setLit(); setVeil(true, true); setPrompt();
+    b2.src = UI[k].src; b2.classList.add('on'); T(() => { b1.src = UI[k].src; b2.classList.remove('on'); }, 600);
+    T(invite, 700); };
+  const show = pair => { if (opened || busy) return; const key = pair.dataset.ui; if (!UI[key]) return;
+    opened = pair; card = key; const u = UI[key]; b1.src = u.src; const [L, Tp, k] = place(); setLit(); setVeil(false, true); setPrompt(); ped.classList.remove('on'); T(() => ped.classList.add('on'), still ? 0 : 1500);
+    lit.classList.remove('on', 'blink'); gp.classList.remove('glow');
+    ov.classList.remove('closing'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
+    u.fly.forEach(([q, [x, y, w, h], how], i) => { const el = pair.querySelector(q); if (!el) return;
+      const r = el.getBoundingClientRect(), ew = el.offsetWidth, eh = el.offsetHeight, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const rot = parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0;
+      el.style.visibility = 'hidden'; hidden.push(el); if (still) return;
+      const c = el.cloneNode(true); c.classList.add('uifly'); c.classList.remove('sr', 'up', 'in'); c.querySelectorAll('.opens-badge, .sound').forEach(n => n.remove());
+      Object.assign(c.style, { left: cx - ew / 2 + 'px', top: cy - eh / 2 + 'px', width: ew + 'px', height: eh + 'px', visibility: 'visible', filter: 'none', opacity: 1, transition: 'none' });
+      ov.appendChild(c);
+      const tx = L + x * k, ty = Tp + y * k, tw = w * k, th = h * k, sc = Math.min(tw / ew, th / eh);
+      const ux = how === 'top' ? tx + ew * sc / 2 : tx + tw / 2, uy = how === 'top' ? ty + eh * sc / 2 : ty + th / 2;
+      const end = `translate(${ux - cx}px, ${uy - cy}px) scale(${sc}) rotate(0deg)`;
+      flights.push([c, c.animate([{ transform: `rotate(${rot}deg)`, opacity: 1 }, { transform: end, opacity: 1, offset: .72 }, { transform: end, opacity: 0 }],
+                                 { duration: 1500, delay: i * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' })]); flights[flights.length - 1][1].persist(); });   // kept, so closing can play it backwards
+    T(() => lit.classList.add('on'), still ? 0 : 1400); T(invite, still ? 300 : 1700); };
+  const reset = () => { ov.classList.remove('on', 'closing'); ov.setAttribute('aria-hidden', 'true'); flights.forEach(([c]) => c.remove()); flights = [];
+    hidden.splice(0).forEach(n => n.style.visibility = ''); [halo, rh, gh].forEach(n => n.classList.remove('on')); gp.classList.remove('glow');
+    lit.classList.remove('on', 'blink'); veil.classList.remove('on', 'busy'); ped.classList.remove('on'); need.classList.remove('on'); dimg.classList.remove('on'); opened = null; card = null; phase = ''; busy = false; };
+  // closing: the opening played backwards when the card on screen is the one that was clicked; otherwise a plain fade
+  const hide = () => { if (!opened || busy) return; busy = true; clearT(); [halo, rh, gh, ped, need, dimg].forEach(n => n.classList.remove('on')); gp.classList.remove('glow');
+    lit.classList.remove('on', 'blink'); setVeil(false, true);
+    if (still || !flights.length || card !== opened.dataset.ui) { ov.classList.add('closing'); setTimeout(reset, 900); return; }
+    setTimeout(() => { ov.classList.add('closing'); flights.forEach(([, a]) => { a.playbackRate = 1.25; a.reverse(); });
+      Promise.all(flights.map(([, a]) => a.finished)).then(reset, reset); setTimeout(() => busy && reset(), 2600); }, 250); };
+  halo.addEventListener('click', e => { e.stopPropagation(); run(); });
+  tiles.addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) { e.stopPropagation(); pick(t.dataset.k); } });
+  fr.querySelector('.uix').addEventListener('click', e => { e.stopPropagation(); hide(); });
+  // Esc works like the x, from anywhere, the prompt included; with the 'runs on your computer' dialog open it closes the dialog first.
+  addEventListener('keydown', e => { if (e.key !== 'Escape' || !opened) return;
+    if (need.classList.contains('on')) { need.querySelector('.keep').click(); return; }
+    if (document.activeElement === ped) ped.blur(); hide(); });
+  addEventListener('resize', () => { if (opened && !busy) place(); });
+  for (const pair of document.querySelectorAll('.pair[data-ui]')) {
+    const c = pair.querySelector('.pcard'), go = e => { e.preventDefault(); show(pair); };
+    c.classList.add('opens'); c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', "Provalo in Anymatix");
+    const b = document.createElement('span'); b.className = 'opens-badge'; b.innerHTML = '<i></i>' + "Clicca per provarlo"; c.appendChild(b);
+    for (const f of pair.querySelectorAll('figure.pic')) { f.classList.add('opens'); f.addEventListener('click', go); }
+    c.addEventListener('click', go); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); }); }
+  // the sound of the singing example, on demand
+  for (const b of document.querySelectorAll('.sound')) b.addEventListener('click', e => { e.stopPropagation(); const v = b.parentElement.querySelector('video');
+    v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } b.classList.toggle('on', !v.muted); b.textContent = v.muted ? "Attiva audio" : "Disattiva audio"; });
+  // phones have no hover: what hover does (the picture lifts and straightens) happens as it crosses the middle of the screen
+  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('up', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+    document.querySelectorAll('.pair .pic, .pair .pcard, .band.three .col').forEach(n => io.observe(n)); }
+})();
+</script>
+<script>
+(() => {
+  const box = document.querySelector('.filmbox'), v = box.querySelector('video'), b = box.querySelector('.bigplay');
+  const play = () => { box.classList.add('playing'); v.controls = true; v.muted = false; v.play().catch(() => {}); };
+  const rest = () => { box.classList.remove('playing'); v.controls = false; v.load(); };
+  b.addEventListener('click', play);
+  v.addEventListener('ended', rest);
+
+  // The frame turns by itself until somebody chooses: a name or a swipe stops it for good. It waits while the film
+  // plays, under the pointer, out of view, and it never starts for who asked for less motion.
+  const turns = [null, ...box.querySelectorAll('.turn')], names = [...document.querySelectorAll('.turns button')];
+  let at = 0, seen = false, over = false, chosen = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (i) => {
+    at = (i + turns.length) % turns.length;
+    if (at && box.classList.contains('playing')) { v.pause(); rest(); }
+    turns.forEach((t, n) => { if (!t) return;
+      t.classList.toggle('on', n === at);
+      const clip = t.querySelector('video'); if (clip) { if (n === at) clip.play().catch(() => {}); else clip.pause(); } });
+    names.forEach((n, k) => n.setAttribute('aria-pressed', String(k === at)));
+  };
+  const choose = (i) => { chosen = true; show(i); };
+  names.forEach((n, i) => n.addEventListener('click', () => choose(i)));
+  box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; });
+  box.addEventListener('pointerleave', () => { over = false; });
+  let from = null;
+  box.addEventListener('touchstart', (e) => { from = box.classList.contains('playing') ? null : e.touches[0]; }, { passive: true });
+  box.addEventListener('touchend', (e) => { if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY; from = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }, { threshold: .5 }).observe(box);
+  let stood = 0; // seconds the present picture has been in view, undisturbed
+  setInterval(() => { stood = seen && !over && !chosen && !document.hidden && !box.classList.contains('playing') ? stood + 1 : 0;
+    if (stood >= 6) { stood = 0; show(at + 1); } }, 1000);
+})();
+</script>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }),
+                                      { rootMargin: '0px 0px -12% 0px' });
+  for (const band of document.querySelectorAll('.band, .foot, .foot2')) {
+    if (band.getBoundingClientRect().top < innerHeight) continue;
+    const parts = band.matches('.band') ? band.querySelectorAll(':scope > h2, :scope > .sub, :scope > p, .pair > *, .band.three > .col, :scope > .specs, :scope > .dl, :scope > .screen') : [band];
+    [...parts].forEach((n, i) => { n.classList.add('sr'); n.style.setProperty('--d', (i * 0.12) + 's'); io.observe(n); }); }
+})();
+</script>
+<script>
+// The first screen: every try stays in the row, the credits stay at zero. Then the videos, played inside their own card.
+(() => {
+const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)]
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`
+const PLAY = 'M8 5v14l11-7z', PAU = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'
+
+// [still, prompt, seconds of the clip]: the clips are cut from the keyframes video of the same person
+const P = [['fermo', "Una ragazza con un vestito verde"], ['ab1', "Minigonna rossa e camicia"], ['fuoco', "Fuoco nelle mani", 1], ['blu', "Il vestito blu"], ['palloncino', "Un palloncino rosso", 1.3], ['colomba', "Una colomba sulla mano", 1.4], ['ab4', "Un completo nero elegante"], ['salto', "Coriandoli, e lei che festeggia", 1.5], ['giallo', "Il vestito giallo"], ['rosso', "Il vestito diventa rosso", 2.05], ['ab2', "Jeans e camicia bianca"], ['saluta', "Lei che saluta", 1.45], ['ab3', "Un vestito estivo a fiori"]]
+const H = '/prova/home/tries/', F = P.map(([s, t, d]) => {
+  const e = document.createElement(d ? 'video' : 'img')
+  if (d) { e.muted = true; e.playsInline = true; e.preload = 'none'; e.poster = `${H}${s}.webp`; e.src = `${H}${s}.mp4`; e.setAttribute('aria-label', t) }
+  else { e.alt = t; e.src = `${H}${s}.webp` }
+  $('.foto').append(e)
+  return e
+})
+const demo = $('.demo'), row = $('.pv'), txt = $('.conta span'), R = $('.ri'), pau = $('.pau')
+let n = 0, at = 0, seen = 0, typing, held = calm, out = false, left = 2
+const stopped = () => held || out || document.hidden
+function reveal(k) {
+  F.forEach((f, i) => { f.classList.toggle('gi', i == seen); f.classList.remove('on') })
+  if (P[seen][2] && seen != k) F[seen].pause()
+  seen = k
+  F[k].classList.add('on')
+  if (P[k][2]) { F[k].currentTime = 0; F[k].play().catch(() => {}) }
+}
+// the prompt is written first, then the picture comes
+function show(k) {
+  const t = P[k][1]
+  clearInterval(typing)
+  at = k
+  if (calm || !n) { txt.textContent = t; return reveal(k) }
+  let l = 0
+  const step = Math.max(1, Math.round(t.length / 13))
+  typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); reveal(k) } }, 24)
+}
+const mark = b => { $$('.qui', row).forEach(x => x.classList.remove('qui')); void b.offsetWidth; b.classList.add('qui'); left = b.time }
+function add(k) {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.className = P[k][2] ? 'cl' : ''
+  b.style.setProperty('--t', (P[k][2] ? P[k][2] + 1.3 : 2) + 's')
+  b.innerHTML = `<img src="${H}${P[k][0]}.webp" alt=""><i></i>`
+  b.setAttribute('aria-label', P[k][1])
+  b.time = P[k][2] ? P[k][2] + 1.3 : 2
+  b.onclick = () => { show(k); mark(b) }
+  row.append(b)
+  mark(b)
+  const max = innerWidth > 800 ? Math.max(3, Math.floor(demo.clientWidth / (b.offsetWidth + 6)) - 1) : 12
+  while (row.children.length > max) row.firstElementChild.remove()
+  row.scrollLeft = 1e5
+}
+const next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
+function again() {
+  n++
+  const k = n % P.length
+  show(k); add(k)
+  next.textContent = n + 1
+  word.textContent = "prove"
+  zero.classList.remove('batte'); void zero.offsetWidth; zero.classList.add('batte')
+}
+setInterval(() => { if (!stopped() && (left -= .1) <= 0) auto() }, 100)
+function auto() {
+  R.classList.add('giu')
+  setTimeout(() => R.classList.remove('giu'), 190)
+  again()
+}
+function state() {
+  const s = stopped()
+  demo.classList.toggle('ferma-qui', s)
+  if (P[seen][2]) s ? F[seen].pause() : F[seen].ended || F[seen].play().catch(() => {})
+  pau.innerHTML = ic(held ? PLAY : PAU)
+  pau.setAttribute('aria-label', held ? "Riproduci" : "Pausa")
+}
+show(0); add(0); state()
+R.onclick = again
+pau.onclick = () => { held = !held; state() }
+document.addEventListener('visibilitychange', state)
+new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
+addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
+
+// On a phone the app cannot be installed: the download buttons say so, and /download offers to send the link to a computer.
+if (/Android|iPhone|iPod|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+  $$('a.scarica').forEach(a => { a.textContent = "Scaricala sul computer" })
+
+// ---- the videos. Without this script the cards are plain links to the video pages.
+const ON = 'M4 9v6h4l5 4V5L8 9zM15.5 8.5a5 5 0 0 1 0 7l1.4 1.4a7 7 0 0 0 0-9.8z'
+const OFF = 'M4 9v6h4l5 4V5L8 9zM15 10.4l1.4-1.4 2 2 2-2 1.4 1.4-2 2 2 2-1.4 1.4-2-2-2 2-1.4-1.4 2-2z'
+const FS = 'M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z'
+const NOFS = 'M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z'
+const X = 'M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z'
+const V = $$('.bx')
+let q = null, turned = false
+const turn = matchMedia('(orientation:landscape) and (pointer:coarse)')
+function full(yes) {
+  if (!q) return
+  q.p.classList.toggle('fs', yes)
+  document.documentElement.classList.toggle('ferma', yes || !!q.w)
+  q.f.innerHTML = ic(yes ? NOFS : FS)
+  q.f.setAttribute('aria-label', yes ? "Esci da schermo intero" : "Schermo intero")
+}
+function close() {
+  if (!q) return
+  if (document.fullscreenElement) document.exitFullscreen()
+  full(false)
+  q.v.pause()
+  ;(q.w || q.p).replaceWith()
+  document.documentElement.classList.remove('ferma')
+  q.b.classList.remove('on')
+  q = null
+}
+const leave = () => q && q.w && (history.state || {}).video ? history.back() : close()
+addEventListener('popstate', close)
+// a finger sideways: the next video or the one before; downwards: back to the page
+function swipe(w, i) {
+  let a = null
+  w.addEventListener('touchstart', e => { a = e.touches.length > 1 || e.target.closest('input') ? null : e.touches[0] }, { passive: true })
+  w.addEventListener('touchend', e => {
+    if (!a) return
+    const x = e.changedTouches[0].clientX - a.clientX, y = e.changedTouches[0].clientY - a.clientY
+    a = null
+    if (Math.abs(x) > 60 && Math.abs(x) > 1.5 * Math.abs(y)) open(i + (x < 0 ? 1 : -1))
+    else if (y > 90 && y > 1.5 * Math.abs(x)) leave()
+  }, { passive: true })
+}
+// the card chosen takes the place of the nearest big one, which goes to its place: nothing overlaps
+function stage(c, place) {
+  const before = V.map(b => b.getBoundingClientRect())
+  $$('.bx.on').forEach(b => b.classList.remove('on'))
+  c.classList.add('on')
+  if (innerWidth > 800 && !c.classList.contains('g')) {
+    const y = b => { const k = b.getBoundingClientRect(); return k.top + k.height / 2 }
+    const g = place && place.classList.contains('g') ? place : $$('.bx.g').sort((a, b) => Math.abs(y(a) - y(c)) - Math.abs(y(b) - y(c)))[0]
+    const cls = g.className, mk = document.createComment('')
+    g.className = 'bx'
+    c.className = cls + ' on'
+    g.replaceWith(mk); c.replaceWith(g); mk.replaceWith(c)
+  }
+  if (!calm) V.forEach((b, k) => {
+    const d = b.getBoundingClientRect(), a = before[k]
+    if (Math.abs(a.left - d.left) + Math.abs(a.top - d.top) + Math.abs(a.width - d.width) < 2) return
+    b.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - d.left}px,${a.top - d.top}px) scale(${a.width / d.width},${a.height / d.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' })
+  })
+}
+function open(i) {
+  i = (i + V.length) % V.length
+  const was = q && q.p.classList.contains('fs'), place = q && q.b, b = V[i], grow = innerWidth <= 800 || innerHeight <= 500
+  close()
+  if (!grow) stage(b, place)
+  const a = $('a', b), im = $('img', a), title = im.alt, poster = im.getAttribute('src'), p = document.createElement('div')
+  p.className = 'pp'
+  p.innerHTML = `<video playsinline></video>
+<div class="co"><button class="pg" aria-label="${"Pausa"}">${ic(PAU)}</button><input type="range" min="0" max="1000" value="0" aria-label="${"Posizione nel video"}"><button class="au" aria-label="${"Disattiva audio"}">${ic(ON)}</button><button class="sf"></button><button class="xx" aria-label="${"Chiudi"}">${ic(X)}</button></div>
+<div class="fi"><b></b><button class="nx2">${"Video successivo"}</button><button class="an">${"Rivedi"}</button><p>${"Condividi questo video"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"Copia il link"}</button></div></div>`
+  $('.fi b', p).textContent = title
+  let w = null
+  if (grow) {
+    const from = b.getBoundingClientRect()
+    w = document.createElement('div')
+    w.className = 'velo'
+    w.append(p)
+    document.body.append(w)
+    const to = p.getBoundingClientRect()
+    if (!calm) p.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' })
+    swipe(w, i)
+    if (!(history.state || {}).video) history.pushState({ video: 1 }, '')   // the phone's back button closes the video
+  } else b.append(p)
+  const v = $('video', p), r = $('input', p), g = $('.pg', p), s = $('.au', p)
+  v.poster = poster; v.src = poster.replace(/webp$/, 'mp4'); v.setAttribute('aria-label', title)
+  q = { p, b, v, i, w, f: $('.sf', p) }
+  full(!!was || turn.matches)
+  v.onclick = g.onclick = () => v.paused ? v.play().catch(() => {}) : v.pause()
+  v.onplay = () => { p.classList.remove('finito', 'fermo'); g.innerHTML = ic(PAU); g.setAttribute('aria-label', "Pausa") }
+  v.onpause = () => { p.classList.add('fermo'); g.innerHTML = ic(PLAY); g.setAttribute('aria-label', "Riproduci") }
+  v.ontimeupdate = () => { if (v.duration) { r.value = 1000 * v.currentTime / v.duration; r.style.setProperty('--p', r.value / 10 + '%') } }
+  r.oninput = () => { v.currentTime = r.value / 1000 * v.duration }
+  s.onclick = () => { v.muted = !v.muted; s.innerHTML = ic(v.muted ? OFF : ON); s.setAttribute('aria-label', v.muted ? "Attiva audio" : "Disattiva audio") }
+  v.onended = () => p.classList.add('finito')
+  $('.xx', p).onclick = leave
+  $('.an', p).onclick = () => { v.currentTime = 0; v.play() }
+  $('.nx2', p).onclick = () => open(i + 1)
+  q.f.onclick = () => {
+    const yes = !p.classList.contains('fs')
+    turned = false
+    full(yes)
+    if (yes && p.requestFullscreen) p.requestFullscreen().catch(() => {})
+    else if (document.fullscreenElement) document.exitFullscreen()
+  }
+  const u = new URL(a.getAttribute('href'), 'https://www.anymatix.com').href, e = encodeURIComponent, U = k => e(u + '?utm_source=' + k + '&utm_medium=share'), T = e(title + ' · Anymatix')
+  const S = { WhatsApp: () => 'https://wa.me/?text=' + T + '%20' + U('whatsapp'), Facebook: () => 'https://www.facebook.com/sharer/sharer.php?u=' + U('facebook'), X: () => 'https://twitter.com/intent/tweet?text=' + T + '&url=' + U('x'), Telegram: () => 'https://t.me/share/url?url=' + U('telegram') + '&text=' + T, LinkedIn: () => 'https://www.linkedin.com/sharing/share-offsite/?url=' + U('linkedin'), Reddit: () => 'https://www.reddit.com/submit?url=' + U('reddit') + '&title=' + T }
+  $$('.sh', p).forEach(x => { x.onclick = () => window.open(S[x.textContent](), '_blank', 'noopener') })
+  $('.lk', p).onclick = x => navigator.clipboard.writeText(u).then(() => { x.target.textContent = "Link copiato" }, () => prompt("Copia il link", u))
+  v.play().catch(() => {})
+  const top = b.offsetTop + b.parentElement.getBoundingClientRect().top, end = top + b.offsetHeight
+  if (!w && !p.classList.contains('fs') && (top < 64 || end > innerHeight)) scrollBy({ top: (top + end - innerHeight - 64) / 2, behavior: calm ? 'auto' : 'smooth' })
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('.bx>a')
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(V.indexOf(a.parentElement)) }
+  else if (q && e.isTrusted && e.target.isConnected && !e.target.closest('.pp')) leave()
+})
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full(false) })
+addEventListener('keydown', e => { if (e.key == 'Escape' && q) q.p.classList.contains('fs') ? full(false) : leave() })
+turn.addEventListener('change', () => {
+  if (!q) return
+  if (turn.matches && !q.p.classList.contains('fs')) { turned = true; full(true) }
+  else if (!turn.matches && turned) { turned = false; full(false) }
+})
+})()
+</script>
+</body>
+</html>
