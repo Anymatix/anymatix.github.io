@@ -255,7 +255,7 @@ a.dl:hover{background:var(--rosso);}
 /* The page above the old sections (owner, 2026-12-23): sand, flat, no shadows. Tokens shared with src/lib/site.css. */
 :root{--sabbia:#debb97;--chiaro:#f0dfcc;--ink:#17120d;--ink2:#17120dc4;--rosso:#df1c3c;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
-html,body{overflow-x:clip}
+.vecchi{overflow:hidden}
 body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--sabbia);-webkit-font-smoothing:antialiased}
 h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.055em;text-wrap:balance}
 .gal h2,.sv h2,.av h2{font-size:clamp(44px,6.6vw,112px);line-height:.95}
@@ -316,6 +316,8 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .cr .ze{margin-top:14px;color:var(--rosso);font-size:clamp(22px,1.9vw,30px)}
 .cr .ze b{font-size:clamp(110px,min(12.5vw,22vh),210px);line-height:.8;margin-bottom:.06em;transform-origin:100% 100%}
 .batte{animation:ba .2s ease-out}@keyframes ba{40%{transform:scale(1.09)}}
+
+.dopo{display:none}
 
 /* the videos */
 .gal{background:var(--chiaro);padding:clamp(64px,8vw,130px) var(--m)}
@@ -387,19 +389,25 @@ html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
 
 @media(max-width:1150px){.gr{grid-template-columns:repeat(4,1fr)}.bx.d{grid-row:4/6}}
 @media(max-width:800px){
-.topbar{top:14px;left:18px;right:18px;gap:16px}.topbar .no{display:none}
-.su{height:auto;max-height:none;min-height:0;padding:72px 18px 34px;display:grid;grid-template-columns:1fr auto 1fr;align-content:start}
-.di,.demo,.az,.cr,.prove{display:contents}
-h1,.so,.foto,.conta,.pv,.sc,.di dl{grid-column:1/-1}
-h1{order:1;font-size:calc(17.2vw*var(--h1))}.so{order:2;margin:12px 0 0}
-.foto{order:3;position:relative;inset:auto;width:auto;height:29svh;margin:10px -18px 0;-webkit-mask:none;mask:none}.foto>*{object-position:50% 0}
-.conta{order:4;margin:12px 0 10px;font-size:clamp(15px,4.45vw,20px);min-height:1.15em}
-.ri{order:6;grid-column:2;align-self:end;font-size:27px;margin:0 12px}
-.cr p{order:7;font-size:16px;align-self:end;position:relative;z-index:3}.cr p:first-child{order:5;grid-column:1;text-align:left}.cr .ze{grid-column:3;margin:0;font-size:16px;text-align:right}.cr b{font-size:52px}.cr .ze b{font-size:92px;margin-bottom:.06em}
-.pv{order:8;height:78px;margin:22px -18px 0;padding:0 18px 0 78px;overflow-x:auto;scrollbar-width:none}.pv button{flex:none}
-.prove .pau{order:8;grid-column:1/-1;grid-row:7;justify-self:start;width:54px;height:78px;margin-top:22px;z-index:2}.pv{grid-row:7}
-h1{grid-row:1}.so{grid-row:2}.foto{grid-row:3}.conta{grid-row:4}.ri,.cr p{grid-row:5}.sc{grid-row:8}.di dl{grid-row:9}
-.sc{justify-self:start;margin-top:26px}.di dl{margin:28px 0 0;grid-template-columns:1fr;gap:18px}.di dd{font-size:17px}
+.topbar{top:12px;left:18px;right:18px;gap:16px}.topbar .no{display:none}
+/* one screen: the words, she whole in the middle with the numbers at her sides, one row to play with */
+.su{--fila:56px;--pie:14px;height:100svh;min-height:480px;max-height:900px;padding:66px 18px var(--pie);display:flex;flex-direction:column}
+.di,.demo,.az{display:contents}.su .sc,.su dl{display:none}
+h1{order:1;font-size:calc(min(16.6vw,11svh)*var(--h1))}
+.so{order:2;margin:8px 0 0;font-size:clamp(15px,4.6vw,20px)}
+.foto{order:3;position:relative;inset:auto;flex:1;min-height:0;width:auto;margin:8px -18px 0;-webkit-mask:none;mask:none}
+.foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
+.foto{overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 40px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 40px),#0000)}
+.conta{order:4;margin:10px 0 9px;font-size:clamp(15px,4.6vw,20px);min-height:1.15em}
+.prove{order:5;height:var(--fila);margin-right:150px}
+.pv{flex:1;overflow:clip}
+.ri{position:absolute;z-index:3;right:18px;bottom:var(--pie);height:var(--fila);width:140px;justify-content:center;padding:0;font-size:25px}
+.cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--fila) + 58px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
+.cr p,.cr .ze{font-size:15px;margin:0}.cr .ze{text-align:right}.cr .ze span{width:min-content;margin-left:auto}
+.cr b{font-size:46px}.cr .ze b{font-size:84px;margin-bottom:.06em}
+html:is([lang=en],[lang=de],[lang=ja]) .ri{font-size:21px}html[lang=es] .ri{font-size:23px}html[lang=ja] .cr .ze span{width:5em}
+.dopo{display:block;padding:26px 18px 44px}.dopo dl{margin:28px 0 0;display:grid;gap:18px}
+.dopo dt{font-weight:700;font-size:20px;letter-spacing:-.03em;margin-bottom:4px}.dopo dd{font-size:17px;line-height:1.4;margin:0}
 .gr{grid-template-columns:1fr 1fr}.bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}
 .av{grid-template-columns:1fr}.tre{grid-template-columns:1fr}
 }
@@ -430,6 +438,12 @@ h1{grid-row:1}.so{grid-row:2}.foto{grid-row:3}.conta{grid-row:4}.ri,.cr p{grid-r
   </div>
   <div class="cr"><p><b class="pr">1</b><span>번 시도</span></p><p class="ze"><b>0</b><span>크레딧 사용</span></p></div>
 </main>
+<section class="dopo"><a class="b scarica" href="/prova/ko/download">Anymatix 무료 다운로드</a>
+    <dl>
+      <div><dt>“이게 뭐예요?”</dt><dd>AI로 사진, 영상, 목소리, 노래를 만드는 앱이에요. 원하는 것을 쓰면 클라우드 없이 내 컴퓨터에서 만들어 줍니다.</dd></div>
+      <div><dt>“얼마예요?”</dt><dd>0원! 무료예요. 컴퓨터 성능이 부족하면 그래픽 카드를 분 단위로 빌리면 됩니다.</dd></div>
+    </dl>
+</section>
 <section class="gal" id="videos">
   <h2>무엇을 할 수 있나요?</h2>
   <div class="gr">
@@ -824,9 +838,8 @@ function add(k) {
   b.onclick = () => { show(k); mark(b) }
   row.append(b)
   mark(b)
-  const max = innerWidth > 800 ? Math.max(3, Math.floor(demo.clientWidth / (b.offsetWidth + 6)) - 1) : 12
+  const max = Math.max(2, Math.floor(((innerWidth > 800 ? demo.clientWidth - b.offsetWidth : row.clientWidth) + 6) / (b.offsetWidth + 6)))
   while (row.children.length > max) row.firstElementChild.remove()
-  row.scrollLeft = 1e5
 }
 const next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
 function again() {
