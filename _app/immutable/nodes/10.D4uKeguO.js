@@ -1,0 +1,1 @@
+import{p as o}from"../chunks/DZ-QcdyB.js";import"../chunks/D5xxIPbZ.js";import"../chunks/J3bUF51a.js";function n(n,s){throw o(s,!1),new Error("Beta requests admin is only available in debug mode")}export{n as component};
