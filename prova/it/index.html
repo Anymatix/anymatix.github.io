@@ -406,7 +406,8 @@ h1{order:1;font-size:calc(min(16.6vw,11svh)*var(--h1))}
 .cr p,.cr .ze{font-size:15px;margin:0}.cr .ze{text-align:right}.cr .ze span{width:min-content;margin-left:auto}
 .cr b{font-size:46px}.cr .ze b{font-size:84px;margin-bottom:.06em}
 html:is([lang=en],[lang=de],[lang=ja]) .ri{font-size:21px}html[lang=es] .ri{font-size:23px}html[lang=ja] .cr .ze span{width:5em}
-.dopo{display:block;padding:26px 18px 44px}.dopo dl{margin:28px 0 0;display:grid;gap:18px}
+/* Safari shows the page behind its floating bar: nothing starts there */
+.dopo{display:block;padding:max(108px,100lvh - 100svh + 24px) 18px 44px}.dopo dl{margin:28px 0 0;display:grid;gap:18px}
 .dopo dt{font-weight:700;font-size:20px;letter-spacing:-.03em;margin-bottom:4px}.dopo dd{font-size:17px;line-height:1.4;margin:0}
 .gr{grid-template-columns:1fr 1fr}.bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}
 .av{grid-template-columns:1fr}.tre{grid-template-columns:1fr}
