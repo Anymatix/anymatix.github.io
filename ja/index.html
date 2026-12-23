@@ -403,6 +403,16 @@ a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2
 .bigplay i{position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:clamp(13px,1.6vw,19px) 0 clamp(13px,1.6vw,19px) clamp(22px,2.7vw,32px);border-color:transparent transparent transparent #f2f3f5}
 .bigplay:hover{transform:scale(1.06);background:rgba(210,29,61,.78)}
 .filmbox.playing .bigplay{opacity:0;pointer-events:none}
+/* The frame at the top turns between the film and two parts of the app; the names under it choose one. */
+.filmbox .turn{position:absolute;inset:0;margin:0;background:#0b0c0d;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.filmbox .turn.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.filmbox .turn img,.filmbox .turn video{display:block;width:100%;height:100%;object-fit:cover}
+.turns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px auto 0}
+.turns button{font:600 15px/1 'Instrument Sans';color:#a9b0b9;background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;transition:color .3s,background .3s}
+.turns button:hover{color:#eef1f4}
+.turns button[aria-pressed="true"]{color:#eef1f4;background:rgba(255,255,255,.1)}
+.turns button:focus-visible{outline:2px solid #ece6dc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.filmbox .turn,.filmbox .turn.on{transition:none}}
 .sr{opacity:0;filter:blur(10px);transition:opacity 1s ease var(--d,0s),filter 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .sr.in{opacity:1;filter:none}
 
@@ -519,7 +529,11 @@ a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2
   <p class="hsub">画像を作り、プロンプトで写真を編集し、キーフレームで動かし、声をつける。すべてを1つのアプリで、自分のパソコンで。</p>
   <div class="ctas"><a class="dl" href="/ja/download">Anymatixを無料でダウンロード</a></div>
   <p class="os">プライベート：お使いのWindows、Mac、Linuxパソコンの中で動作します。クラウドもクレジットカードも不要です。</p>
-  <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="1分でわかるAnymatix 1.2"></video><button class="bigplay" type="button" aria-label="ムービーを再生"><i></i></button></div>
+  <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="1分でわかるAnymatix 1.2"></video><button class="bigplay" type="button" aria-label="ムービーを再生"><i></i></button>
+    <figure class="turn"><img src="/home/collections.webp" alt="Anymatixのコレクションから5枚の画像。プールの縁に座る黄色いスーツの女性、桜の下の淡い水色の着物を着た年配の女性、仕事中のパン職人、コーヒーを持つキャメル色のコートの男性、液体クロームのリボン"></figure>
+    <figure class="turn"><video src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="none" aria-label="キーフレームのタイムラインの横で再生されるクリップ。再生ヘッドが3枚の画像を通過していく"></video></figure>
+  </div>
+  <div class="turns"><button type="button" aria-pressed="true">動画</button><button type="button" aria-pressed="false">コレクション</button><button type="button" aria-pressed="false">キーフレーム</button></div>
 </main>
 
 
@@ -547,6 +561,12 @@ a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2
     <div><b>実行キュー</b><p>実行したいものを並べておけば、グラフィックボードが順番に処理します。</p></div>
     <div><b>実行履歴</b><p>実行結果はすべて、それぞれのカードに残ります。いつでも、どれにでも戻れます。</p></div>
   </div>
+</section>
+
+<section class="band wide">
+  <h2>コレクション</h2>
+  <p class="sub">テーマごとにまとめたカード集。どのカードにも、そのカードで作った画像が付いています。コレクションを登録すると、アプリでカードを開けます。</p>
+  <figure class="screen"><img src="/home/collections.webp" alt="Anymatixのコレクションから5枚の画像。プールの縁に座る黄色いスーツの女性、桜の下の淡い水色の着物を着た年配の女性、仕事中のパン職人、コーヒーを持つキャメル色のコートの男性、液体クロームのリボン"></figure>
 </section>
 
 <section class="band">
@@ -799,8 +819,35 @@ a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2
 (() => {
   const box = document.querySelector('.filmbox'), v = box.querySelector('video'), b = box.querySelector('.bigplay');
   const play = () => { box.classList.add('playing'); v.controls = true; v.muted = false; v.play().catch(() => {}); };
+  const rest = () => { box.classList.remove('playing'); v.controls = false; v.load(); };
   b.addEventListener('click', play);
-  v.addEventListener('ended', () => { box.classList.remove('playing'); v.controls = false; v.load(); });
+  v.addEventListener('ended', rest);
+
+  // The frame turns by itself until somebody chooses: a name or a swipe stops it for good. It waits while the film
+  // plays, under the pointer, out of view, and it never starts for who asked for less motion.
+  const turns = [null, ...box.querySelectorAll('.turn')], names = [...document.querySelectorAll('.turns button')];
+  let at = 0, seen = false, over = false, chosen = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (i) => {
+    at = (i + turns.length) % turns.length;
+    if (at && box.classList.contains('playing')) { v.pause(); rest(); }
+    turns.forEach((t, n) => { if (!t) return;
+      t.classList.toggle('on', n === at);
+      const clip = t.querySelector('video'); if (clip) { if (n === at) clip.play().catch(() => {}); else clip.pause(); } });
+    names.forEach((n, k) => n.setAttribute('aria-pressed', String(k === at)));
+  };
+  const choose = (i) => { chosen = true; show(i); };
+  names.forEach((n, i) => n.addEventListener('click', () => choose(i)));
+  box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; });
+  box.addEventListener('pointerleave', () => { over = false; });
+  let from = null;
+  box.addEventListener('touchstart', (e) => { from = box.classList.contains('playing') ? null : e.touches[0]; }, { passive: true });
+  box.addEventListener('touchend', (e) => { if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY; from = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }, { threshold: .5 }).observe(box);
+  let stood = 0; // seconds the present picture has been in view, undisturbed
+  setInterval(() => { stood = seen && !over && !chosen && !document.hidden && !box.classList.contains('playing') ? stood + 1 : 0;
+    if (stood >= 6) { stood = 0; show(at + 1); } }, 1000);
 })();
 </script>
 <script>
