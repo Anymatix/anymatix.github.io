@@ -87,9 +87,15 @@ html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .
 .turns button:focus-visible{outline:2px solid #ece6dc;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.filmbox .turn,.filmbox .turn.on{transition:none}}
 .filmbox video{object-fit:cover}
+.jobs h2{margin-left:0;margin-right:0;text-align:start}
+.jobs dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font:400 16.5px/1.45 'Instrument Sans'}
+.jobs dt{font-weight:600;color:var(--ink)}
+.jobs dd{margin:0;color:var(--ink2)}
 @keyframes wipe{0%,12%{clip-path:inset(0 0 0 100%)}88%,100%{clip-path:inset(0 0 0 0)}}
 @keyframes grow{0%,22%{clip-path:inset(.9% 17.4% .7% 17%)}78%,100%{clip-path:inset(0)}}
 .all .more{margin:0}
+@media (max-width:700px){.jobs dl{grid-template-columns:1fr;gap:4px}
+.jobs dd{margin-bottom:12px}}
 .band h2{font-size:clamp(38px,5vw,76px);letter-spacing:-.05em;line-height:1;color:var(--ink)}
 .band .sub{font-size:clamp(18px,1.5vw,22px);line-height:1.4}
 .band .screen,.pic,.filmbox{border-radius:var(--r);box-shadow:none}
@@ -433,6 +439,12 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 .gb{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);margin:clamp(24px,2.6vw,36px) 0 24px}.gb p{margin:0;padding-top:14px;border-top:2px solid #eef1f459}.gb b{display:block;font-size:clamp(27px,2.8vw,40px);letter-spacing:-.045em;line-height:1.08}.gb span{display:block;margin-top:5px;font-size:17px;line-height:1.3;color:#c9ced4}
 .gb .no{border-color:var(--rosso)}.disco a{font-size:16px}
 @media(max-width:800px){.gb{grid-template-columns:1fr;gap:16px}.disco{padding:24px 18px}}
+/* what you work with: folders, collections, characters, skills (the owner, 2026-12-24: "orientata ai contenuti") */
+.cont{padding-top:0}.qu{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px) clamp(24px,3vw,44px)}
+.qu img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);border:1px solid #eef1f426;box-sizing:border-box}
+.qu h3{margin:18px 0 6px;font-size:clamp(23px,2vw,27px);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}.qu p{margin:0;max-width:33em;font-size:clamp(17px,1.35vw,18px);line-height:1.42;color:#c9ced4}
+.vedi{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 16px;border-radius:99px;background:#2a3038;color:#fff!important;font-size:15px;font-weight:600;line-height:1;text-decoration:none;transition:background .15s}.vedi::before{content:"";width:9px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.vedi:hover{background:var(--rosso)}
+@media(max-width:700px){.qu{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -504,6 +516,15 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
       <div class="bx piu"><a href="/prova/it/video/video-from-a-laptop/"><img src="/prova/home/v/it/video-from-a-laptop.webp" alt="Fare video anche da un portatile" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
       <div class="bx piu"><a href="/prova/it/video/queue-photos-and-videos/"><img src="/prova/home/v/it/queue-photos-and-videos.webp" alt="Mettere in coda foto e video" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
       <div class="bx piu"><a href="/prova/it/video/connect-two-cards/"><img src="/prova/home/v/it/connect-two-cards.webp" alt="Collegare due card" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:55</span></a></div>
+  </div>
+</section>
+<section class="gal cont">
+  <h2>Non parti mai da zero</h2>
+  <div class="qu">
+  <div><img src="/prova/home/casi/cartelle.webp" alt="Una cartella del Workspace con i vestiti di un personaggio" width="1200" height="800" loading="lazy" decoding="async"><h3>Cartelle</h3><p>Nel Workspace, la galleria a sinistra, fai una cartella per ogni lavoro. Foto, video, voci e prompt restano insieme, e da lì li trascini dentro una card.</p></div>
+  <div><img src="/prova/home/casi/collezioni.webp" alt="Una collezione aperta: quindici foto di moda, ognuna con la sua card" width="1200" height="800" loading="lazy" decoding="async"><h3>Collezioni</h3><p>Gallerie di foto e video già riusciti, divise per tema. Apri quello che ti piace, trovi il suo prompt e lo cambi.</p><a class="vedi" href="/prova/it/video/use-collections/">Fammi vedere</a></div>
+  <div><img src="/prova/home/casi/personaggi.webp" alt="Lo stesso uomo in quattro scene: nella neve, al bar, nel parco, in treno" width="1200" height="800" loading="lazy" decoding="async"><h3>Personaggi</h3><p>Viso, vestiti, pose e voce di un personaggio stanno in una cartella. La stessa persona torna in ogni foto e in ogni video.</p><a class="vedi" href="/prova/it/video/create-a-character/">Fammi vedere</a></div>
+  <div><img src="/prova/home/casi/skills.webp" alt="Un microdrama, una presentatrice e un tutorial, fatti con Anymatix" width="1200" height="800" loading="lazy" decoding="async"><h3>Skills</h3><p>Metodi pronti per lavori interi: un personaggio, un microdrama, un video UGC. Colleghi Claude, gli dici cosa vuoi e lui lavora nell’app mentre tu guardi.</p><a class="vedi" href="/prova/it/video/ask-claude/">Fammi vedere</a></div>
   </div>
 </section>
 <section class="sv"><h2>Sì, ma che computer devo avere?</h2><p class="boh">Non sai che computer hai? Scaricala lo stesso: Anymatix guarda il tuo computer e ti dice cosa può fare.</p><div class="tre">
@@ -836,7 +857,7 @@ function open(i) {
   v.play().catch(() => {})
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('.bx>a'), r = e.target.closest('.riga:not(.tutti)')
+  const a = e.target.closest('.bx>a'), r = e.target.closest('.riga:not(.tutti), .vedi')
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(V.indexOf(a.parentElement)) }
   else if (r && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(V.findIndex(b => $('a', b).getAttribute('href') == r.getAttribute('href'))) }
   else if (q && e.isTrusted && e.target.isConnected && !e.target.closest('.pp, .fr')) leave()
