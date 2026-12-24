@@ -286,7 +286,12 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .di dl{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:740px}
 .di dt{font-weight:700;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.03em;margin-bottom:4px}
 .di dd{font-size:clamp(16px,1.2vw,19px);line-height:1.38}
-.az{width:100%;max-width:740px}.az .ri{width:100%;justify-content:center;font-size:clamp(34px,6vh,54px)}
+.az{width:100%;max-width:740px;display:flex;gap:12px}.az .ri{flex:1 1 0;min-width:0;justify-content:center;font-size:clamp(34px,6vh,54px)}
+/* after three tries, the invitation: the button stops calling and the other one speaks */
+.tu{flex:1.15 1 0;min-width:0;display:grid;place-items:center;padding:0 16px;font-size:clamp(19px,2.7vh,25px);line-height:1.1;white-space:normal!important;text-wrap:balance;animation:tu .28s cubic-bezier(.2,.8,.2,1)}.tu[hidden]{display:none}@keyframes tu{from{opacity:0;transform:translateX(30px)}}
+.due .ri{font-size:clamp(26px,4.2vh,40px);animation:none}
+.sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#c41432}
+body:has(.pp) .sempre{display:none}
 .ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ri:hover{background:#c41432}.ri:hover svg{transform:rotate(90deg)}
@@ -340,7 +345,7 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .fi p{font-size:15px;margin-top:14px}
 .fi div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .fi button{border-radius:999px;background:#ffffff24;padding:12px 15px;font:600 15px/1 'Instrument Sans',system-ui}
-.fi .nx2{background:var(--rosso);padding:16px 24px;font-size:17px}.fi .an{background:#fff;color:#000}
+.fi .fa{background:var(--rosso);padding:19px 28px;font-size:19px}.fi .nx2{background:#fff;color:#000}
 .ferma{overflow:hidden}
 .pp.fs{position:fixed;inset:0!important;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw!important;height:100dvh;animation:none}
 .fs .co{left:50%;right:auto;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));min-width:min(100vw,320px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
@@ -397,7 +402,7 @@ h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
 .foto{order:3;position:relative;inset:auto;flex:1;min-height:0;width:auto;margin:6px -18px 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000)}
 .foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 .conta{order:4;margin:10px 0 0;font-size:clamp(15px,4.6vw,20px);line-height:23px;height:23px}
-.az{order:6;margin-top:12px;max-width:none;height:var(--tasti)}.az .ri{height:100%;padding:0 8px;font-size:31px}
+.az{order:6;margin-top:12px;max-width:none;height:var(--tasti)}.az .ri{height:100%;padding:0 8px;font-size:31px}.az.due .ri{font-size:21px}.tu{font-size:17px}
 .cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--tasti) + 51px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
 .cr p,.cr .ze{font-size:15px;margin:0}.cr .ze{text-align:right}.cr .ze span{width:min-content;margin-left:auto}
 .cr b{font-size:clamp(34px,6.6svh,46px)}.cr .ze b{font-size:clamp(58px,12svh,84px);margin-bottom:.06em}
@@ -411,7 +416,7 @@ html[lang=ja] .cr .ze span{width:5em}
 .di{top:58px;bottom:14px;width:60%}.su dl{display:none}
 h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .so{font-size:clamp(15px,2.2vw,20px);margin:6px 0 0}
-.az .ri{width:auto;font-size:24px}
+.az .ri{flex:none;font-size:24px}.tu{flex:none;font-size:17px;padding:0 22px}
 .conta{margin:auto 0 8px;font-size:17px}
 .foto{right:0;width:clamp(330px,46%,420px);overflow:hidden;-webkit-mask:none;mask:none}
 .foto>*{left:44%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
@@ -431,15 +436,16 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/prova/" translate="no"><img class="mk" src="/prova/mark/anymatix-round.png" alt="" width="30" height="30">Anymatix</a><a class="no" href="/prova/features">Features</a><a class="no" href="/prova/blog">Blog</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>English</span></summary><div class="langmenu"><a href="/prova/#lang" lang="en" hreflang="en" aria-current="true">English</a><a href="/prova/de/#lang" lang="de" hreflang="de">Deutsch</a><a href="/prova/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/prova/es/#lang" lang="es" hreflang="es">Español</a><a href="/prova/it/#lang" lang="it" hreflang="it">Italiano</a><a href="/prova/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/prova/ko/#lang" lang="ko" hreflang="ko">한국어</a></div></details><a class="b" href="/prova/download">Download</a>
+  <a class="brand" href="/prova/" translate="no"><img class="mk" src="/prova/mark/anymatix-round.png" alt="" width="30" height="30">Anymatix</a><a class="no" href="/prova/features">Features</a><a class="no" href="/prova/blog">Blog</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>English</span></summary><div class="langmenu"><a href="/prova/#lang" lang="en" hreflang="en" aria-current="true">English</a><a href="/prova/de/#lang" lang="de" hreflang="de">Deutsch</a><a href="/prova/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/prova/es/#lang" lang="es" hreflang="es">Español</a><a href="/prova/it/#lang" lang="it" hreflang="it">Italiano</a><a href="/prova/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/prova/ko/#lang" lang="ko" hreflang="ko">한국어</a></div></details><a class="b" href="/prova/download" data-from="top">Download</a>
 </header>
+<a class="b sempre scarica" href="/prova/download" data-from="bar">Download Anymatix, free</a>
 <main class="su">
   <div class="foto"></div>
   <div class="di">
     <h1>Mess up all you want.</h1>
     <p class="so">You need no credits to use Anymatix.</p>
     <p class="conta" aria-hidden="true"><i>Prompt:</i> <span></span></p>
-    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>Do it again</span></button></div>
+    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>Do it again</span></button><a class="b tu" href="/prova/download" data-from="tries" hidden>Do it yourself, free</a></div>
     <dl>
       <div><dt>“What is it?”</dt><dd>An app for making photos, videos, voices and songs with AI. Write what you want and it makes it on your computer, with no cloud.</dd></div>
       <div><dt>“How much is it?”</dt><dd>Nothing! It is free. If your computer is not up to it, you rent a graphics card by the minute.</dd></div>
@@ -490,7 +496,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
   <div><h3>Or a Mac</h3><p><b>Easiest: rent a graphics card</b> inside the app and do everything, videos too.</p><p>On the Mac itself, <b>from 16 GB</b> you can make photos with Stable Diffusion, <b>from 48 GB</b> almost everything, but videos are slow.</p><p class="pi">With an Apple chip and macOS 13 or later.</p></div>
   <div><h3>Another computer?</h3><p><b>Rent a graphics card</b> inside the app and do everything, even from a laptop.</p><p class="pi">You pay RunPod by the minute, with your own account. Turn it off when you are done.</p></div>
 </div><p class="sp">Anymatix installs ComfyUI and recommends the model size for your graphics card. </p><p class="sp"><b>And disk space.</b> About 10 GB for the app, plus the models you choose: the largest are up to 70 GB each. If you rent, less than 1 GB is enough. <a href="/prova/download">All the requirements</a></p></section>
-<section class="av"><div><h2>How do I get it?</h2><a class="b scarica" href="/prova/download">Download Anymatix, free</a><small>For Windows, Mac and Linux. <a href="/prova/download">Or ask Claude to install it</a></small><small>Private: it runs on your own Windows, Mac or Linux computer. No cloud, no credit card.</small></div>
+<section class="av"><div><h2>How do I get it?</h2><a class="b scarica" href="/prova/download" data-from="end">Download Anymatix, free</a><small>For Windows, Mac and Linux. <a href="/prova/download">Or ask Claude to install it</a></small><small>Private: it runs on your own Windows, Mac or Linux computer. No cloud, no credit card.</small></div>
 <ol><li><b>Download it</b>It is about 330 MB.</li><li><b>Open it</b>It installs what it needs by itself.</li><li><b>Choose a card and write what you want</b>The first time, it downloads the model. Then mess up all you want.</li></ol></section>
 <div class="vecchi">
 <section class="band jobs">
@@ -832,7 +838,7 @@ function write(t, then) {
   const step = Math.max(1, Math.round(t.length / 13))
   typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); then() } }, 24)
 }
-const next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
+const mine = $('.tu'), next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
 function again() {
   n++
   const k = n % P.length
@@ -843,6 +849,7 @@ function again() {
   R.classList.remove('ora')
   next.textContent = n + 1
   word.textContent = "tries"
+  if (n == 3) { mine.hidden = false; mine.parentElement.classList.add('due') }   // the hand is warm: now the offer
   zero.classList.remove('batte'); void zero.offsetWidth; zero.classList.add('batte')
 }
 // Nothing runs by itself: after a while the next prompt is written and waits, and only the button makes the picture.
@@ -860,6 +867,11 @@ reveal(0)
 R.onclick = again
 document.addEventListener('visibilitychange', state)
 new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
+// the download button that stays at hand: not over the first screen, the last one or the legal line, which have their own say
+const own = new Set([$('.su')]), hand = $('.sempre'), here = new IntersectionObserver(e => { e.forEach(x => own[x.isIntersecting ? 'add' : 'delete'](x.target)); hand.classList.toggle('su-b', !own.size) }, { threshold: .3 })
+;['.su', '.av', '.foot2'].forEach(x => here.observe($(x)))
+// which invitation works: the name of the button, nothing about the person
+document.addEventListener('click', e => { const a = e.target.closest('a[data-from]'); if (a && window.umami && umami.track) try { umami.track('home_cta', { from: a.dataset.from }) } catch {} })
 addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
 
 // On a phone the app cannot be installed: the download buttons say so, and /download offers to send the link to a computer.
@@ -962,12 +974,13 @@ function player(i, v, next) {
   const a = $('a', V[i]), im = $('img', a), title = im.alt, poster = im.getAttribute('src'), p = document.createElement('div')
   p.className = 'pp'
   p.innerHTML = `<div class="co"><button class="pg" aria-label="${"Pause"}">${ic(PAU)}</button><input type="range" min="0" max="1000" value="0" aria-label="${"Position in the video"}"><button class="au" aria-label="${"Sound off"}">${ic(ON)}</button><button class="sf"></button><button class="xx" aria-label="${"Close"}">${ic(X)}</button></div>
-<div class="fi"><b></b><button class="nx2">${"Next video"}</button><button class="an">${"Watch again"}</button><p>${"Share this video"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"Copy the link"}</button></div></div>`
+<div class="fi"><b></b><a class="b fa" data-from="video">${"Do it yourself, free"}</a><button class="nx2">${"Next video"}</button><button class="an">${"Watch again"}</button><p>${"Share this video"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"Copy the link"}</button></div></div>`
   p.prepend(v)
   $('.fi b', p).textContent = title
-  const r = $('input', p), g = $('.pg', p), s = $('.au', p), mine = () => q && q.p == p
+  $('.fa', p).href = mine.href
+  const r = $('input', p), g = $('.pg', p), s = $('.au', p), live = () => q && q.p == p
   v.poster = poster; v.src = poster.replace(/webp$/, 'mp4'); v.setAttribute('aria-label', title)
-  v.onclick = g.onclick = () => !mine() ? p.parentElement.go && p.parentElement.go() : v.paused ? v.play().catch(() => {}) : v.pause()
+  v.onclick = g.onclick = () => !live() ? p.parentElement.go && p.parentElement.go() : v.paused ? v.play().catch(() => {}) : v.pause()
   v.onplay = () => { p.classList.remove('finito', 'fermo'); g.innerHTML = ic(PAU); g.setAttribute('aria-label', "Pause") }
   v.onpause = () => { p.classList.add('fermo'); g.innerHTML = ic(PLAY); g.setAttribute('aria-label', "Play") }
   v.ontimeupdate = () => { if (v.duration) { r.value = 1000 * v.currentTime / v.duration; r.style.setProperty('--p', r.value / 10 + '%') } }

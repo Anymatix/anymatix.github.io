@@ -285,7 +285,12 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .di dl{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:740px}
 .di dt{font-weight:700;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.03em;margin-bottom:4px}
 .di dd{font-size:clamp(16px,1.2vw,19px);line-height:1.38}
-.az{width:100%;max-width:740px}.az .ri{width:100%;justify-content:center;font-size:clamp(34px,6vh,54px)}
+.az{width:100%;max-width:740px;display:flex;gap:12px}.az .ri{flex:1 1 0;min-width:0;justify-content:center;font-size:clamp(34px,6vh,54px)}
+/* after three tries, the invitation: the button stops calling and the other one speaks */
+.tu{flex:1.15 1 0;min-width:0;display:grid;place-items:center;padding:0 16px;font-size:clamp(19px,2.7vh,25px);line-height:1.1;white-space:normal!important;text-wrap:balance;animation:tu .28s cubic-bezier(.2,.8,.2,1)}.tu[hidden]{display:none}@keyframes tu{from{opacity:0;transform:translateX(30px)}}
+.due .ri{font-size:clamp(26px,4.2vh,40px);animation:none}
+.sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#c41432}
+body:has(.pp) .sempre{display:none}
 .ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ri:hover{background:#c41432}.ri:hover svg{transform:rotate(90deg)}
@@ -339,7 +344,7 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .fi p{font-size:15px;margin-top:14px}
 .fi div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .fi button{border-radius:999px;background:#ffffff24;padding:12px 15px;font:600 15px/1 'Instrument Sans',system-ui}
-.fi .nx2{background:var(--rosso);padding:16px 24px;font-size:17px}.fi .an{background:#fff;color:#000}
+.fi .fa{background:var(--rosso);padding:19px 28px;font-size:19px}.fi .nx2{background:#fff;color:#000}
 .ferma{overflow:hidden}
 .pp.fs{position:fixed;inset:0!important;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw!important;height:100dvh;animation:none}
 .fs .co{left:50%;right:auto;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));min-width:min(100vw,320px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
@@ -396,7 +401,7 @@ h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
 .foto{order:3;position:relative;inset:auto;flex:1;min-height:0;width:auto;margin:6px -18px 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000)}
 .foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 .conta{order:4;margin:10px 0 0;font-size:clamp(15px,4.6vw,20px);line-height:23px;height:23px}
-.az{order:6;margin-top:12px;max-width:none;height:var(--tasti)}.az .ri{height:100%;padding:0 8px;font-size:31px}
+.az{order:6;margin-top:12px;max-width:none;height:var(--tasti)}.az .ri{height:100%;padding:0 8px;font-size:31px}.az.due .ri{font-size:21px}.tu{font-size:17px}
 .cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--tasti) + 51px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
 .cr p,.cr .ze{font-size:15px;margin:0}.cr .ze{text-align:right}.cr .ze span{width:min-content;margin-left:auto}
 .cr b{font-size:clamp(34px,6.6svh,46px)}.cr .ze b{font-size:clamp(58px,12svh,84px);margin-bottom:.06em}
@@ -410,7 +415,7 @@ html[lang=ja] .cr .ze span{width:5em}
 .di{top:58px;bottom:14px;width:60%}.su dl{display:none}
 h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .so{font-size:clamp(15px,2.2vw,20px);margin:6px 0 0}
-.az .ri{width:auto;font-size:24px}
+.az .ri{flex:none;font-size:24px}.tu{flex:none;font-size:17px;padding:0 22px}
 .conta{margin:auto 0 8px;font-size:17px}
 .foto{right:0;width:clamp(330px,46%,420px);overflow:hidden;-webkit-mask:none;mask:none}
 .foto>*{left:44%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
@@ -430,15 +435,16 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/prova/ko/" translate="no"><img class="mk" src="/prova/mark/anymatix-round.png" alt="" width="30" height="30">Anymatix</a><a class="no" href="/prova/ko/features">기능</a><a class="no" href="/prova/ko/blog">블로그</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>한국어</span></summary><div class="langmenu"><a href="/prova/#lang" lang="en" hreflang="en">English</a><a href="/prova/de/#lang" lang="de" hreflang="de">Deutsch</a><a href="/prova/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/prova/es/#lang" lang="es" hreflang="es">Español</a><a href="/prova/it/#lang" lang="it" hreflang="it">Italiano</a><a href="/prova/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/prova/ko/#lang" lang="ko" hreflang="ko" aria-current="true">한국어</a></div></details><a class="b" href="/prova/ko/download">다운로드</a>
+  <a class="brand" href="/prova/ko/" translate="no"><img class="mk" src="/prova/mark/anymatix-round.png" alt="" width="30" height="30">Anymatix</a><a class="no" href="/prova/ko/features">기능</a><a class="no" href="/prova/ko/blog">블로그</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>한국어</span></summary><div class="langmenu"><a href="/prova/#lang" lang="en" hreflang="en">English</a><a href="/prova/de/#lang" lang="de" hreflang="de">Deutsch</a><a href="/prova/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/prova/es/#lang" lang="es" hreflang="es">Español</a><a href="/prova/it/#lang" lang="it" hreflang="it">Italiano</a><a href="/prova/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/prova/ko/#lang" lang="ko" hreflang="ko" aria-current="true">한국어</a></div></details><a class="b" href="/prova/ko/download" data-from="top">다운로드</a>
 </header>
+<a class="b sempre scarica" href="/prova/ko/download" data-from="bar">Anymatix 무료 다운로드</a>
 <main class="su">
   <div class="foto"></div>
   <div class="di">
     <h1>마음껏 틀려도 돼요.</h1>
     <p class="so">Anymatix는 크레딧이 필요 없어요.</p>
     <p class="conta" aria-hidden="true"><i>프롬프트:</i> <span></span></p>
-    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>다시 하기</span></button></div>
+    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>다시 하기</span></button><a class="b tu" href="/prova/ko/download" data-from="tries" hidden>직접 해보기, 무료</a></div>
     <dl>
       <div><dt>“이게 뭐예요?”</dt><dd>AI로 사진, 영상, 목소리, 노래를 만드는 앱이에요. 원하는 것을 쓰면 클라우드 없이 내 컴퓨터에서 만들어 줍니다.</dd></div>
       <div><dt>“얼마예요?”</dt><dd>0원! 무료예요. 컴퓨터 성능이 부족하면 그래픽 카드를 분 단위로 빌리면 됩니다.</dd></div>
@@ -489,7 +495,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
   <div><h3>또는 Mac</h3><p><b>가장 편한 방법은 그래픽 카드 대여예요.</b> 앱 안에서 빌려서 영상까지 전부 만들 수 있어요.</p><p>Mac 자체에서는 <b>16GB부터</b> Stable Diffusion으로 사진을, <b>48GB부터</b> 거의 전부 할 수 있지만 영상은 느립니다.</p><p class="pi">Apple 칩, macOS 13 이상.</p></div>
   <div><h3>다른 컴퓨터라면?</h3><p><b>그래픽 카드를 빌리면</b> 노트북에서도 앱 안에서 전부 할 수 있어요.</p><p class="pi">요금은 내 계정으로 RunPod에 분 단위로 냅니다. 다 쓰면 끄면 됩니다.</p></div>
 </div><p class="sp">Anymatix가 ComfyUI를 설치하고 내 그래픽 카드에 맞는 모델 크기를 추천합니다. </p><p class="sp"><b>디스크 공간도 필요해요.</b> 앱에 약 10GB, 그리고 고른 모델만큼 필요합니다. 큰 모델은 하나에 최대 70GB입니다. 빌려 쓰면 1GB 미만이면 충분해요. <a href="/prova/ko/download">전체 요구 사항</a></p></section>
-<section class="av"><div><h2>어떻게 받아요?</h2><a class="b scarica" href="/prova/ko/download">Anymatix 무료 다운로드</a><small>Windows, Mac, Linux용. <a href="/prova/ko/download">Claude에게 설치를 맡겨도 돼요</a></small><small>프라이버시 보호: 내 Windows, Mac, Linux 컴퓨터에서 실행됩니다. 클라우드도 신용카드도 필요 없습니다.</small></div>
+<section class="av"><div><h2>어떻게 받아요?</h2><a class="b scarica" href="/prova/ko/download" data-from="end">Anymatix 무료 다운로드</a><small>Windows, Mac, Linux용. <a href="/prova/ko/download">Claude에게 설치를 맡겨도 돼요</a></small><small>프라이버시 보호: 내 Windows, Mac, Linux 컴퓨터에서 실행됩니다. 클라우드도 신용카드도 필요 없습니다.</small></div>
 <ol><li><b>다운로드하세요</b>약 330MB입니다.</li><li><b>여세요</b>필요한 것은 알아서 설치합니다.</li><li><b>카드를 고르고 원하는 것을 쓰세요</b>처음에는 모델을 다운로드합니다. 그다음엔 마음껏 틀려도 돼요.</li></ol></section>
 <div class="vecchi">
 <section class="band jobs">
@@ -831,7 +837,7 @@ function write(t, then) {
   const step = Math.max(1, Math.round(t.length / 13))
   typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); then() } }, 24)
 }
-const next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
+const mine = $('.tu'), next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
 function again() {
   n++
   const k = n % P.length
@@ -842,6 +848,7 @@ function again() {
   R.classList.remove('ora')
   next.textContent = n + 1
   word.textContent = "번 시도"
+  if (n == 3) { mine.hidden = false; mine.parentElement.classList.add('due') }   // the hand is warm: now the offer
   zero.classList.remove('batte'); void zero.offsetWidth; zero.classList.add('batte')
 }
 // Nothing runs by itself: after a while the next prompt is written and waits, and only the button makes the picture.
@@ -859,6 +866,11 @@ reveal(0)
 R.onclick = again
 document.addEventListener('visibilitychange', state)
 new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
+// the download button that stays at hand: not over the first screen, the last one or the legal line, which have their own say
+const own = new Set([$('.su')]), hand = $('.sempre'), here = new IntersectionObserver(e => { e.forEach(x => own[x.isIntersecting ? 'add' : 'delete'](x.target)); hand.classList.toggle('su-b', !own.size) }, { threshold: .3 })
+;['.su', '.av', '.foot2'].forEach(x => here.observe($(x)))
+// which invitation works: the name of the button, nothing about the person
+document.addEventListener('click', e => { const a = e.target.closest('a[data-from]'); if (a && window.umami && umami.track) try { umami.track('home_cta', { from: a.dataset.from }) } catch {} })
 addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
 
 // On a phone the app cannot be installed: the download buttons say so, and /download offers to send the link to a computer.
@@ -961,12 +973,13 @@ function player(i, v, next) {
   const a = $('a', V[i]), im = $('img', a), title = im.alt, poster = im.getAttribute('src'), p = document.createElement('div')
   p.className = 'pp'
   p.innerHTML = `<div class="co"><button class="pg" aria-label="${"일시 정지"}">${ic(PAU)}</button><input type="range" min="0" max="1000" value="0" aria-label="${"영상 재생 위치"}"><button class="au" aria-label="${"소리 끄기"}">${ic(ON)}</button><button class="sf"></button><button class="xx" aria-label="${"닫기"}">${ic(X)}</button></div>
-<div class="fi"><b></b><button class="nx2">${"다음 영상"}</button><button class="an">${"다시 보기"}</button><p>${"이 영상 공유하기"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"링크 복사"}</button></div></div>`
+<div class="fi"><b></b><a class="b fa" data-from="video">${"직접 해보기, 무료"}</a><button class="nx2">${"다음 영상"}</button><button class="an">${"다시 보기"}</button><p>${"이 영상 공유하기"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"링크 복사"}</button></div></div>`
   p.prepend(v)
   $('.fi b', p).textContent = title
-  const r = $('input', p), g = $('.pg', p), s = $('.au', p), mine = () => q && q.p == p
+  $('.fa', p).href = mine.href
+  const r = $('input', p), g = $('.pg', p), s = $('.au', p), live = () => q && q.p == p
   v.poster = poster; v.src = poster.replace(/webp$/, 'mp4'); v.setAttribute('aria-label', title)
-  v.onclick = g.onclick = () => !mine() ? p.parentElement.go && p.parentElement.go() : v.paused ? v.play().catch(() => {}) : v.pause()
+  v.onclick = g.onclick = () => !live() ? p.parentElement.go && p.parentElement.go() : v.paused ? v.play().catch(() => {}) : v.pause()
   v.onplay = () => { p.classList.remove('finito', 'fermo'); g.innerHTML = ic(PAU); g.setAttribute('aria-label', "일시 정지") }
   v.onpause = () => { p.classList.add('fermo'); g.innerHTML = ic(PLAY); g.setAttribute('aria-label', "재생") }
   v.ontimeupdate = () => { if (v.duration) { r.value = 1000 * v.currentTime / v.duration; r.style.setProperty('--p', r.value / 10 + '%') } }
