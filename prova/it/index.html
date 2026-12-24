@@ -278,15 +278,14 @@ h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.055em;text-wrap:balanc
 .foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 0;visibility:hidden}
 .foto>.gi{visibility:visible}.foto>.on{visibility:visible;z-index:1}.foto>.gi~.on,.foto>.on:has(~.gi){animation:sc .26s cubic-bezier(.3,0,.2,1)}
 @keyframes sc{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.di{position:absolute;z-index:2;left:var(--m);top:clamp(78px,11.5vh,126px);bottom:calc(clamp(18px,3.4vh,36px) + var(--fila) + clamp(52px,7.6vh,74px));width:56%;display:flex;flex-direction:column;align-items:flex-start}
-.su{--fila:clamp(60px,10.5vh,104px)}
-.di dl{margin-top:auto;margin-bottom:auto}
+.di{position:absolute;z-index:2;left:var(--m);top:clamp(78px,11.5vh,126px);bottom:clamp(24px,5vh,52px);width:56%;display:flex;flex-direction:column;align-items:flex-start}
+.di dl{margin-top:auto}
 h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88}
 .so{font-size:clamp(20px,2.05vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin:2vh 0 2.2vh}
 .di dl{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:740px}
 .di dt{font-weight:700;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.03em;margin-bottom:4px}
 .di dd{font-size:clamp(16px,1.2vw,19px);line-height:1.38}
-.az{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:740px;align-items:center;justify-items:center}
+.az{width:100%;max-width:740px}.az .ri{width:100%;justify-content:center;font-size:clamp(34px,6vh,54px)}
 .ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ri:hover{background:#c41432}.ri:hover svg{transform:rotate(90deg)}
@@ -294,24 +293,11 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .ri.ora{animation:ora 1.3s ease-in-out infinite}@keyframes ora{50%{transform:scale(1.035)}}.ri.ora:active{animation:none}
 .ri:active,.ri.giu{transform:scale(.92);background:#a90f29}.ri.giu svg{transform:rotate(180deg)}
 
-/* the tries, playing: the prompt being written, a pause, and a bar that runs under the one on show */
-.demo{position:absolute;z-index:3;left:var(--m);bottom:clamp(18px,3.4vh,36px);width:52%}
-.conta{font-size:clamp(20px,1.9vw,29px);font-weight:700;letter-spacing:-.035em;line-height:1.15;margin-bottom:clamp(8px,1.3vh,13px);white-space:nowrap}
+/* the prompt waits right above the button that makes it */
+.conta{font-size:clamp(24px,2.5vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:clamp(14px,4.4vh,48px) 0 clamp(10px,1.8vh,18px);white-space:nowrap}
 .conta i{font-style:normal;color:var(--rosso)}
 .conta span::after{content:"";display:inline-block;width:3px;height:.95em;margin-left:4px;vertical-align:-.12em;background:var(--ink);animation:cu .9s steps(1) infinite}
 @keyframes cu{50%{opacity:0}}
-.prove{display:flex;gap:6px;height:var(--fila)}
-.prove button{position:relative;flex:none;height:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--chiaro)}
-.pv{display:flex;gap:6px;min-width:0}.pv button{animation:cade .18s ease-out}
-.pv img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.pv .qui{outline:3px solid var(--ink);outline-offset:-3px}
-.pv .cl::before{content:"";position:absolute;right:7px;top:7px;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff}
-.pv i{position:absolute;left:0;bottom:0;height:7px;width:100%;background:var(--rosso);transform:scaleX(0);transform-origin:0 0}
-.pv .qui i{animation:va var(--t) linear forwards}
-@keyframes va{to{transform:none}}
-.demo.ferma-qui .pv i,.demo.ferma-qui .conta span::after{animation-play-state:paused}
-.prove .pau{display:grid;place-items:center;background:var(--ink);color:#fff}.pau svg{width:52%;display:block}.pau:hover{background:#3a2f25}
-@keyframes cade{from{transform:translateY(18px) scale(.9);opacity:0}}
 .cr{position:absolute;z-index:3;right:var(--m);bottom:clamp(18px,3.4vh,36px);text-align:right;font-weight:700;letter-spacing:-.04em;line-height:1}
 .cr b,.cr span{display:block}.cr p{font-size:clamp(20px,1.7vw,27px)}
 .cr b{font-size:clamp(44px,4.2vw,66px);line-height:.95;font-variant-numeric:tabular-nums}
@@ -394,7 +380,7 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 html[lang=de]{--h1:.86}html[lang=fr]{--h1:.72}html[lang=es]{--h1:.84}html[lang=ja],html[lang=ko]{--h1:.74}
 html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
 
-@media(max-width:1150px){.gr{grid-template-columns:repeat(4,1fr)}.bx.d{grid-row:4/6}}
+@media(max-width:1150px){.topbar .langsw summary span{display:none}.gr{grid-template-columns:repeat(4,1fr)}.bx.d{grid-row:4/6}}
 @media(max-width:800px){
 .topbar{top:12px;left:18px;right:18px;gap:16px}.topbar .no{display:none}
 .gr{grid-template-columns:1fr 1fr}.bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}
@@ -404,16 +390,13 @@ html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
    The words, she whole with the numbers at her sides, the prompt, and one button: nothing else to look at. */
 @media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
 .su{--tasti:64px;--pie:calc(12px + env(safe-area-inset-bottom,0px));height:calc(100vh - 90px);height:100svh;min-height:440px;max-height:900px;padding:64px 18px var(--pie);display:flex;flex-direction:column}
-.di,.demo{display:contents}.su dl{display:none}
+.di{display:contents}.su dl{display:none}
 h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
 .so{order:2;margin:7px 0 0;font-size:clamp(15px,4.6vw,20px)}
 .foto{order:3;position:relative;inset:auto;flex:1;min-height:0;width:auto;margin:6px -18px 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000)}
 .foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 .conta{order:4;margin:10px 0 0;font-size:clamp(15px,4.6vw,20px);line-height:23px;height:23px}
-.prove,.su .sc{display:none}
-.az{order:6;margin-top:12px;max-width:none;grid-template-columns:minmax(0,1fr);height:var(--tasti)}
-.az>*{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0 8px;text-align:center}
-.ri{font-size:31px}
+.az{order:6;margin-top:12px;max-width:none;height:var(--tasti)}.az .ri{height:100%;padding:0 8px;font-size:31px}
 .cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--tasti) + 51px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
 .cr p,.cr .ze{font-size:15px;margin:0}.cr .ze{text-align:right}.cr .ze span{width:min-content;margin-left:auto}
 .cr b{font-size:clamp(34px,6.6svh,46px)}.cr .ze b{font-size:clamp(58px,12svh,84px);margin-bottom:.06em}
@@ -424,12 +407,11 @@ html[lang=ja] .cr .ze span{width:5em}
 @media(max-height:500px) and (orientation:landscape){
 .su{height:calc(100vh - 40px);height:100svh;min-height:270px}
 .topbar{top:10px}.topbar .b{padding:10px 16px}
-.di{top:58px;bottom:14px;width:60%}.su dl,.prove,.su .sc{display:none}
+.di{top:58px;bottom:14px;width:60%}.su dl{display:none}
 h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .so{font-size:clamp(15px,2.2vw,20px);margin:6px 0 0}
-.az{margin-top:auto;grid-template-columns:auto auto;justify-content:start;gap:12px}
-.ri{font-size:24px}
-.demo{bottom:74px}.conta{margin:0;font-size:17px}
+.az .ri{width:auto;font-size:24px}
+.conta{margin:auto 0 8px;font-size:17px}
 .foto{right:0;width:clamp(330px,46%,420px);overflow:hidden;-webkit-mask:none;mask:none}
 .foto>*{left:44%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 .topbar .langsw summary span{display:none}
@@ -444,7 +426,6 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 @media(prefers-reduced-motion:reduce){.su *,.gal *{animation:none!important;transition:none!important}}
 .b{text-align:center;white-space:nowrap}
 .opens-badge,a.dl{box-shadow:none!important}
-@media(min-width:801px){html[lang=fr] .sc{font-size:16px;padding:17px 22px}}
 </style>
 </head>
 <body>
@@ -456,15 +437,12 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
   <div class="di">
     <h1>Sbaglia quanto vuoi.</h1>
     <p class="so">Non servono crediti per usare Anymatix.</p>
-    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>Rifalla</span></button><a class="b sc scarica" href="/prova/it/download">Scarica Anymatix gratis</a></div>
+    <p class="conta" aria-hidden="true"><i>Prompt:</i> <span></span></p>
+    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>Rifalla</span></button></div>
     <dl>
       <div><dt>«Che cos'è?»</dt><dd>Un'app per fare foto, video, voci e canzoni con l'AI. Scrivi cosa vuoi e lei lo fa sul tuo computer, senza cloud.</dd></div>
       <div><dt>«Quanto costa?»</dt><dd>Niente! È gratis. Se il tuo computer non ce la fa, noleggi una scheda grafica al minuto.</dd></div>
     </dl>
-  </div>
-  <div class="demo">
-    <p class="conta" aria-hidden="true"><i>Prompt:</i> <span></span></p>
-    <div class="prove"><button class="pau" type="button"></button><div class="pv"></div></div>
   </div>
   <div class="cr"><p><b class="pr">1</b><span>prova</span></p><p class="ze"><b>0</b><span>crediti usati</span></p></div>
 </main>
@@ -818,7 +796,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 })();
 </script>
 <script>
-// The first screen: every try stays in the row, the credits stay at zero. Then the videos, played inside their own card.
+// The first screen: a prompt waits, the button makes its picture, the credits stay at zero. Then the videos, played inside their own card.
 (() => {
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)]
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -834,9 +812,9 @@ const H = '/prova/home/tries/', F = P.map(([s, t, d]) => {
   $('.foto').append(e)
   return e
 })
-const demo = $('.demo'), row = $('.pv'), txt = $('.conta span'), R = $('.ri'), pau = $('.pau')
-let n = 0, at = 0, seen = 0, typing, held = calm, out = false, left = 2
-const stopped = () => held || out || document.hidden
+const txt = $('.conta span'), R = $('.ri')
+let n = 0, seen = 0, typing, out = false, left = 1.6
+const stopped = () => out || document.hidden
 function reveal(k) {
   F.forEach((f, i) => { f.classList.toggle('gi', i == seen); f.classList.remove('on') })
   if (P[seen][2] && seen != k) F[seen].pause()
@@ -846,68 +824,39 @@ function reveal(k) {
   setTimeout(() => { if (seen == k) F.forEach(f => f.classList.remove('gi')) }, 300)
   if (P[k][2]) { F[k].currentTime = 0; F[k].play().catch(() => {}) }
 }
-// the prompt is written first, then the picture comes
 function write(t, then) {
   clearInterval(typing)
+  if (calm) { txt.textContent = t; return then() }
   let l = 0
   const step = Math.max(1, Math.round(t.length / 13))
   typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); then() } }, 24)
-}
-function show(k) {
-  const t = P[k][1]
-  at = k
-  if (calm || !n || ready) { clearInterval(typing); txt.textContent = t; return reveal(k) }
-  write(t, () => reveal(k))
-}
-const mark = b => { $$('.qui', row).forEach(x => x.classList.remove('qui')); void b.offsetWidth; b.classList.add('qui'); left = b.time }
-function add(k) {
-  const b = document.createElement('button')
-  b.type = 'button'
-  b.className = P[k][2] ? 'cl' : ''
-  b.style.setProperty('--t', (P[k][2] ? P[k][2] + 1.3 : 2) + 's')
-  b.innerHTML = `<img src="${H}${P[k][0]}.webp" alt=""><i></i>`
-  b.setAttribute('aria-label', P[k][1])
-  b.time = P[k][2] ? P[k][2] + 1.3 : 2
-  b.onclick = () => { show(k); mark(b) }
-  row.append(b)
-  mark(b)
-  const max = Math.max(2, Math.floor(((innerWidth > 800 ? demo.clientWidth - b.offsetWidth : row.clientWidth) + 6) / (b.offsetWidth + 6)))
-  while (row.children.length > max) row.firstElementChild.remove()
 }
 const next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
 function again() {
   n++
   const k = n % P.length
-  show(k); add(k)
-  ready = false
+  clearInterval(typing)
+  txt.textContent = P[k][1]
+  reveal(k)
+  left = P[k][2] ? P[k][2] + .7 : 1.6
   R.classList.remove('ora')
   next.textContent = n + 1
   word.textContent = "prove"
   zero.classList.remove('batte'); void zero.offsetWidth; zero.classList.add('batte')
 }
-setInterval(() => { if (!stopped() && (left -= .1) <= 0) auto() }, 100)
-// On a phone nothing runs by itself: the next prompt is written and waits, and only the button makes the picture.
-const phone = matchMedia('(max-width:800px),(max-height:500px) and (orientation:landscape)')
-let ready = false
-function auto() {
-  if (phone.matches) {
-    left = Infinity
-    return write(P[(n + 1) % P.length][1], () => { ready = true; R.classList.add('ora') })
-  }
-  R.classList.add('giu')
-  setTimeout(() => R.classList.remove('giu'), 190)
-  again()
-}
+// Nothing runs by itself: after a while the next prompt is written and waits, and only the button makes the picture.
+setInterval(() => {
+  if (stopped() || (left -= .1) > 0) return
+  left = Infinity
+  write(P[(n + 1) % P.length][1], () => R.classList.add('ora'))
+}, 100)
 function state() {
   const s = stopped()
-  demo.classList.toggle('ferma-qui', s)
   if (P[seen][2]) s ? F[seen].pause() : F[seen].ended || F[seen].play().catch(() => {})
-  pau.innerHTML = ic(held ? PLAY : PAU)
-  pau.setAttribute('aria-label', held ? "Riproduci" : "Pausa")
 }
-show(0); add(0); state()
+txt.textContent = P[0][1]
+reveal(0)
 R.onclick = again
-pau.onclick = () => { held = !held; state() }
 document.addEventListener('visibilitychange', state)
 new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
 addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
