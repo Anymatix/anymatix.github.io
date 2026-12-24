@@ -290,6 +290,8 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ri:hover{background:#c41432}.ri:hover svg{transform:rotate(90deg)}
+/* the prompt is there, it is waiting for you */
+.ri.ora{animation:ora 1.3s ease-in-out infinite}@keyframes ora{50%{transform:scale(1.035)}}.ri.ora:active{animation:none}
 .ri:active,.ri.giu{transform:scale(.92);background:#a90f29}.ri.giu svg{transform:rotate(180deg)}
 
 /* the tries, playing: the prompt being written, a pause, and a bar that runs under the one on show */
@@ -374,6 +376,7 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .sp{margin-top:clamp(30px,3.6vw,56px);font-size:clamp(17px,1.3vw,20px);line-height:1.45;max-width:46em}
 
 /* how do I get it */
+.sp+.sp{margin-top:12px}
 .av{padding:clamp(64px,8vw,130px) var(--m) clamp(50px,6vw,90px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(34px,5vw,90px);align-items:end}
 .av .b{background:var(--rosso);font-size:clamp(20px,1.7vw,26px);padding:26px 38px;margin-top:clamp(28px,3.4vw,54px)}.av .b:hover{background:#c41432}
 .av small{display:block;margin-top:14px;font-size:16px}
@@ -384,7 +387,8 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 
 /* the sections of the page as it was */
 .vecchi{background:var(--chiaro);padding:1px 0 clamp(70px,8vw,120px)}
-.vecchi .filmbox{margin-top:0;width:100%}
+.tanto{padding-top:0}.tanto h2{margin-bottom:14px}.tanto p{font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;margin-bottom:clamp(24px,3vw,44px)}
+.tanto .filmbox{margin-top:0;width:100%}
 .foot2{background:var(--sabbia)}
 :lang(ja) .gal h2,:lang(ja) .sv h2,:lang(ja) .av h2,:lang(ko) .gal h2,:lang(ko) .sv h2,:lang(ko) .av h2{font-size:clamp(36px,5.2vw,84px)}
 html[lang=de]{--h1:.86}html[lang=fr]{--h1:.72}html[lang=es]{--h1:.84}html[lang=ja],html[lang=ko]{--h1:.74}
@@ -397,36 +401,34 @@ html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
 .av{grid-template-columns:minmax(0,1fr)}.av .b{white-space:normal;padding:24px 30px;line-height:1.1}.av h2{font-size:clamp(34px,11.6vw,64px)}.tre{grid-template-columns:1fr}
 }
 /* A phone held upright: everything in the part of the screen no browser bar ever covers (100svh), whichever side the bar is on.
-   The words, she whole with the numbers at her sides, the tries, the two buttons. */
+   The words, she whole with the numbers at her sides, the prompt, and one button: nothing else to look at. */
 @media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
-.su{--fila:46px;--tasti:54px;--pie:calc(12px + env(safe-area-inset-bottom,0px));height:calc(100vh - 90px);height:100svh;min-height:440px;max-height:900px;padding:64px 18px var(--pie);display:flex;flex-direction:column}
+.su{--tasti:64px;--pie:calc(12px + env(safe-area-inset-bottom,0px));height:calc(100vh - 90px);height:100svh;min-height:440px;max-height:900px;padding:64px 18px var(--pie);display:flex;flex-direction:column}
 .di,.demo{display:contents}.su dl{display:none}
 h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
 .so{order:2;margin:7px 0 0;font-size:clamp(15px,4.6vw,20px)}
 .foto{order:3;position:relative;inset:auto;flex:1;min-height:0;width:auto;margin:6px -18px 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000)}
 .foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
-.conta{order:4;margin:8px 0 7px;font-size:clamp(15px,4.6vw,20px);line-height:23px;height:23px}
-.prove{order:5;height:var(--fila)}
-.pv{flex:1;overflow:clip}
-.az{order:6;margin-top:10px;max-width:none;gap:10px;grid-template-columns:minmax(0,140fr) minmax(0,207fr);height:var(--tasti)}
+.conta{order:4;margin:10px 0 0;font-size:clamp(15px,4.6vw,20px);line-height:23px;height:23px}
+.prove,.su .sc{display:none}
+.az{order:6;margin-top:12px;max-width:none;grid-template-columns:minmax(0,1fr);height:var(--tasti)}
 .az>*{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0 8px;text-align:center}
-.ri{font-size:25px}.su .sc{font-size:16px;line-height:1.1;padding:0 12px;white-space:normal;text-wrap:balance}
-.cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--tasti) + 10px + var(--fila) + 46px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
+.ri{font-size:31px}
+.cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--tasti) + 51px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
 .cr p,.cr .ze{font-size:15px;margin:0}.cr .ze{text-align:right}.cr .ze span{width:min-content;margin-left:auto}
 .cr b{font-size:clamp(34px,6.6svh,46px)}.cr .ze b{font-size:clamp(58px,12svh,84px);margin-bottom:.06em}
-html:is([lang=en],[lang=de],[lang=ja]) .ri{font-size:21px}html[lang=es] .ri{font-size:23px}html[lang=ja] .cr .ze span{width:5em}
+html[lang=ja] .cr .ze span{width:5em}
 }
-/* a short screen: the row of tries gives its place to her */
-@media(max-width:800px) and (min-height:501px) and (max-height:600px){.prove{display:none}.su{--fila:0px}.conta{margin-bottom:0}.cr{bottom:calc(var(--pie) + var(--tasti) + 44px)}}
+@media(max-width:350px){.topbar{gap:8px}.topbar .brand{margin-inline-end:0}.topbar .b{padding-inline:12px}}
 /* a phone on its side */
 @media(max-height:500px) and (orientation:landscape){
 .su{height:calc(100vh - 40px);height:100svh;min-height:270px}
 .topbar{top:10px}.topbar .b{padding:10px 16px}
-.di{top:58px;bottom:14px;width:60%}.su dl,.prove{display:none}
+.di{top:58px;bottom:14px;width:60%}.su dl,.prove,.su .sc{display:none}
 h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .so{font-size:clamp(15px,2.2vw,20px);margin:6px 0 0}
 .az{margin-top:auto;grid-template-columns:auto auto;justify-content:start;gap:12px}
-.ri{font-size:22px}.su .sc{font-size:16px;padding:16px 20px}
+.ri{font-size:24px}
 .demo{bottom:74px}.conta{margin:0;font-size:17px}
 .foto{right:0;width:clamp(330px,46%,420px);overflow:hidden;-webkit-mask:none;mask:none}
 .foto>*{left:44%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
@@ -475,45 +477,43 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 <section class="gal" id="videos">
   <h2>¿Qué puede hacer por mí?</h2>
   <div class="gr">
-    <div class="bx g"><a href="/prova/es/video/change-outfit/"><img src="/prova/home/v/es/change-outfit.webp" alt="Cambiar la ropa en una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:43</span></a></div>
+    <div class="bx g"><a href="/prova/es/video/photo-from-a-prompt/"><img src="/prova/home/v/es/photo-from-a-prompt.webp" alt="Hacer una foto con un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+    <div class="bx"><a href="/prova/es/video/video-from-a-prompt/"><img src="/prova/home/v/es/video-from-a-prompt.webp" alt="Hacer un video con un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:19</span></a></div>
+    <div class="bx"><a href="/prova/es/video/edit-a-photo/"><img src="/prova/home/v/es/edit-a-photo.webp" alt="Modificar una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+    <div class="bx"><a href="/prova/es/video/make-a-photo-speak/"><img src="/prova/home/v/es/make-a-photo-speak.webp" alt="Hacer hablar a una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:40</span></a></div>
+    <div class="bx"><a href="/prova/es/video/make-a-song/"><img src="/prova/home/v/es/make-a-song.webp" alt="Hacer una canción" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
+    <div class="bx"><a href="/prova/es/video/video-from-keyframes/"><img src="/prova/home/v/es/video-from-keyframes.webp" alt="Hacer un video con keyframes" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:41</span></a></div>
+    <div class="bx"><a href="/prova/es/video/change-outfit/"><img src="/prova/home/v/es/change-outfit.webp" alt="Cambiar la ropa en una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:43</span></a></div>
     <div class="bx"><a href="/prova/es/video/change-background/"><img src="/prova/home/v/es/change-background.webp" alt="Cambiar el fondo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:49</span></a></div>
     <div class="bx"><a href="/prova/es/video/remove-background/"><img src="/prova/home/v/es/remove-background.webp" alt="Quitar el fondo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
-    <div class="bx"><a href="/prova/es/video/create-a-character/"><img src="/prova/home/v/es/create-a-character.webp" alt="Crear un personaje" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:38</span></a></div>
-    <div class="bx"><a href="/prova/es/video/edit-a-photo/"><img src="/prova/home/v/es/edit-a-photo.webp" alt="Modificar una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
-    <div class="bx"><a href="/prova/es/video/make-a-song/"><img src="/prova/home/v/es/make-a-song.webp" alt="Hacer una canción" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
-    <div class="bx"><a href="/prova/es/video/video-from-a-prompt/"><img src="/prova/home/v/es/video-from-a-prompt.webp" alt="Hacer un video con un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:19</span></a></div>
     <div class="bx"><a href="/prova/es/video/extend-a-photo/"><img src="/prova/home/v/es/extend-a-photo.webp" alt="Ensanchar una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
-    <div class="bx"><a href="/prova/es/video/photo-from-a-prompt/"><img src="/prova/home/v/es/photo-from-a-prompt.webp" alt="Hacer una foto con un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
-    <div class="bx"><a href="/prova/es/video/use-collections/"><img src="/prova/home/v/es/use-collections.webp" alt="Usar las Colecciones de Anymatix" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
-    <div class="bx"><a href="/prova/es/video/video-from-keyframes/"><img src="/prova/home/v/es/video-from-keyframes.webp" alt="Hacer un video con keyframes" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:41</span></a></div>
+    <div class="bx"><a href="/prova/es/video/create-a-character/"><img src="/prova/home/v/es/create-a-character.webp" alt="Crear un personaje" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:38</span></a></div>
     <div class="bx"><a href="/prova/es/video/transcribe-a-video/"><img src="/prova/home/v/es/transcribe-a-video.webp" alt="Transcribir un video" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
+    <div class="bx"><a href="/prova/es/video/remake-a-photo/"><img src="/prova/home/v/es/remake-a-photo.webp" alt="Rehacer una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+    <div class="bx g d"><a href="/prova/es/video/use-collections/"><img src="/prova/home/v/es/use-collections.webp" alt="Usar las Colecciones de Anymatix" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
     <div class="bx"><a href="/prova/es/video/ask-claude/"><img src="/prova/home/v/es/ask-claude.webp" alt="Pedirle a Claude fotos, videos y montajes" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
-    <div class="bx g d"><a href="/prova/es/video/make-a-photo-speak/"><img src="/prova/home/v/es/make-a-photo-speak.webp" alt="Hacer hablar a una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:40</span></a></div>
     <div class="bx"><a href="/prova/es/video/video-from-a-laptop/"><img src="/prova/home/v/es/video-from-a-laptop.webp" alt="Hacer videos incluso en un portátil" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
     <div class="bx"><a href="/prova/es/video/queue-photos-and-videos/"><img src="/prova/home/v/es/queue-photos-and-videos.webp" alt="Poner en cola fotos y videos" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
     <div class="bx"><a href="/prova/es/video/connect-two-cards/"><img src="/prova/home/v/es/connect-two-cards.webp" alt="Conectar dos cards" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:55</span></a></div>
-    <div class="bx"><a href="/prova/es/video/remake-a-photo/"><img src="/prova/home/v/es/remake-a-photo.webp" alt="Rehacer una foto" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
   </div>
 </section>
-<section class="sv"><h2>¿Qué necesito?</h2><div class="tre">
-  <div><h3>Un PC con tarjeta NVIDIA</h3><p><b>Desde 16 GB</b> lo haces todo.</p><p><b>Desde 10 GB</b> haces fotos, voces y canciones. Los videos van lentos.</p><p class="pi">Windows 10 u 11, o Linux. Los GB son la memoria de la tarjeta gráfica.</p></div>
-  <div><h3>O un Mac</h3><p><b>Lo más cómodo: alquilas una tarjeta gráfica</b> dentro de la app y lo haces todo, también videos.</p><p>En el propio Mac, <b>desde 16 GB</b> haces fotos con Stable Diffusion, <b>desde 48 GB</b> casi todo, pero los videos van lentos.</p><p class="pi">Con chip de Apple y macOS 13 o posterior.</p></div>
-  <div><h3>¿Tienes otro equipo?</h3><p><b>Alquila una tarjeta gráfica</b> dentro de la app y hazlo todo, incluso desde un portátil.</p><p class="pi">Pagas a RunPod por minuto, con tu propia cuenta. La apagas cuando terminas.</p></div>
-</div><p class="sp"><b>Y espacio en disco.</b> Unos 10 GB para la app, más los modelos que elijas: los más grandes llegan a 70 GB cada uno. Si alquilas, basta con menos de 1 GB. <a href="/prova/es/download">Todos los requisitos</a></p></section>
-<section class="av"><div><h2>¿Cómo la consigo?</h2><a class="b scarica" href="/prova/es/download">Descargar Anymatix gratis</a><small>Para Windows, Mac y Linux. <a href="/prova/es/download">O pídele a Claude que la instale</a></small></div>
-<ol><li><b>Descárgala</b>Son unos 330 MB.</li><li><b>Ábrela</b>Instala sola lo que necesita.</li><li><b>Elige una ficha y escribe lo que quieres</b>La primera vez descarga el modelo. Después, equivócate todo lo que quieras.</li></ol></section>
-<div class="vecchi">
-<section class="band wide">
-  <h2>Anymatix 1.2 en un minuto</h2>
-  <figure style="margin:40px 0 0">
+<section class="gal tanto">
+  <h2>Y mucho más</h2>
+  <p>Anymatix 1.2 en un minuto</p>
   <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="Anymatix 1.2 en un minuto"></video><button class="bigplay" type="button" aria-label="Ver la película"><i></i></button>
     <figure class="turn"><img src="/home/collections.webp" alt="Cinco imágenes de las colecciones de Anymatix: una mujer con traje amarillo al borde de una piscina, una mujer mayor con kimono azul claro bajo cerezos en flor, un panadero trabajando, un hombre con abrigo camel y un café, y cintas de cromo líquido"></figure>
     <figure class="turn"><video src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="none" aria-label="Un clip se reproduce junto a su línea de tiempo de fotogramas clave, con el cursor pasando por tres imágenes"></video></figure>
   </div>
   <div class="turns"><button type="button" aria-pressed="true">Video</button><button type="button" aria-pressed="false">Colecciones</button><button type="button" aria-pressed="false">Fotogramas clave</button></div>
-  </figure>
 </section>
-
+<section class="sv"><h2>¿Qué necesito?</h2><div class="tre">
+  <div><h3>Un PC con tarjeta NVIDIA</h3><p><b>Desde 16 GB</b> lo haces todo.</p><p><b>Desde 10 GB</b> haces fotos, voces y canciones. Los videos van lentos.</p><p>Hemos probado todas las fichas. Todas funcionan.</p><p class="pi">Windows 10 u 11, o Linux. Los GB son la memoria de la tarjeta gráfica.</p></div>
+  <div><h3>O un Mac</h3><p><b>Lo más cómodo: alquilas una tarjeta gráfica</b> dentro de la app y lo haces todo, también videos.</p><p>En el propio Mac, <b>desde 16 GB</b> haces fotos con Stable Diffusion, <b>desde 48 GB</b> casi todo, pero los videos van lentos.</p><p class="pi">Con chip de Apple y macOS 13 o posterior.</p></div>
+  <div><h3>¿Tienes otro equipo?</h3><p><b>Alquila una tarjeta gráfica</b> dentro de la app y hazlo todo, incluso desde un portátil.</p><p class="pi">Pagas a RunPod por minuto, con tu propia cuenta. La apagas cuando terminas.</p></div>
+</div><p class="sp">Anymatix instala ComfyUI y te recomienda el tamaño de modelo para tu tarjeta gráfica. </p><p class="sp"><b>Y espacio en disco.</b> Unos 10 GB para la app, más los modelos que elijas: los más grandes llegan a 70 GB cada uno. Si alquilas, basta con menos de 1 GB. <a href="/prova/es/download">Todos los requisitos</a></p></section>
+<section class="av"><div><h2>¿Cómo la consigo?</h2><a class="b scarica" href="/prova/es/download">Descargar Anymatix gratis</a><small>Para Windows, Mac y Linux. <a href="/prova/es/download">O pídele a Claude que la instale</a></small><small>Privado: funciona en tu propio equipo con Windows, Mac o Linux. Sin nube y sin tarjeta de crédito.</small></div>
+<ol><li><b>Descárgala</b>Son unos 330 MB.</li><li><b>Ábrela</b>Instala sola lo que necesita.</li><li><b>Elige una ficha y escribe lo que quieres</b>La primera vez descarga el modelo. Después, equivócate todo lo que quieras.</li></ol></section>
+<div class="vecchi">
 <section class="band jobs">
   <figure class="screen"><img src="/home/start-jobs.webp" alt="La página de inicio de Anymatix: crear, editar, extender y controlar una imagen; crear y controlar un video; crear audio, una voz, una locución"></figure>
   <div class="jt">
@@ -847,14 +847,17 @@ function reveal(k) {
   if (P[k][2]) { F[k].currentTime = 0; F[k].play().catch(() => {}) }
 }
 // the prompt is written first, then the picture comes
-function show(k) {
-  const t = P[k][1]
+function write(t, then) {
   clearInterval(typing)
-  at = k
-  if (calm || !n) { txt.textContent = t; return reveal(k) }
   let l = 0
   const step = Math.max(1, Math.round(t.length / 13))
-  typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); reveal(k) } }, 24)
+  typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); then() } }, 24)
+}
+function show(k) {
+  const t = P[k][1]
+  at = k
+  if (calm || !n || ready) { clearInterval(typing); txt.textContent = t; return reveal(k) }
+  write(t, () => reveal(k))
 }
 const mark = b => { $$('.qui', row).forEach(x => x.classList.remove('qui')); void b.offsetWidth; b.classList.add('qui'); left = b.time }
 function add(k) {
@@ -876,12 +879,21 @@ function again() {
   n++
   const k = n % P.length
   show(k); add(k)
+  ready = false
+  R.classList.remove('ora')
   next.textContent = n + 1
   word.textContent = "intentos"
   zero.classList.remove('batte'); void zero.offsetWidth; zero.classList.add('batte')
 }
 setInterval(() => { if (!stopped() && (left -= .1) <= 0) auto() }, 100)
+// On a phone nothing runs by itself: the next prompt is written and waits, and only the button makes the picture.
+const phone = matchMedia('(max-width:800px),(max-height:500px) and (orientation:landscape)')
+let ready = false
 function auto() {
+  if (phone.matches) {
+    left = Infinity
+    return write(P[(n + 1) % P.length][1], () => { ready = true; R.classList.add('ora') })
+  }
   R.classList.add('giu')
   setTimeout(() => R.classList.remove('giu'), 190)
   again()
