@@ -420,6 +420,19 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 .vb .nav.ind:disabled{visibility:hidden}
 @media(max-width:800px){.vb .vid{height:min(100cqh,calc((100cqw - 112px)*1.75))}}
 @media(min-width:801px) and (max-width:1250px) and (min-height:501px){.vb .win{height:min(calc(100svh - 150px),calc(65vw - 34px))}}
+/* the owner, 2026-12-24: "inverti ... e fallo piu' grande": the invitation first and huge, then what Anymatix is */
+.sb .sba{margin:0 0 .3em;font-size:calc(clamp(56px,min(7.7vw,14.5svh),108px)*var(--h1));line-height:.94;letter-spacing:-.055em}
+.vb .sb h1{margin:0;font-size:clamp(23px,min(2.35vw,4.6svh),34px);line-height:1.16;letter-spacing:-.03em;max-width:17.5em}
+.sb .so{margin-top:.8em}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sb .sba{margin:0 0 7px;font-size:calc(min(14.4vw,8svh)*var(--h1));line-height:.95}.vb .sb h1{font-size:clamp(15px,min(4.7vw,2.6svh),26px);line-height:1.2;max-width:none}.di.sb>.so{margin-top:4px}}
+@media(max-height:500px) and (orientation:landscape){.sb .sba{margin:0 0 8px;font-size:calc(clamp(30px,5.8vw,54px)*var(--h1))}.vb .sb h1{font-size:clamp(14px,2.1vw,19px)}}
+.tanto h2{margin-bottom:clamp(24px,2.6vw,38px)}
+/* the disk space, said well and in sight: who finds out during the download leaves (the owner, 2026-12-24) */
+.disco{margin-top:clamp(40px,4.4vw,64px);padding:clamp(24px,3vw,44px);background:#1b1e23;border-radius:var(--r)}
+.disco h3{margin:0 0 14px;font-size:clamp(26px,2.5vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}.disco .come{margin:0;max-width:42em;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:#dfe3e8}
+.gb{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);margin:clamp(24px,2.6vw,36px) 0 24px}.gb p{margin:0;padding-top:14px;border-top:2px solid #eef1f459}.gb b{display:block;font-size:clamp(27px,2.8vw,40px);letter-spacing:-.045em;line-height:1.08}.gb span{display:block;margin-top:5px;font-size:17px;line-height:1.3;color:#c9ced4}
+.gb .no{border-color:var(--rosso)}.disco a{font-size:16px}
+@media(max-width:800px){.gb{grid-template-columns:1fr;gap:16px}.disco{padding:24px 18px}}
 </style>
 </head>
 <body>
@@ -430,8 +443,8 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 <script>try{const q=new URLSearchParams(location.search).get('ab');if(/^[ab]$/.test(q))sessionStorage.ab=q;if(sessionStorage.ab=='b')document.documentElement.classList.add('vb')}catch{}</script>
 <main class="su">
   <div class="di sb">
-    <h1>Anymatix ist die App, die Fotos, Videos und Musik mit lokaler KI macht, auf deinem Computer. Ohne Cloud, ohne Credits.</h1>
     <p class="sba">Vertu dich, so oft du willst.</p>
+    <h1>Anymatix ist die App, die Fotos, Videos und Musik mit lokaler KI macht, auf deinem Computer. Ohne Cloud, ohne Credits.</h1>
     <p class="so">Eine Desktop-App für Windows, Mac und Linux. Sie ist kostenlos.</p>
     <a class="b scarica" href="/prova/de/download" data-from="hero">Anymatix kostenlos laden</a>
   </div>
@@ -462,7 +475,7 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
     <div class="bx tel"><a href="/prova/de/video/video-from-keyframes/"><img src="/prova/home/v/de/video-from-keyframes.webp" alt="Ein Video aus Keyframes machen" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:41</span></a></div>
   </div>
   <div class="tut">
-    <h3>Weitere Tutorials</h3>
+    <h3>Und vieles mehr</h3>
     <div class="lista">
       <a class="riga rt" href="/prova/de/video/video-from-keyframes/"><b>Ein Video aus Keyframes machen</b><i>0:41</i><span>Zeig’s mir</span></a>
       <a class="riga" href="/prova/de/video/change-outfit/"><b>Das Outfit auf einem Foto ändern</b><i>0:43</i><span>Zeig’s mir</span></a>
@@ -497,7 +510,10 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
   <div><h3>Ein PC mit NVIDIA-Karte</h3><p><b>Ab 16 GB</b> geht alles.</p><p><b>Ab 10 GB</b> gehen Fotos, Stimmen und Songs. Videos dauern lange.</p><p>Wir haben jede Karte in der App getestet. Alle laufen.</p><p class="pi">Windows 10 oder 11, oder Linux. Gemeint ist der Speicher der Grafikkarte.</p></div>
   <div><h3>Oder ein Mac</h3><p>Auf dem Mac ist es am einfachsten, <b>eine entfernte GPU zu mieten</b>, direkt in der App: So geht alles, auch Videos.</p><p>Du kannst aber natürlich auch den Mac allein nutzen: <b>ab 16 GB</b> Fotos mit Stable Diffusion, <b>ab 48 GB</b> fast alles, aber Videos dauern lange.</p><p class="pi">Mit Apple-Chip und macOS 13 oder neuer.</p></div>
   <div><h3>Ein anderer Computer?</h3><p><b>Miete eine Grafikkarte</b> in der App und mach alles, auch auf einem Laptop.</p><p class="pi">Du bezahlst RunPod pro Minute, über dein eigenes Konto. Wenn du fertig bist, schaltest du sie aus.</p></div>
-</div><p class="sp">Anymatix installiert ComfyUI und empfiehlt die passende Modellgröße für deine Grafikkarte. </p><p class="sp"><b>Und Speicherplatz.</b> Etwa 10 GB für die App, dazu die Modelle, die du wählst: Die größten haben bis zu 70 GB. Wenn du mietest, reicht weniger als 1 GB. <a href="/prova/de/download">Alle Anforderungen</a></p></section>
+</div><p class="sp">Anymatix installiert ComfyUI und empfiehlt die passende Modellgröße für deine Grafikkarte. </p><div class="disco"><h3>Wie viel Speicherplatz braucht es?</h3>
+<p class="come">Es ist wie bei großen 3D-Spielen: Jedes Modell, das du in der App benutzt, kann ein Download von mehreren zehn Gigabyte sein. Du lädst nur die, die du auswählst, und nur einmal. Wenn du die GPU mietest, bleiben die Modelle auf dem gemieteten Rechner und deine Festplatte bleibt frei.</p>
+<div class="gb"><p><b>10 GB</b><span>etwa, für die App</span></p><p><b>bis zu 70 GB</b><span>für jedes Modell, das du auswählst</span></p><p class="no"><b>weniger als 1 GB</b><span>insgesamt, wenn du die GPU mietest</span></p></div>
+<a href="/prova/de/download">Alle Anforderungen</a></div></section>
 <section class="gal casi">
   <h2>Beispiele</h2>
   <div class="cg">
@@ -509,8 +525,7 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
   </div>
 </section>
 <section class="gal tanto">
-  <h2>Und vieles mehr</h2>
-  <p>Anymatix 1.2 in einer Minute</p>
+  <h2>Anymatix 1.2 in einer Minute</h2>
   <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="Anymatix 1.2 in einer Minute"></video><button class="bigplay" type="button" aria-label="Film abspielen"><i></i></button>
   </div>
 
