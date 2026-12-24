@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anymatix · The studio for AI pictures, video and sound</title>
-<meta name="description" content="Create images, edit photos with a prompt, animate them with keyframes and give them a voice. In one app, on your own computer. Free for Windows, Mac and Linux.">
+<title>Anymatix · Mess up all you want</title>
+<meta name="description" content="An app for making photos, videos, voices and songs with AI, on your computer and with no cloud. No credits. Free for Windows, Mac and Linux.">
 <link rel="canonical" href="https://www.anymatix.com/">
 <link rel="alternate" hreflang="en" href="https://www.anymatix.com/">
 <link rel="alternate" hreflang="de" href="https://www.anymatix.com/de/">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="ja" href="https://www.anymatix.com/ja/">
 <link rel="alternate" hreflang="ko" href="https://www.anymatix.com/ko/">
 <link rel="alternate" hreflang="x-default" href="https://www.anymatix.com/">
-<script>(function(){try{if(location.hash==='#lang'||navigator.webdriver)return;var C=["de","fr","es","it","ja","ko"],r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&/^\/((de|fr|es|it|ja|ko)\/)?((features|download)\/?|blog(\/.*)?)?$/.test(r.pathname))return;var p=navigator.languages||[navigator.language];for(var i=0;i<p.length;i++){var c=String(p[i]).slice(0,2).toLowerCase();if(c==='en')return;if(C.indexOf(c)>=0){var q=new URLSearchParams(location.search);if(r&&r.origin!==location.origin&&!q.has('utm_source')){q.set('utm_source',r.hostname);q.set('utm_medium','referral')}var s=q.toString();location.replace('/'+c+location.pathname+(s?'?'+s:'')+location.hash);return}}}catch(e){}})()</script>
+<script>(function(){try{if(location.hash==='#lang'||navigator.webdriver)return;var C=["de","fr","es","it","ja","ko"],r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&/^\/((de|fr|es|it|ja|ko)\/)?((features|download)\/?|(blog|video)(\/.*)?)?$/.test(r.pathname))return;var p=navigator.languages||[navigator.language];for(var i=0;i<p.length;i++){var c=String(p[i]).slice(0,2).toLowerCase();if(c==='en')return;if(C.indexOf(c)>=0){var q=new URLSearchParams(location.search);if(r&&r.origin!==location.origin&&!q.has('utm_source')){q.set('utm_source',r.hostname);q.set('utm_medium','referral')}var s=q.toString();location.replace('/'+c+location.pathname+(s?'?'+s:'')+location.hash);return}}}catch(e){}})()</script>
 <style>/* Japanese needs its own typeface, untightened letters and taller lines. Read by the SvelteKit pages and by the static
    home (scripts/i18n.mjs puts it in). */
 html[lang='ja'] body *:not(code, .name, .wm) { font-family: 'Instrument Sans', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif !important; letter-spacing: 0 !important; }
@@ -25,19 +25,18 @@ html[lang='ko'] body *:not(code, .name, .wm) { font-family: 'Instrument Sans', '
 html[lang='ko'] :is(h1:not(.hl), h2, h3, .tag, .line, .sub) { line-height: 1.35 !important; }
 /* Long German and French words break instead of leaving their box. */
 html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .ititle) { overflow-wrap: break-word; hyphens: manual; }
-.langsw { position: relative; }
-.langsw summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: #a9b0b9; padding: 6px 0; }
+.langsw { position: relative; font-size: 16px; font-weight: 500; }
+.langsw summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: inherit; padding: 6px 0; }
 .langsw summary::-webkit-details-marker { display: none; }
-.langsw summary:hover, .langsw[open] summary { color: #eef1f4; }
-.langsw summary svg { width: 17px; height: 17px; }
-.langmenu { position: absolute; top: calc(100% + 10px); inset-inline-end: -8px; min-width: 150px; padding: 6px; display: grid; background: #1b1e23; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5); }
-.langmenu a { padding: 9px 12px; border-radius: 8px; color: #c9ced4 !important; text-decoration: none; font-size: 15px; line-height: 1.3; }
-.langmenu a:hover { background: rgba(255, 255, 255, 0.07); }
-.langmenu a[aria-current] { color: #fff !important; font-weight: 700; }
-@media (max-width: 640px) { .langsw summary span { display: none; } }
+.langsw summary svg { width: 18px; height: 18px; }
+.langmenu { position: absolute; top: calc(100% + 10px); inset-inline-end: -8px; min-width: 160px; padding: 6px; display: grid; background: #eef1f4; border-radius: 14px; }
+.langmenu a { padding: 9px 12px; border-radius: 9px; color: #15181c !important; text-decoration: none !important; font-size: 15px; line-height: 1.3; }
+.langmenu a:hover { background: #dfe3e8; }
+.langmenu a[aria-current] { color: #15181c !important; font-weight: 700; }
+@media (max-width: 800px) { .langsw summary span { display: none; } }
 </style>
 <link rel="icon" href="/favicon.png">
-<meta name="theme-color" content="#0e1013">
+<meta name="theme-color" content="#debb97">
 <script>
 // Umami, as src/lib/Umami.svelte wires it: only the four UTM tags survive in page-view URLs (a query string on this
 // site can be a capability), do-not-track honoured, only the production domains count, never inside the desktop app.
@@ -66,335 +65,35 @@ html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .
 </script>
 
 <link rel="preload" href="/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/home/tries/fermo.webp" as="image">
 <style>
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/instrument-sans-latin-wght.woff2') format('woff2')}
-@font-face{font-family:'Caveat';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/caveat-latin-600.woff') format('woff')}
-</style>
-<style>
 *{box-sizing:border-box;margin:0}
-body{background:#0E1013;color:#C9CED4;font:15px/1.55 'Instrument Sans',system-ui,sans-serif;padding:28px 20px 70px}
-.wrap{max-width:1400px;margin:0 auto}
-h1{font-size:28px;font-weight:800;letter-spacing:-.02em;color:#EEF1F4}
-.lead{margin-top:8px;max-width:80ch;color:#9aa1aa}
-.lead b{color:#EEF1F4;font-weight:600}
-.canvas{position:relative;margin-top:26px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #262a30}
-.foot{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#7d8590}
-.sw{display:flex;gap:6px}.sw i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1px #2c3036}
-.ask{margin-top:36px;font-size:18px;font-weight:800;color:#EEF1F4}
-.note{margin-top:6px;color:#7d8590;font-size:13px;max-width:80ch}
-button.replay{position:absolute;right:16px;top:14px;z-index:6;background:rgba(0,0,0,.45);color:#b9a3a6;border:1px solid #3a1a1e;border-radius:6px;font:600 12px 'Instrument Sans';padding:5px 10px;cursor:pointer}
-button.replay:focus-visible{outline:2px solid #d21d3d;outline-offset:2px}
-
-/* one light: the safelight, top left */
-.table{padding:72px 72px 80px;background:var(--bg);transition:background .3s}
-.table{--bg:radial-gradient(ellipse 46% 42% at 55% 74%,rgba(255,238,220,.11),transparent 70%),#0b0b0c}
-.table[data-bg="flat"]{--bg:#0b0b0c}
-.table[data-bg="family"]{--bg:#15181c}
-.table[data-bg="safelight"]{--bg:radial-gradient(ellipse 60% 55% at 0% 0%,rgba(210,29,61,.40) 0%,rgba(90,10,22,.22) 40%,transparent 74%),#0a0a0a}
-.table::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-.table{--ink:#ece6dc;--inkw:2.4;--inkf:url(#pencil);--port:#ece6dc;--note:#ece6dc}
-.table[data-ink="clean"]{--ink:#6c717a;--inkw:1.5;--inkf:none;--port:#9aa0a8;--note:#c9ced4}
-.table[data-ink="red"]{--ink:#ff3b4f;--inkw:2.8;--inkf:url(#pencil);--port:#d21d3d;--note:#ff3b4f}
-.copy{display:block}
-.copy h3{font-family:var(--f);font-weight:var(--hw);font-size:var(--hs);line-height:.98;letter-spacing:var(--hl);font-stretch:var(--hx);color:#eef1f4}
-.copy p{margin-top:18px;max-width:48ch;color:#a9b0b9;font:400 19px/1.55 var(--f)}
-.dl{display:inline-block;margin-top:22px;background:#d21d3d;color:#fff;font:600 13.5px 'Instrument Sans';padding:9px 18px;border-radius:7px;box-shadow:0 0 24px rgba(210,29,61,.45)}
-.right{position:relative;margin:92px auto 0;display:grid;grid-template-columns:220px 1fr 260px;gap:60px;align-items:center}
-.right .print{position:relative;z-index:2}
-
-/* the graph: straight cards on one baseline */
-.graph{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:84px;max-width:860px;margin:0 auto;align-items:end;position:relative;z-index:2}
-.print{background:#17191d;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px;color:#f2f2f4;box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.print b{display:block;font:600 15px/1.2 var(--f);margin-bottom:10px;color:#f5f5f7;letter-spacing:-.005em}
-.print small{display:block;font:400 12.5px/1.4 var(--f);color:#8c8f96;margin-top:10px}
-.print .prompt{background:none;border-radius:0;padding:0 2px;font:400 14px/1.45 var(--f);color:#d9dadd;min-height:132px}
+*{box-sizing:border-box;margin:0}
 .film{position:relative;background:#050505;border-radius:10px;padding:13px 0;overflow:hidden}
 .film::before,.film::after{content:"";position:absolute;left:6px;right:6px;height:6px;background:repeating-linear-gradient(90deg,#2b2b2e 0 7px,transparent 7px 14px);border-radius:1px}
-.film::before{top:4px}.film::after{bottom:4px}
+.film::before{top:4px}
+.film::after{bottom:4px}
 .film video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.film .play{position:absolute;left:10px;bottom:20px;width:26px;height:26px;border-radius:50%;background:#d21d3d;display:grid;place-items:center;box-shadow:0 0 14px rgba(210,29,61,.6)}
+.film .play{position:absolute;left:10px;bottom:20px;width:26px;height:26px;border-radius:50%;background:var(--rosso);display:grid;place-items:center;}
 .film .play::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
-
-/* the contact sheet you loved: two rows, filtered, the chosen one in colour */
-.sheet{margin-top:0;background:#0b0606;padding:16px 16px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px;transform:rotate(-1.2deg);box-shadow:0 20px 50px rgba(0,0,0,.6);position:relative;z-index:1}
-.sheet figure{position:relative}
-.sheet img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:sepia(.55) saturate(1.5) hue-rotate(-18deg) brightness(.82) contrast(1.1)}
-.sheet figcaption{font:600 10px/1 'Instrument Sans';color:#8f8178;margin-top:5px;opacity:.85}
-.sheet .pick img{filter:none}
-.thisone{position:absolute;font:600 27px Caveat;color:var(--note);transform:rotate(-6deg);z-index:4;white-space:nowrap;opacity:0}
-.play .thisone{animation:fadein .3s ease-out .9s forwards}
 @keyframes fadein{to{opacity:1}}
-
-svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
-svg.links .ink{fill:none;stroke:var(--ink);stroke-width:var(--inkw);stroke-linecap:round;stroke-linejoin:round;filter:var(--inkf)}
-svg.links .port{fill:var(--port);stroke:#0b0b0c;stroke-width:2}
-@media (prefers-reduced-motion:reduce){.play .thisone{animation:none;opacity:1}}
-@media (max-width:980px){.right{grid-template-columns:1fr;gap:28px}.table{padding:28px}.copy{grid-template-columns:1fr}.copy h3{font-size:64px;grid-row:auto}.right{margin-top:48px}.graph{gap:22px}.sheet{grid-template-columns:repeat(3,1fr)}.sheet figure:nth-child(n+7){display:none}}
-.table .dl{font:700 15px var(--f);padding:10px 20px}
-
-.table{--f:'Instrument Sans';--hw:800;--hs:104px;--hl:-.035em;--hx:100%}
-.table[data-font="instrument"]{--f:'Instrument Sans';--hw:700;--hs:106px;--hl:-.035em}
-.table[data-font="schibsted"]{--f:'Schibsted Grotesk';--hw:800;--hs:104px;--hl:-.035em}
-.table[data-font="archivo"]{--f:Archivo;--hw:800;--hs:124px;--hl:-.005em}
-.table[data-font="archivo"] .copy h3{font-variation-settings:'wdth' 75}
-.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
-.spec{all:unset;cursor:pointer;display:block;background:#15181c;border-radius:14px;box-shadow:0 0 0 1px #262a30;padding:20px 20px 18px;transition:box-shadow .15s}
-.spec[aria-pressed="true"]{box-shadow:0 0 0 2px #d21d3d}
-.spec:focus-visible{outline:2px solid #d21d3d;outline-offset:3px}
-.spec .who{font:600 12.5px 'Instrument Sans';color:#9aa1aa}
-.spec .hd{margin-top:14px;font-size:44px;line-height:1;color:#eef1f4}
-.spec .aa{margin-top:10px;font-size:64px;line-height:1;color:#eef1f4}
-.spec .bd{margin-top:12px;font-size:14.5px;line-height:1.5;color:#a9b0b9}
-.spec .why{margin-top:12px;font:400 12.5px/1.45 'Instrument Sans';color:#7d8590}
-.s1 *:not(.who):not(.why){font-family:'Instrument Sans'}.s1 .hd,.s1 .aa{font-weight:800;letter-spacing:-.035em}
-.s2 *:not(.who):not(.why){font-family:'Instrument Sans'}.s2 .hd,.s2 .aa{font-weight:700;letter-spacing:-.035em}
-.s3 *:not(.who):not(.why){font-family:'Schibsted Grotesk'}.s3 .hd,.s3 .aa{font-weight:800;letter-spacing:-.035em}
-.s4 *:not(.who):not(.why){font-family:Archivo}.s4 .hd,.s4 .aa{font-weight:800;font-variation-settings:'wdth' 75;letter-spacing:-.005em}
-@media (max-width:980px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ctas{display:flex;gap:22px;align-items:center;margin-top:22px}.ctas .dl{margin-top:0}
-.watch{font:600 15px var(--f);color:#eef1f4;border-bottom:1px solid #4a4d55;padding-bottom:2px}
-.copy p.os{margin-top:12px;font-size:13.5px;color:#7d8590}
-.print .prompt{font-size:14px;line-height:1.5;color:#e4e5e8;min-height:0}
-.print .prompt.v{margin-bottom:10px}
-.opts{display:flex;flex-wrap:wrap;gap:26px;margin-top:20px}
-.grp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.grp>span{font:600 13px 'Instrument Sans';color:#9aa1aa;margin-right:4px}
-.grp button{all:unset;cursor:pointer;font:600 13px 'Instrument Sans';color:#c9ced4;background:#15181c;box-shadow:0 0 0 1px #2a2e35;border-radius:8px;padding:7px 12px}
-.grp button[aria-pressed="true"]{color:#fff;box-shadow:0 0 0 2px #eef1f4}
-.grp button:focus-visible{outline:2px solid #4d8dff;outline-offset:2px}
-.sw2{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:0 0 0 1px #3a3e45}
-
-/* the Write deck: every prompt that made a picture on the sheet */
-#w{background:none;border:0;box-shadow:none;padding:0;height:300px}
-.slip{position:absolute;inset:0 0 auto 0;height:270px;background:#1b1e23;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;box-shadow:0 18px 38px rgba(0,0,0,.45);
-  transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .7s ease;display:flex;flex-direction:column;transform-origin:50% 60%}
-.slip b{display:block;font:600 15px/1.2 var(--f);margin-bottom:10px;color:#f5f5f7}
-.slip .prompt{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent)}
-.slip small{display:flex;justify-content:space-between;font:400 12.5px/1.4 var(--f);color:#8c8f96;margin-top:10px}
-.slip small em{font-style:normal;color:#c9ced4}
-.slip[data-pos="0"]{transform:none;opacity:1;z-index:7}
-.slip[data-pos="1"]{transform:translate(-22px,-16px) rotate(-6deg) scale(.97);opacity:.62;z-index:6}
-.slip[data-pos="2"]{transform:translate(18px,-28px) rotate(5deg) scale(.94);opacity:.42;z-index:5}
-.slip[data-pos="3"]{transform:translate(-34px,-40px) rotate(-11deg) scale(.91);opacity:.26;z-index:4}
-.slip[data-pos="out"]{transform:translate(-40px,30px) rotate(-14deg) scale(.9);opacity:0;z-index:8}
-.slip:not([data-pos="0"]) .prompt,.slip:not([data-pos="0"]) small{color:#80848c}
-.slip[data-pos="hide"]{opacity:0;transform:translate(-22px,-24px) rotate(-9deg) scale(.88);z-index:1}
-.sheet figure{cursor:pointer}
-.sheet figure img{transition:filter .6s ease,transform .6s ease}
-.sheet figure:not(.pick):not(.lit) img{filter:sepia(.6) saturate(1.3) hue-rotate(-18deg) brightness(.58) contrast(1.05)}
-.sheet figure.lit img{filter:none;transform:translateY(-3px)}
-.sheet figure.lit figcaption{color:#ece6dc;opacity:1}
-@media (prefers-reduced-motion:reduce){.slip,.sheet figure img{transition:none}}
-
-/* the deck is clickable: hand cursor, it lifts and fans out on hover, a Next button under it */
-#w{cursor:pointer;outline:none}
-#w:hover .slip[data-pos="0"],#w:focus-visible .slip[data-pos="0"]{transform:translateY(-6px) rotate(.6deg);box-shadow:0 26px 48px rgba(0,0,0,.55),0 0 0 1px rgba(236,230,220,.35)}
-#w:hover .slip[data-pos="1"]{transform:translate(-30px,-20px) rotate(-8deg) scale(.97)}
-#w:hover .slip[data-pos="2"]{transform:translate(26px,-34px) rotate(7deg) scale(.94)}
-#w:focus-visible .slip[data-pos="0"]{outline:2px solid #ece6dc;outline-offset:4px}
-.deckbtn{all:unset;position:absolute;left:0;right:0;top:282px;margin:auto;width:max-content;display:flex;align-items:center;gap:10px;cursor:pointer;
-  font:600 13.5px 'Instrument Sans';color:#15181c;background:#ece6dc;border-radius:999px;padding:7px 8px 7px 14px;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:9}
-.deckbtn .n{font-weight:500;color:#5b5e64}
-.deckbtn i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#15181c}
-.deckbtn i svg{width:12px;height:12px}
-.deckbtn:hover{background:#fff}
-.deckbtn:focus-visible{outline:2px solid #ece6dc;outline-offset:3px}
-#w{height:330px}
-
-body{background:#15181c;padding:0;font-family:'Instrument Sans',system-ui,sans-serif}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 32px;background:rgba(21,24,28,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
-.topbar .navmark{width:32px;height:32px}
-.topbar .wm{font:600 20px 'Instrument Sans';letter-spacing:-.015em;color:#eef1f4}
-.topbar nav{margin-inline-start:auto;display:flex;align-items:center;gap:22px;font:500 14px 'Instrument Sans';color:#a9b0b9}
-.topbar .dl{margin-top:0;padding:8px 16px;font:700 14px 'Instrument Sans'}
-.canvas.table{margin:0;border-radius:0;box-shadow:none}
-.lede2{font:600 19px/1.3 'Instrument Sans';letter-spacing:-.01em;color:#c9ced4;margin:76px 0 0;text-align:center}
-.lockup{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,24px)}
-.heromark{width:clamp(64px,9vw,124px);height:clamp(64px,9vw,124px);filter:drop-shadow(0 18px 36px rgba(0,0,0,.55))}
-.lockup .name{font:700 clamp(54px,9vw,124px)/1 'Instrument Sans';letter-spacing:-.045em;color:#f2f3f5}
-.stage{position:relative;max-width:1280px;margin:0 auto}
-.lensbg{position:absolute;left:50%;top:50%;width:min(1080px,120%);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
-.stage .right{position:relative;z-index:1}
-.canvas.table{padding:72px clamp(16px,4vw,56px) 72px!important;max-width:1240px;margin:0 auto!important;background:transparent!important}
-.table .copy{text-align:center;display:flex;flex-direction:column;align-items:center}
-.table .copy p{max-width:none!important}
-.table .ctas{justify-content:center}
-.right{max-width:1280px;margin-left:auto!important;margin-right:auto!important;grid-template-columns:250px minmax(0,1fr) 270px!important;gap:44px!important;align-items:center!important}
-.canvas.table{max-width:1360px!important}
-.right{margin-top:44px!important}
-.band{max-width:1040px;margin:0 auto;padding:110px clamp(16px,4vw,40px) 0;text-align:center}
-.band h2{font:700 clamp(30px,4.2vw,42px)/1.08 'Instrument Sans';letter-spacing:-.03em;color:#eef1f4;max-width:20ch;margin:0 auto}
-.band .sub{margin-top:12px;font:400 17px/1.5 'Instrument Sans';color:#a9b0b9}
-.screen{margin:40px auto 0;max-width:860px;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
-.screen video{display:block;width:100%}
-.pair{display:grid;grid-template-columns:1fr 260px 1fr;gap:34px;align-items:center;margin:44px auto 0;max-width:900px;text-align:start}
-.pair.two{grid-template-columns:300px 1fr;max-width:680px}
-.pic{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);transform:rotate(var(--r,0deg)) translateY(var(--y,0));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.pic img,.pic video{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.pic:hover,.pcard:hover,.band.three .col:hover .pic{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-10px) scale(1.02);box-shadow:0 34px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
-.pcard{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform:rotate(var(--r,0deg))}
-/* idle float: the hero cards drift a few pixels, out of phase */
-@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -6px}}
-#m,.slip[data-pos="0"],.sheet{animation:drift 7s ease-in-out infinite}
-.sheet{animation-duration:9s;animation-delay:-3s}#m{animation-delay:-1.5s}
-.sheet figure{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.sheet figure:hover{transform:translateY(-6px) rotate(-1deg);z-index:2}
-@media (prefers-reduced-motion:reduce){#m,.slip,.sheet{animation:none}.pic,.pcard,.sheet figure{transition:none}}
-.pic.film{background:#050505;padding:16px 0;position:relative;border-radius:2px}
-.pic.film::before,.pic.film::after{content:"";position:absolute;left:8px;right:8px;height:7px;background:repeating-linear-gradient(90deg,#2b2b2e 0 8px,transparent 8px 16px)}
-.pic.film::before{top:5px}.pic.film::after{bottom:5px}
-.pic figcaption{font:400 13px 'Instrument Sans';color:#a9b0b9;padding:10px 12px;background:#1b1e23}
-.pcard{background:#1b1e23;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;box-shadow:0 18px 38px rgba(0,0,0,.45)}
-.pcard b{display:block;font:600 15px 'Instrument Sans';color:#f5f5f7;margin-bottom:10px}
-.pcard p{font:400 14px/1.5 'Instrument Sans';color:#e4e5e8}
-.pcard small{display:block;margin-top:12px;font:400 12.5px 'Instrument Sans';color:#8c8f96}
-.band.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1040px;text-align:start}
-.band.three h3{margin-top:20px;font:700 20px/1.2 'Instrument Sans';letter-spacing:-.02em;color:#eef1f4}
-.band.three p{margin-top:8px;color:#a9b0b9;font-size:15px}
-.more{display:inline-block;margin-top:10px;color:#eef1f4;font:600 15px 'Instrument Sans';border-bottom:1px solid #4a4d55;text-decoration:none}
-.specs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:44px auto 0}
-.spec{background:#1b1e23;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;text-align:start}
-.spec .who{font:600 15px 'Instrument Sans';color:#a9b0b9}
-.spec b{display:block;margin-top:8px;font:700 48px/1 'Instrument Sans';letter-spacing:-.04em;color:#eef1f4}
-.spec .unit{display:block;margin-top:6px;color:#c9ced4;font-size:15px}
-.spec p{margin-top:14px;color:#8c8f96;font-size:14.5px;line-height:1.5}
-.close{padding-bottom:40px}
-.bigmark{width:128px;height:128px;display:block;margin:0 auto 34px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
-.dl.big{display:inline-block;margin-top:24px;padding:11px 22px;font:700 16px 'Instrument Sans';background:#d21d3d;color:#fff;border-radius:9px;box-shadow:0 0 28px rgba(210,29,61,.45)}
-.foot2{text-align:center;padding:90px 32px 70px;color:#7d8590;font-size:13.5px}
-.foot2 .by{margin-top:8px;color:#5c626b}
-html,body{overflow-x:clip}
-.table .copy h3{font-size:clamp(30px,4.6vw,56px)!important;letter-spacing:-.035em!important;margin-top:clamp(18px,2.4vw,30px);color:#e4e6ea!important}
-@media (max-width:900px){.canvas.table{padding:40px 20px 56px!important}
-#w{height:250px!important}.slip{height:226px!important}
-.slip[data-pos="1"]{transform:translate(-8px,-9px) rotate(-3deg) scale(.97)!important}
-.slip[data-pos="2"]{transform:translate(8px,-16px) rotate(2.5deg) scale(.94)!important}
-.slip[data-pos="3"]{transform:translate(-12px,-22px) rotate(-5deg) scale(.91)!important}
-.sheet{margin:0 4px}.screen video{object-fit:contain}
-.right{grid-template-columns:1fr!important;gap:30px!important}.lensbg{width:150%;top:44%}.band{padding:80px 24px 0}.pair .pic,.band.three .pic{width:86%;margin:0 auto}.pair .pcard{width:92%;margin:0 auto}.table svg.links,.table .thisone{display:none}.copy p{font-size:17px!important}
-.sheet{transform:none!important}.right{gap:28px!important}#w{max-width:340px;margin:0 auto;width:100%}
-.topbar{padding:10px 16px}.topbar nav span.watch2{display:none}.band{padding:84px 16px 0}.band h2{font-size:38px}.pair,.pair.two{grid-template-columns:1fr;gap:22px}.band.three{grid-template-columns:1fr}.specs{grid-template-columns:1fr}.lede2{font-size:18px;padding:0 16px}}
-
-html{background:#0f1114}
-body{background:radial-gradient(120% 80% at 50% -12%,#20242a 0%,#14171b 46%,#0e1013 100%) fixed!important}
-body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.085;mix-blend-mode:overlay;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
-.topbar{background:rgba(16,18,21,.78)!important}
-.hero{max-width:1040px;margin:0 auto;padding:clamp(70px,11vh,130px) 16px 0;text-align:center}
-.hero .hl{margin:0;font-size:inherit}
-.hero .tag{margin-top:clamp(14px,1.6vw,22px);font:500 clamp(22px,2.3vw,30px)/1.2 'Instrument Sans';letter-spacing:-.01em;color:#c9ced4}
-.hero .hsub{margin-top:26px;font:400 clamp(17px,1.6vw,20px)/1.5 'Instrument Sans';color:#a9b0b9}
-.topbar .tby{align-self:center;margin-left:2px;font:500 13px 'Instrument Sans';color:#8a929c;text-decoration:none;white-space:nowrap}.topbar .tby:hover{color:#eef1f4}
+.watch{font:600 15px var(--f);color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+.more{display:inline-block;margin-top:10px;color:var(--ink);font:600 15px 'Instrument Sans';border-bottom:1px solid var(--ink);text-decoration:none}
+.foot2{text-align:center;padding:90px 32px 70px;color:var(--ink2);font-size:13.5px}
+.foot2 .by{margin-top:8px;color:var(--ink2)}
 .foot2 .fby a{color:inherit}
-/* owner, 2026-12-04: 'by make become' flush right under the wordmark, just below its baseline (the y's tail drops past it) */
-.hero .hlock{width:fit-content;margin:0 auto}
-.hero .hby{display:block;width:fit-content;margin:calc(clamp(54px,9vw,124px) * -.11) 0 0 auto;font:500 clamp(14px,1.3vw,17px)/1 'Instrument Sans';letter-spacing:.01em;color:#8a929c;text-decoration:none}.hero .hby:hover{color:#f2f3f5}
-.hero .hcomfy{margin-top:6px}
-.hero .ctas{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:30px}
-.hero .os{margin-top:14px}
-.show{position:relative;width:min(480px,84vw);margin:84px auto 0}
-.show .pic{--r:-1.2deg}
-.show .pcard{position:absolute;left:-232px;bottom:56px;width:262px;text-align:start;--r:1.6deg}
-@media (max-width:900px){.show .pcard{position:relative;left:auto;bottom:auto;width:auto;margin:-30px 16px 0}}
-#intro{position:fixed;inset:0;z-index:1000;background:#0a0a0a;transition:opacity .9s ease;cursor:pointer}
-#intro video{width:100%;height:100%;object-fit:contain;display:block}
-#intro.out{opacity:0;pointer-events:none}
-#intro .skip{position:absolute;right:22px;bottom:20px;font:500 13px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;
-  color:#C9CED4;background:none;border:1px solid rgba(201,206,212,.28);border-radius:999px;padding:9px 16px;cursor:pointer;opacity:.7}
-.rv{transition:opacity 1.1s ease,filter 1.6s cubic-bezier(.2,.7,.2,1)}
-.rv.hid{opacity:0}
-.rv.focus.hid{filter:blur(14px)}
-@media (prefers-reduced-motion: reduce){#intro{display:none}}
-.uiv{position:fixed;inset:0;z-index:1100;background:rgba(8,8,9,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s ease;cursor:pointer}
-.uiv.on{opacity:1;pointer-events:auto}
-.uiframe{position:absolute;border-radius:12px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
-.uiclose{position:absolute;right:22px;top:18px;font:500 13px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;color:#C9CED4;background:none;border:1px solid rgba(201,206,212,.28);border-radius:999px;padding:9px 16px;cursor:pointer;opacity:.7}
-.uifly{position:fixed!important;margin:0!important;z-index:2;pointer-events:none;transform-origin:50% 50%}
-.pcard.opens{cursor:pointer}
-.foot2 .flinks a{color:inherit;text-decoration:none}.foot2 .flinks a:hover{color:#eef1f4}.foot2 .legal{font-size:12.5px;color:#7d838c}
-a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2s}a.dl:hover{background:#e3264a;box-shadow:0 0 34px rgba(210,29,61,.65)}
-.pic.opens{cursor:pointer}
-.pcard.opens{position:relative}
-.opens-badge{position:absolute;z-index:3;right:-12px;top:-17px;display:inline-flex;align-items:center;gap:9px;padding:9px 15px 9px 12px;border-radius:999px;
-  font:700 14px/1 'Instrument Sans';letter-spacing:.01em;color:#fff;background:#d21d3d;white-space:nowrap;
-  box-shadow:0 8px 22px rgba(210,29,61,.45);transform:rotate(calc(var(--r,0deg) * -1));transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
-.opens-badge i{position:relative;width:8px;height:8px;border-radius:50%;background:#fff}
-.opens-badge i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:beacon 2.2s cubic-bezier(.2,.7,.2,1) infinite}
+.foot2 .flinks a{color:inherit;text-decoration:none}
+.foot2 .flinks a:hover{color:var(--ink)}
+.foot2 .legal{font-size:12.5px;color:var(--ink2)}
 @keyframes beacon{0%{transform:scale(.4);opacity:1}70%,100%{transform:scale(1.9);opacity:0}}
-.pcard.opens::after{content:"";position:absolute;z-index:0;inset:-1px;border-radius:16px;pointer-events:none;box-shadow:0 0 0 1px rgba(210,29,61,.55),0 0 26px rgba(210,29,61,.22);animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
-.pcard.opens:hover .opens-badge{transform:rotate(calc(var(--r,0deg) * -1)) scale(1.07);background:#e3264a}
-.uiv{cursor:default}
-.amxstage{position:absolute;left:0;top:0;width:1440px;height:818px;transform-origin:0 0;overflow:hidden;border-radius:14px;font-family:Inter,"Instrument Sans",system-ui,sans-serif}
-.amxstage .base{position:absolute;inset:0;width:1440px;height:818px;display:block;opacity:0;transition:opacity .9s ease .2s}
-.uiv.on .amxstage .base{opacity:1}
-.amxstage .base.b2{opacity:0!important;transition:opacity .5s ease}.amxstage .base.b2.on{opacity:1!important}
-.gpanel{position:absolute;left:0;top:0;width:527px;height:756px;background:#1a1917;opacity:0;transition:opacity .9s ease .2s,box-shadow .6s}
-.uiv.on .gpanel{opacity:1}
-.gpanel.glow{box-shadow:inset 0 0 0 2px rgba(232,87,111,.55),inset 0 0 60px rgba(232,87,111,.12)}
-.tabs{position:absolute;left:22px;top:13px;height:44px;display:flex;align-items:center;gap:4px;padding:0 4px;border-radius:22px;background:#141413;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
-.tabs span{padding:9px 16px;border-radius:18px;font-size:15px;color:#a8a39b}.tabs span.on{background:#22201d;color:#f2f0ec}
-.wsl{position:absolute;left:29px;top:82px;font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d6d2cb}
-.tile{all:unset;position:absolute;width:124px;cursor:pointer;text-align:center}
-.tile img{display:block;width:124px;height:124px;object-fit:cover;border-radius:12px;transition:transform .3s,filter .3s}
-.tile span{display:block;margin:12px -12px 0;font-size:14.5px;line-height:1.3;color:#c9c4bc}
-.tile:hover img{transform:scale(1.04)}
-.gpanel.glow .tile:not(.cur) img{animation:tilepulse 1.6s ease-in-out infinite}
 @keyframes tilepulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
-.uilit{position:absolute;box-sizing:border-box;border:4px solid #e8576f;border-radius:14px;opacity:0;pointer-events:none;box-shadow:0 0 0 0 rgba(232,87,111,0);transition:opacity .6s ease,box-shadow 1.2s ease,left .4s,top .4s}
-.uilit.on{opacity:1;box-shadow:0 0 22px 4px rgba(232,87,111,.45)}
-.uilit.blink{animation:litblink .5s ease-in-out 4 alternate}
 @keyframes litblink{from{opacity:1}to{opacity:.15}}
-.veil{position:absolute;background:#0e0d0c;opacity:0;pointer-events:none;transition:opacity .7s ease;display:grid;place-content:center;gap:14px;justify-items:center}
-.veil.quick{transition:none}.veil.on{opacity:1}
-.prog{width:220px;height:6px;border-radius:3px;background:#24221f;overflow:hidden;opacity:0;transition:opacity .3s}.prog i{display:block;height:100%;width:0;background:#e8264f;border-radius:3px}
-.plab{font-size:14px;color:#a8a39b;opacity:0;transition:opacity .3s}
-.veil.busy .prog,.veil.busy .plab{opacity:1}
-/* The run control in the screenshots shows the re-run arrow (those cards had run). On the site it is a card not yet run, so the
-   app's own not-run face is drawn over it: the same red disc (61px at 982,504 on the 1440x818 screenshot) and the Play glyph the
-   app uses there (app RunButton.svelte: lucide Play, 22px, fill currentColor; polygon 6 3 20 12 6 21). It follows the screenshot in and out. */
-.runplay{position:absolute;left:951px;top:473px;width:63px;height:63px;border-radius:50%;background:#e01d46;color:#fff;display:grid;place-items:center;
-  pointer-events:none;opacity:0;transition:opacity .9s ease .2s}
-.uiv.on .runplay{opacity:1}
-.uiv.closing .runplay{opacity:0;transition:opacity .7s ease .5s}
-.runhalo{all:unset;position:absolute;width:68px;height:68px;border-radius:50%;cursor:pointer;opacity:0;pointer-events:none}
-.runhalo.on{opacity:1}
-.uiv.on .runhalo{pointer-events:auto}
-.runhalo.on::before,.runhalo.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,90,120,.9);animation:runring 1.3s cubic-bezier(.2,.7,.2,1) infinite}
-.runhalo.on::after{animation-delay:.65s}
 @keyframes runring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.9);opacity:0}}
-.hint{position:absolute;transform:translate(-50%,-100%);padding:.56em .94em;border-radius:999px;background:#f2f0ec;color:#15171a;font:600 var(--hs,16px) 'Instrument Sans',system-ui,sans-serif;white-space:nowrap;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s ease}
-.hint::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#f2f0ec}
-.hint.on{opacity:1;animation:hintbob 1.6s ease-in-out infinite}
 @keyframes hintbob{0%,100%{margin-top:0}50%{margin-top:-5px}}
-.hint.gh{left:263px;top:128px}
-.uix{position:absolute;right:-14px;top:-14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:#f2f0ec;color:#15171a;font:400 24px/36px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:5}
-.uiv .uiclose{display:none}
-@media (max-width:700px){.uix{right:0;top:-50px;width:40px;height:40px;font-size:26px;line-height:40px}}
-.pedit{position:absolute;margin:0;padding:0;border:0;outline:0;resize:none;background:#1a1917;color:#ebe9e5;font:400 16.8px/22.6px Inter,"Instrument Sans",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .4s;caret-color:#e8264f}
-.pedit.on{opacity:1;pointer-events:auto}
-.pedit:focus{box-shadow:0 0 0 2px rgba(232,38,79,.35);border-radius:6px}
-.dropimg{position:absolute;object-fit:cover;border-radius:8px;opacity:0;transition:opacity .4s;pointer-events:none}.dropimg.on{opacity:1}
-.amxstage.drag::after{content:attr(aria-description);position:absolute;inset:0;display:grid;place-items:center;font:600 34px 'Instrument Sans',system-ui,sans-serif;color:#f2f0ec;background:rgba(232,38,79,.12);box-shadow:inset 0 0 0 4px rgba(232,38,79,.6);pointer-events:none}
-.needapp{position:fixed;z-index:6;left:50%;top:50%;width:min(560px,calc(100vw - 32px));box-sizing:border-box;transform:translate(-50%,-46%);padding:30px 32px 28px;border-radius:20px;background:#f2f0ec;color:#15171a;box-shadow:0 30px 80px rgba(0,0,0,.6);
-  opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);font-family:'Instrument Sans',system-ui,sans-serif;text-align:start}
-.needapp.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.needapp b{display:block;font:700 clamp(22px,3vw,28px)/1.15 'Instrument Sans';letter-spacing:-.02em}
-.needapp p{margin:12px 0 22px;font:400 clamp(16px,2vw,18px)/1.5 'Instrument Sans';color:#3b3e44}
-.needapp div{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.needapp .dl{margin:0;font:700 17px 'Instrument Sans';padding:12px 22px;border-radius:10px}
-.needapp .keep{all:unset;cursor:pointer;font:600 16px 'Instrument Sans';color:#3b3e44;padding:10px 6px}
-.uiv.closing .amxstage .base,.uiv.closing .gpanel{opacity:0;transition:opacity .7s ease .5s}
-.uiv.closing{transition-delay:.9s}
-.atile{display:flex;align-items:center;gap:10px;margin-top:12px;padding:6px;border-radius:10px;background:#15171b;border:1px solid rgba(255,255,255,.07)}
-.atile img{width:44px;height:44px;border-radius:7px;object-fit:cover;display:block}
-.atile span{font:500 12.5px 'Instrument Sans';color:#c9ced4}
-.pic.film{position:relative}
 .sound{position:absolute;right:10px;bottom:10px;font:600 12px/1 'Instrument Sans';color:#f2f3f5;background:rgba(14,16,19,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 11px;cursor:pointer}
 .sound.on{background:#d21d3d;border-color:transparent}
-@media (prefers-reduced-motion: reduce){.opens-badge i::after,.pcard.opens::after{animation:none}}
-.topbar nav a.watch2{color:inherit;text-decoration:none}.topbar nav a.watch2:hover{color:#eef1f4}
 .filmbox{position:relative;width:min(980px,100%);margin:72px auto 0;border-radius:14px;overflow:hidden;background:#000;
   box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07)}
 .filmbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
@@ -404,418 +103,509 @@ a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2
 .bigplay i{position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:clamp(13px,1.6vw,19px) 0 clamp(13px,1.6vw,19px) clamp(22px,2.7vw,32px);border-color:transparent transparent transparent #f2f3f5}
 .bigplay:hover{transform:scale(1.06);background:rgba(210,29,61,.78)}
 .filmbox.playing .bigplay{opacity:0;pointer-events:none}
-/* The frame at the top turns between the film and two parts of the app; the names under it choose one. */
 .filmbox .turn{position:absolute;inset:0;margin:0;background:#0b0c0d;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 .filmbox .turn.on{opacity:1;visibility:visible;transition:opacity .8s ease}
 .filmbox .turn img,.filmbox .turn video{display:block;width:100%;height:100%;object-fit:cover}
 .turns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px auto 0}
-.turns button{font:600 15px/1 'Instrument Sans';color:#a9b0b9;background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;transition:color .3s,background .3s}
-.turns button:hover{color:#eef1f4}
-.turns button[aria-pressed="true"]{color:#eef1f4;background:rgba(255,255,255,.1)}
+.turns button{font:600 15px/1 'Instrument Sans';color:var(--ink2);background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;transition:color .3s,background .3s}
+.turns button:hover{color:var(--ink)}
+.turns button[aria-pressed="true"]{color:var(--ink);background:#eef1f42e}
 .turns button:focus-visible{outline:2px solid #ece6dc;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.filmbox .turn,.filmbox .turn.on{transition:none}}
-.sr{opacity:0;filter:blur(10px);transition:opacity 1s ease var(--d,0s),filter 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.sr.in{opacity:1;filter:none}
-
-.filmv{position:fixed;inset:0;z-index:1150;background:rgba(6,6,7,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s ease}
-.filmv.on{opacity:1;pointer-events:auto}
-.filmv video{width:min(92vw,calc(86vh * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
-@media (hover:none){.pic.up,.pcard.up,.band.three .col.up .pic{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-10px) scale(1.02);box-shadow:0 34px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}}
-
-.hero .tag{max-width:22ch;margin:clamp(26px,3vw,40px) auto 0;font:700 clamp(30px,4.4vw,50px)/1.08 'Instrument Sans';letter-spacing:-.03em;color:#eef1f4;text-wrap:balance}
 .filmbox video{object-fit:cover}
-.hero .hsub{max-width:56ch;margin:20px auto 0;text-wrap:balance}
-.chap{margin:0 0 12px!important;font:600 17px/1 'Instrument Sans';color:#a9b0b9}
-.band h2{text-wrap:balance}
-.band .sub{max-width:52ch;margin-left:auto;margin-right:auto;text-wrap:balance}
-.band .note{max-width:none;margin:16px 0 0;font:400 13.5px/1.5 'Instrument Sans';color:#8c8f96}
-.band .screen{position:relative;width:auto;max-width:none;margin:44px 0 0;border-radius:14px;overflow:hidden;background:#0b0c0d;box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
-.screen img,.screen video{display:block;width:100%;height:auto}
-.screen video.t{display:none}
-.band.jobs{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(28px,6vw,80px);align-items:center;text-align:start}
-.band.jobs .screen{margin:0}.jobs h2,.jobs .sub{margin-left:0;margin-right:0;text-align:start}
+.jobs h2{margin-left:0;margin-right:0;text-align:start}
 .jobs dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font:400 16.5px/1.45 'Instrument Sans'}
-.jobs dt{font-weight:600;color:#eef1f4}.jobs dd{margin:0;color:#a9b0b9}
-.band.duo{display:grid;grid-template-columns:1fr 1fr;gap:32px;text-align:start}
-.band.duo .screen{margin:0;aspect-ratio:3/2}.duo .screen img{width:100%;height:100%;object-fit:cover}
-.duo h3{margin-top:20px;font:700 20px/1.2 'Instrument Sans';letter-spacing:-.02em;color:#eef1f4}
-.duo p{margin-top:8px;color:#a9b0b9;font-size:15px;line-height:1.5}
-.cut .wipe{position:absolute;inset:0;background:repeating-conic-gradient(#d9dadd 0 25%,#f4f4f5 0 50%) 0 0/28px 28px;animation:wipe 6s ease-in-out infinite alternate;border-left:3px solid #e8264f}
+.jobs dt{font-weight:600;color:var(--ink)}
+.jobs dd{margin:0;color:var(--ink2)}
 @keyframes wipe{0%,12%{clip-path:inset(0 0 0 100%)}88%,100%{clip-path:inset(0 0 0 0)}}
-.band.duo .ext{background:repeating-linear-gradient(45deg,#17191d 0 10px,#23272d 10px 20px)}
-.band.duo .ext img{animation:grow 7s cubic-bezier(.6,0,.2,1) infinite alternate}
-.ext i{position:absolute;left:17.0%;top:0.9%;width:65.6%;height:98.4%;border:2px solid #fff;border-radius:4px;box-shadow:0 0 18px rgba(0,0,0,.45)}
 @keyframes grow{0%,22%{clip-path:inset(.9% 17.4% .7% 17%)}78%,100%{clip-path:inset(0)}}
-.snd{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;text-align:start}
-.snd div{background:#1b1e23;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
-.snd.four{grid-template-columns:repeat(4,1fr);margin-top:28px}
-.snd b{font:700 17px/1.2 'Instrument Sans';letter-spacing:-.02em;color:#eef1f4}
-.snd p{margin-top:8px;color:#a9b0b9;font-size:15px;line-height:1.45}
-.band.three .all{grid-column:1/-1;margin:8px 0 0;text-align:center;font-size:16px}
-.band.three .all + .all{margin-top:-12px}.all .more{margin:0}
-@media (prefers-reduced-motion:reduce){.cut .wipe{animation:none;clip-path:inset(0 0 0 50%)}.band.duo .ext img{animation:none}}
-@media (max-width:900px){.snd,.snd.four{grid-template-columns:1fr 1fr}}
-@media (max-width:700px){.band.jobs,.band.duo{grid-template-columns:1fr}.snd{gap:12px}.snd div{padding:16px}.screen video.w{display:none}.screen video.t{display:block}.jobs dl{grid-template-columns:1fr;gap:4px}.jobs dd{margin-bottom:12px}}
+.all .more{margin:0}
+@media (max-width:700px){.jobs dl{grid-template-columns:1fr;gap:4px}
+.jobs dd{margin-bottom:12px}}
+.band h2{font-size:clamp(38px,5vw,76px);letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.band .sub{font-size:clamp(18px,1.5vw,22px);line-height:1.4}
+.band .screen,.pic,.filmbox{border-radius:var(--r);box-shadow:none}
+.pic.film{padding:0;background:none}.pic.film::before,.pic.film::after{display:none}
+.pcard,.snd div{background:var(--sabbia);border:0}
+.turns button[aria-pressed="true"]{background:var(--ink);color:var(--carta)}
+.foot2 a{color:inherit}
+/* The page above the old sections (owner, 2026-12-23): sand, flat, no shadows. Tokens shared with src/lib/site.css. */
+/* the colours of the mark: black, the neon red of the ring, the peach of the lights. The sand is only the studio she stands in. */
+/* one measure of air between the parts of the page */
+:root{--v:clamp(76px,9.5vw,160px);--sabbia:#1b1e23;--chiaro:#15181c;--ink:#eef1f4;--ink2:#eef1f4b8;--carta:#15181c;--rosso:#d21d3d;--pesca:#fff;--lei:#debb97;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--carta);-webkit-font-smoothing:antialiased}
+h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+.gal h2,.sv h2,.av h2{font-size:clamp(44px,6.6vw,112px);line-height:.95}
+.gal a,.sv a,.av a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.gal img{display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.b{display:inline-block;border:0;border-radius:999px;background:var(--ink);color:var(--carta)!important;font-weight:600;font-size:18px;line-height:1;padding:18px 28px;text-decoration:none}
+.b:hover{background:#3a2f25}.b:active{transform:scale(.96)}
+/* the bar: src/lib/TopBar.svelte is the same one, change both together */
+.topbar{position:absolute;z-index:40;left:var(--m);right:var(--m);top:18px;display:flex;align-items:center;gap:26px;font-size:16px;font-weight:500}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.03em;margin-inline-end:14px;color:inherit;text-decoration:none}
+.topbar .mk{width:30px;height:30px;display:block;border-radius:50%}
+.topbar a{color:inherit;text-decoration:none}.topbar .no:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.topbar .langsw{margin-inline-start:auto}.topbar .b{font-size:15px;padding:12px 18px}
+/* first screen */
+.topbar{--ink:#15181c;--ink2:#15181cc4;--carta:#fff;color:var(--ink)}
+@keyframes sc{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+h1{font-size:calc(clamp(56px,min(10.2vw,18vh),180px)*var(--h1));line-height:.9}
+/* after two tries, the invitation: the button stops calling and the other one speaks */
+@keyframes tu{from{opacity:0;transform:translateX(30px)}}
+.sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);color:#fff!important;font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#b81834}
+body:has(.pp) .sempre{display:none}
+/* the prompt is there, it is waiting for you */
+@keyframes ora{50%{transform:scale(1.035)}}
+/* the prompt waits right above the button that makes it */
+@keyframes cu{50%{opacity:0}}
+.batte{animation:ba .2s ease-out}@keyframes ba{40%{transform:scale(1.09)}}
+/* the two questions everybody has, right after the first screen */
+/* the videos */
+.gal{background:var(--chiaro);padding:var(--v) var(--m)}
+.gal h2,.sv h2{margin-bottom:clamp(30px,4vw,64px)}
+.gr{position:relative;display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,20px)}
+.bx{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden}
+.bx>a{position:absolute;inset:0;display:block}.bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx.g{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.bx.piu,.bx.tel{display:none}
+/* beside the five: what else there is, and the way to all of them */
+.altri{grid-column:5/-1;grid-row:1/3;align-self:end;padding-left:clamp(8px,1.4vw,26px)}
+.altri p{font-size:clamp(22px,2.3vw,38px);font-weight:600;letter-spacing:-.035em;line-height:1.14;color:var(--pesca);margin-bottom:clamp(20px,2.2vw,34px);text-wrap:balance}
+.altri .b{display:inline-block;font-size:clamp(18px,1.5vw,23px);padding:20px 30px}
+.es{display:block;margin-top:.5em}.es a{display:block;width:fit-content;margin-top:.3em;color:var(--pesca)!important;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:2px}.es a:hover{color:#fff!important}
+.pl{position:absolute;left:50%;top:45.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffffff0;color:#15181c;display:grid;place-items:center}
+.pl::before{content:"";width:34%;aspect-ratio:.86;margin-left:9%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.g .pl{width:14%}
+.bx:hover .pl,a:focus-visible .pl{background:var(--rosso);color:#fff}.bx>a:focus-visible{outline:0}
+.du{position:absolute;right:6%;bottom:3%;font-size:13px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}.g .du{font-size:16px}
+.pp{position:absolute;inset:0;background:#000;color:#fff}
+.pp video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}.fs video{object-fit:contain!important}
+.pp button{border:0;background:none;color:inherit;padding:0}
+.co{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:6px 8px;background:#000000b8;transition:opacity .12s}
+.co button{width:40px;height:40px;flex:none;display:grid;place-items:center}
+.co svg{width:22px;height:22px;display:block}
+.co input{flex:1;min-width:0;height:24px;margin:0 4px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.co input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),#ffffff55 0)}
+.co input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4px}
+.co input::-moz-range-track{height:4px;border-radius:4px;background:#ffffff55}
+.co input::-moz-range-progress{height:4px;border-radius:4px;background:#fff}
+.co input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+@media(hover:hover){.pp:not(.fermo):not(:hover):not(:focus-within) .co{opacity:0}}
+.fi{position:absolute;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+.finito .fi{display:flex}.finito .co{display:none}
+.fi b{font-size:30px;line-height:1.05;letter-spacing:-.04em;text-wrap:balance;margin-bottom:8px}
+.fi p{font-size:15px;margin-top:14px}
+.fi div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.fi button{border-radius:999px;background:#ffffff24;padding:12px 15px;font:600 15px/1 'Instrument Sans',system-ui}
+.fi .fa{background:var(--rosso);color:#fff!important;padding:19px 28px;font-size:19px}.fi .nx2{background:#fff;color:#000}
+.ferma{overflow:hidden}
+.pp.fs{position:fixed;inset:0!important;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw!important;height:100dvh;animation:none}
+.fs .co{left:50%;right:auto;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));min-width:min(100vw,320px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+/* on a phone the video grows to the middle and the others almost go away */
+.velo{position:fixed;inset:0;z-index:50;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;background:var(--chiaro);animation:ve .2s}.velo::-webkit-scrollbar{display:none}
+.tl{--w:min(100vw - 20px,(100dvh - 56px)*9/16);height:calc(var(--w)*16/9 + 10px);box-sizing:border-box;display:grid;place-items:center;padding:5px 0;scroll-snap-align:center;scroll-snap-stop:always}.velo input{touch-action:none}
+.velo .pp{transition:opacity .2s}.velo .vic{opacity:.5;animation:none}.vic .co,.vic .fi{display:none!important}
+@keyframes ve{from{background:#f0dfcc00}}
+.velo .pp{position:relative;inset:auto;width:var(--w);aspect-ratio:9/16;border-radius:20px;overflow:hidden}
+.velo .pp.fs{position:fixed;aspect-ratio:auto;border-radius:0}
+.velo .co button{width:46px;height:46px}.velo .co svg{width:25px;height:25px}
+/* what do I need */
+.sv{background:var(--chiaro);padding:var(--v) var(--m)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,70px)}
+.tre h3{margin:0 0 16px;padding-top:18px;border-top:2px solid var(--ink);font-size:clamp(25px,2.2vw,35px);line-height:1.08;letter-spacing:-.04em}
+.tre p{font-size:clamp(18px,1.45vw,22px);line-height:1.35;margin-bottom:10px}
+.tre .pi{font-size:16px;color:var(--ink2);margin-top:18px}
+.sp{margin-top:clamp(30px,3.6vw,56px);font-size:clamp(17px,1.3vw,20px);line-height:1.45;max-width:46em}
+/* how do I get it */
+.sp+.sp{margin-top:12px}
+.av{padding:var(--v) var(--m);border-top:1px solid #eef1f42e;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(34px,5vw,90px);align-items:end}
+.av .b{background:var(--rosso);color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px;margin-top:clamp(28px,3.4vw,54px)}.av .b:hover{background:#b81834}
+.av small{display:block;margin-top:14px;font-size:16px}
+.av ol{list-style:none;margin:0;padding:0;counter-reset:a}
+.av li{counter-increment:a;position:relative;padding:16px 0 16px 44px;font-size:18px;border-top:2px solid var(--ink)}
+.av li:before{content:counter(a);position:absolute;left:0;font-weight:700;font-size:24px;line-height:1.2;color:var(--rosso)}
+.av li b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.035em}
+/* the sections of the page as it was */
+.gal h2:has(+.gu){margin-bottom:14px}.gu{color:var(--pesca);font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-bottom:clamp(26px,3.4vw,52px)}
+/* the offer: the zero of the first screen, three times */
+.zeri{background:var(--rosso);color:#15181c;padding:var(--v) var(--m)}
+.zeri h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance;font-size:clamp(44px,6.6vw,112px);line-height:.95}
+.zeri div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,70px);margin:clamp(30px,4vw,60px) 0 clamp(34px,4.4vw,66px)}
+.zeri p{font-size:clamp(18px,1.45vw,22px);line-height:1.35}
+.zeri b{display:block;font-size:clamp(120px,17vw,290px);line-height:.8;letter-spacing:-.06em}
+.zeri strong{display:block;font-size:clamp(28px,2.9vw,46px);letter-spacing:-.045em;line-height:1.1;margin:.4em 0 .25em}
+.zeri .b{background:#15181c;color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px}.zeri .b:hover{background:#0e1013}
+:lang(ja) .zeri h2,:lang(ko) .zeri h2{font-size:clamp(36px,5.2vw,84px)}
+.tanto{padding-top:0}.tanto h2{margin-bottom:14px}.tanto p{font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;margin-bottom:clamp(24px,3vw,44px)}
+.tanto .filmbox{margin-top:0;width:100%}
+/* everything that is inside, said once */
+.indice{margin:var(--v) 0 0;border-bottom:1px solid #eef1f42e}
+.indice div{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:20px;padding:clamp(18px,2vw,30px) 0;border-top:1px solid #eef1f42e;align-items:baseline}
+.indice dt{font-weight:700;font-size:clamp(24px,2.6vw,42px);letter-spacing:-.04em;line-height:1.05}
+.indice dd{margin:0;font-size:clamp(19px,1.75vw,27px);line-height:1.35;color:var(--ink2)}
+.el span:not(:last-child)::after{content:", "}
+.tanto .nota{font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink2);margin:22px 0 clamp(28px,3vw,44px)}
+.tutte{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)!important;font-size:19px;padding:20px 32px}.tutte:hover{background:var(--ink);color:var(--carta)!important}
+.foot2{background:var(--carta)}
+:lang(ja) .gal h2,:lang(ja) .sv h2,:lang(ja) .av h2,:lang(ko) .gal h2,:lang(ko) .sv h2,:lang(ko) .av h2{font-size:clamp(36px,5.2vw,84px)}
+html[lang=de]{--h1:.86}html[lang=fr]{--h1:.72}html[lang=es]{--h1:.84}html[lang=ja],html[lang=ko]{--h1:.74}
+html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
+@media(max-width:1150px){.topbar .langsw summary span{display:none}.gr{grid-template-columns:repeat(4,1fr)}.altri{grid-column:1/-1;grid-row:auto;padding:clamp(14px,2vw,26px) 0 0}}
+@media(max-width:800px){
+.topbar{top:12px;left:18px;right:18px;gap:16px}.topbar .no{display:none}
+.indice div{grid-template-columns:1fr;gap:6px}.gr{grid-template-columns:1fr 1fr}.bx.tel{display:block}.altri .b{display:block;text-align:center}.bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}
+.av{grid-template-columns:minmax(0,1fr)}.av .b{white-space:normal;padding:24px 30px;line-height:1.1}.av h2{font-size:clamp(34px,11.6vw,64px)}.tre{grid-template-columns:1fr}
+}
+/* A phone held upright: everything in the part of the screen no browser bar ever covers (100svh), whichever side the bar is on.
+   The words, she whole with the numbers at her sides, the prompt, and one button: nothing else to look at. */
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
+h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
+}
+@media(max-width:800px){.zeri div{grid-template-columns:1fr;gap:26px}.zeri p{display:grid;grid-template-columns:86px 1fr;column-gap:16px}.zeri b{font-size:132px;grid-row:1/3}.zeri strong{margin:0 0 4px;align-self:end;font-size:30px}}
+@media(max-width:350px){.topbar{gap:8px}.topbar .brand{margin-inline-end:0}.topbar .b{padding-inline:12px}}
+/* a phone on its side */
+@media(max-height:500px) and (orientation:landscape){
+.topbar{top:10px}.topbar .b{padding:10px 16px}
+h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
+.topbar .langsw summary span{display:none}
+}
+/* what is left out of those screens comes right after; Safari shows the page behind its floating bar, so nothing starts there */
+@media(max-width:800px),(max-height:500px) and (orientation:landscape){
+}
+@media(prefers-reduced-motion:reduce){.gal *{animation:none!important;transition:none!important}}
+.b{text-align:center;white-space:nowrap}
+.opens-badge,a.dl{box-shadow:none!important}
+/* 2026-12-24, Vincenzo on the first screen: "feeling: only fans", "vaporware". A girl cut out on a skin-coloured page reads as her page.
+   So: black as the rest, and she is a result inside a window of the app; right below, the app's real window. */
+.topbar{--ink:#eef1f4;--ink2:#eef1f4c4;--carta:#15181c}.topbar .b:hover{background:#fff}
+.app{margin:var(--v) 0 0}.app img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #eef1f42e}.app figcaption{margin-top:14px;font-size:clamp(17px,1.5vw,22px);color:var(--ink2)}
+/* 2026-12-24, Vincenzo: "la versione ancora online era già branded". The colours are the live home's: #15181c, #1b1e23, #eef1f4, crimson #d21d3d. */
+/* the whole jobs: four things made with it, each with its example (Vincenzo, 2026-12-24: "microdrama, ugc, speak another language, tutorial sono casi d'uso") */
+.casi{padding-top:0}.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,26px)}
+.cs{display:block;text-decoration:none}.cs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.cs b{display:block;margin:16px 0 6px;font-size:clamp(20px,1.8vw,29px);letter-spacing:-.04em;line-height:1.05}
+.cs span{display:block;font-size:clamp(16px,1.3vw,20px);line-height:1.35;color:var(--ink2)}.cs:hover b{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
+@media(max-width:800px){.cg{grid-template-columns:1fr 1fr;row-gap:30px}}
+/* the bar's button is crimson, as on the home that is online; her picture starts under the window's bar, so her head is whole */
+.topbar .b{background:var(--rosso);color:#fff!important}.topbar .b:hover{background:#b81834}
+/* 2026-12-24, Vincenzo: no "Anymatix" caption on her picture; she looked cut at the top (her hair touches the picture's edge), so the
+   picture starts lower and fades into its own backdrop on every side; the button says Create, with a play mark that does not turn. */
+.tanto .tutte{display:inline-block;margin-top:clamp(24px,3vw,44px)}
+/* 2026-12-24, Vincenzo: when "Do it yourself" appears, the red button must still say it can be pressed. It keeps calling (the pulse of .ora)
+   and stays the full one; the invitation beside it is an outline. */
+.app img{width:min(100%,860px)}
+/* 2026-12-24, Vincenzo: "la sfumatura in alto fa schifo". No fade and no offset at the top: the picture as it is, from its own edge. */
+/* the app itself above each of the two answers: the keyframes card, and the screen where you choose your computer (free) or a rented card */
+/* 2026-12-24, Vincenzo: the videos overflowed a 27-inch screen, and they must not change place. Five equal tiles, each shorter than the
+   screen, and the words with the button under them. The two pictures of the app: each in its own shape, the same height. */
+@media(min-width:801px){
+.gr{grid-template-columns:repeat(5,1fr);max-width:calc((100vh - 170px)*2.8125 + 80px)}
+.bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}.g .du{font-size:13px}
+.altri{grid-column:1/-1;grid-row:auto;align-self:auto;padding:clamp(14px,1.6vw,28px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:40px}.altri p{margin:0;max-width:24em}.altri .b{flex:none}
+}
+/* the end of a video inside a small tile on a computer: everything fits, sized on the tile */
+@media(min-width:801px) and (min-height:501px){
+.pp:not(.fs){container-type:inline-size}
+.pp:not(.fs) .fi{padding:8px;gap:clamp(5px,2.6cqw,10px)}
+.pp:not(.fs) .fi b{font-size:clamp(17px,9cqw,30px);margin-bottom:0}
+.pp:not(.fs) .fi .fa{font-size:clamp(13px,6cqw,19px);padding:clamp(11px,5cqw,18px) clamp(12px,7cqw,26px);line-height:1.1}
+.pp:not(.fs) .fi button{font-size:clamp(11px,4.6cqw,15px);padding:clamp(7px,3.2cqw,11px) clamp(8px,4.2cqw,14px)}
+.pp:not(.fs) .fi p{font-size:clamp(11px,4.6cqw,15px);margin-top:clamp(2px,2cqw,10px)}
+.pp:not(.fs) .fi div{gap:clamp(3px,1.8cqw,6px)}
+}
+@media(min-width:801px) and (max-width:1100px){.gr{grid-template-columns:repeat(3,1fr);max-width:none}.altri{grid-column:3;align-self:end;flex-direction:column;align-items:flex-start;gap:20px;padding:0 0 0 8px}}
 
-@media (max-width:640px){.topbar .tby{display:none}.topbar .wm{font-size:18px}.topbar nav{gap:16px}.topbar .dl{padding:7px 12px}}
-@media (max-width:480px){.topbar nav a[href="/features"]{display:none}}
+/* ---- the first screen (the owner, 2026-12-24: "non so cosa cazzo sia, chiudo", "ma resta pro"): on the left what it is and what it costs;
+   on the right a video player: press play on her, the bar runs, zero credits used, infinite generations left ---- */
+.su{position:relative;box-sizing:border-box;min-height:min(100svh,1080px);padding:96px var(--m) 40px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(36px,4.6vw,96px);align-items:center;max-width:1900px;margin:0 auto}
+.dom{margin:0 0 .5em;font-size:clamp(19px,1.5vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#c9ced4}
+.su h1{margin:0;font-size:clamp(38px,min(4.5vw,8.6svh),92px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+.so{margin:clamp(12px,1.2vw,22px) 0 clamp(22px,min(2.8vw,4.6svh),54px);font-size:clamp(18px,1.4vw,26px);line-height:1.4;max-width:25em;color:#c9ced4}
+.cos{margin:0;font-size:clamp(32px,3.2vw,62px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.su .di .b{font-size:clamp(18px,1.2vw,22px);padding:20px 30px}
+.win{display:flex;flex-direction:column;height:min(calc(100svh - 150px),880px);min-height:430px;background:#0f1114;border:1px solid #eef1f426;border-radius:18px;overflow:hidden}
+.pal{position:relative;flex:1;min-height:0;display:flex;gap:clamp(8px,.8vw,14px);padding:clamp(12px,1.1vw,20px)}
+.fatte{flex:1;min-width:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:clamp(5px,.55vw,10px)}
+.fatte i{display:block;border-radius:8px;background:#1b1e23;overflow:hidden}.fatte img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:fa .3s cubic-bezier(.2,.8,.2,1)}@keyframes fa{from{opacity:0;transform:scale(.8)}}
+.vid{flex:none;position:relative;height:100%;aspect-ratio:768/1344}.foto{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:var(--lei)}
+.foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.foto>.gi{visibility:visible}.foto>.on{visibility:visible;z-index:1}.foto>.gi~.on,.foto>.on:has(~.gi){animation:sc .26s cubic-bezier(.3,0,.2,1)}
+.ri{position:absolute;z-index:3;inset:0;width:100%;border-radius:10px;border:0;background:none;padding:0;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.tondo{width:clamp(76px,13svh,124px);aspect-ratio:1;border-radius:50%;background:var(--rosso);color:#fff;display:grid;place-items:center;transition:transform .12s,background .12s,opacity .15s}
+.tondo svg{width:46%;height:46%;display:block;margin-left:5%}
+.ri:hover .tondo{background:#b81834;transform:scale(1.06)}.ri:active .tondo{background:#a01429;transform:scale(.93)}.ri:focus-visible{outline-offset:-6px}
+.ri.ora .tondo{animation:ora 1.3s ease-in-out infinite}@keyframes ora{50%{transform:scale(1.08)}}
+.ri.via .tondo{opacity:0;transform:scale(.7)}
+.barra{position:absolute;z-index:2;left:50%;top:50%;width:64%;height:10px;margin:-5px 0 0;transform:translateX(-50%);border-radius:9px;background:#0f1114;box-shadow:0 0 0 7px #0f1114;overflow:hidden}.barra[hidden]{display:none}
+.barra i{display:block;height:100%;border-radius:9px;background:var(--rosso);transform-origin:0 0;animation:ba 1.28s cubic-bezier(.3,.1,.3,1) both}@keyframes ba{0%{transform:scaleX(0)}35%{transform:scaleX(.42)}60%{transform:scaleX(.55)}100%{transform:scaleX(1)}}
+.conta{margin:0;padding:clamp(11px,.9vw,16px) clamp(16px,1.3vw,24px);background:#1b1e23;border-top:1px solid #eef1f41f;font-size:clamp(17px,1.25vw,23px);font-weight:500;line-height:1.3;color:var(--ink)}
+.conta i{font-style:normal;font-weight:500;color:#c9ced4;margin-right:.6em}
+.conta span::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.14em;background:currentColor;animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.az{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;box-sizing:border-box;padding:12px clamp(16px,1.3vw,24px);background:#1b1e23;border-top:1px solid #eef1f41f}
+.esito{margin:0;font-size:clamp(17px,1.25vw,23px);line-height:1.25;color:var(--ink)}.esito b,.esito span{display:block}.esito b{font-size:clamp(23px,1.9vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1.1}.esito b[hidden]{display:none}
+.esito.batte b{animation:es .34s cubic-bezier(.2,.8,.2,1)}@keyframes es{from{opacity:0;transform:translateY(10px)}}
+.su .tu{flex:none;text-align:center;max-width:10em;padding:14px 22px;font-size:clamp(16px,1.15vw,20px);line-height:1.12;text-wrap:balance;animation:tu .28s cubic-bezier(.2,.8,.2,1)}
+.su .tu[hidden]{display:none}@keyframes tu{from{opacity:0;transform:translateX(30px)}}
+/* a phone upright: the two answers, then the player, whole inside the first screen */
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
+.su{display:flex;flex-direction:column;align-items:stretch;gap:0;height:calc(100vh - 90px);height:100svh;min-height:440px;max-height:920px;padding:68px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.di>*{order:0!important}.esito span{font-size:14px}.di{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45em;margin-bottom:11px}.dom{margin:0;flex:0 0 auto;font-size:clamp(14px,min(4.2vw,2.5svh),19px)}.di>.dom:first-child{flex-basis:100%;margin-bottom:3px}
+.su h1{flex:0 0 100%;font-size:clamp(25px,min(8.6vw,5.2svh),50px);line-height:1;margin-bottom:9px}
+.so,.di>.b{display:none}.cos{margin:0;font-size:clamp(18px,min(5.6vw,3.3svh),28px);line-height:1.1}
+.win{flex:1;height:auto;min-height:0;border-radius:16px}.fatte{grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}.fatte i:last-child{display:none}.pal{padding:8px}.tondo{width:clamp(56px,11svh,88px)}
+.conta{padding:8px 13px;font-size:16px;white-space:nowrap;overflow:hidden}
+.az{min-height:62px;padding:8px 13px;gap:10px}.esito{font-size:15px}.esito b{font-size:20px}.su .tu{font-size:15px;padding:11px 14px;max-width:8.6em}
+}
+/* a phone on its side */
+@media(max-height:500px) and (orientation:landscape){
+.su{height:100svh;min-height:270px;padding:56px 18px 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.dom{font-size:14px;margin-bottom:2px}.su h1{font-size:clamp(22px,3.5vw,34px);margin-bottom:12px}.so,.di>.b{display:none}.cos{font-size:22px;margin:0}
+.win{height:100%;min-height:0;border-radius:12px}.pal{padding:6px}.tondo{width:58px}
+.conta{padding:4px 12px;font-size:14px}.az{min-height:48px;padding:5px 12px}.esito{font-size:13px}.esito b{font-size:17px}.su .tu{font-size:14px;padding:9px 13px;max-width:none}
+}
+@media(max-width:800px) and (max-height:560px) and (orientation:portrait){.esito b:not([hidden])+span{display:none}.esito,.esito b{font-size:16px}.az{min-height:50px;padding:5px 10px}.su .tu{font-size:13px;padding:8px 10px;max-width:9.5em}.conta{font-size:14px;padding:5px 10px}}
+.boh{font-size:clamp(20px,1.9vw,32px);line-height:1.35;max-width:32em;margin:calc(-1*clamp(10px,1.6vw,30px)) 0 clamp(30px,4vw,60px)}
+/* ---- the first screen, version B (the owner, 2026-12-24: no cloud, your computer, no credits, big; "try me", not "play"; the invitation cannot be missed) ---- */
+html:not(.vb) :is(.sb,.prova,.tub),.vb :is(.sa,.tondo,.tu){display:none!important}
+.sb h1{font-size:clamp(34px,min(4.3vw,8svh),88px);line-height:1}.sba{margin:.32em 0 0;font-size:clamp(34px,min(4.3vw,8svh),88px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--rosso);text-wrap:balance}
+.sb .cos{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45em;margin-bottom:clamp(22px,2vw,36px);font-size:clamp(26px,2.3vw,44px)}.sb .cos span{font-size:.62em;font-weight:600;letter-spacing:-.02em;color:#c9ced4}
+.prova{display:flex;align-items:center;gap:.4em;align-self:end;margin-bottom:12%;padding:.62em 1.05em .62em .85em;border-radius:99px;background:#fff;color:#15181c;font-size:clamp(20px,1.55vw,30px);letter-spacing:-.02em;white-space:nowrap;transition:transform .12s,opacity .15s}
+.prova b{font-weight:700}.prova svg{width:1.35em;height:1.35em;flex:none}
+.ri:hover .prova{transform:scale(1.06)}.ri:active .prova{transform:scale(.92)}.ri.via .prova{opacity:0;transform:scale(.8)}
+.ri:not(.via) .prova svg{animation:tocca 1.7s ease-in-out infinite}@keyframes tocca{0%,55%,100%{transform:none}70%{transform:translateY(-.2em) rotate(-8deg)}82%{transform:translateY(.12em) scale(.86)}}
+.ri:not(.via) .prova{animation:ora 1.7s ease-in-out infinite}
+.tub{display:grid;place-items:center;min-height:clamp(58px,4.6vw,84px);background:#252a31;color:#eef1f4;text-decoration:none;font-size:clamp(20px,1.6vw,30px);font-weight:700;letter-spacing:-.025em;transition:background .25s}
+.fatto .tub{background:var(--rosso);color:#fff}.tub:hover{background:#b81834}.fatto .tub{animation:chiama .5s cubic-bezier(.2,.8,.2,1)}@keyframes chiama{40%{font-size:1.9em}}.tub:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sb h1{font-size:clamp(20px,min(7.4vw,4.1svh),44px);line-height:1.03;margin:0}.sba{margin:5px 0 8px;font-size:clamp(22px,min(8.2vw,4.6svh),48px)}.sb .cos{margin:0;font-size:clamp(17px,min(5.2vw,3svh),26px)}.sb .cos span{font-size:.78em}.vb .az{min-height:52px}.tub{min-height:50px;font-size:19px}.prova{font-size:18px;margin-bottom:9%;padding:.6em .8em .6em .65em}}
+@media(max-width:800px) and (max-height:560px) and (orientation:portrait){.vb .az{min-height:32px}.tub{min-height:40px;font-size:16px}.prova{font-size:14px;margin-bottom:6%}}
+@media(max-height:500px) and (orientation:landscape){.sb h1{font-size:clamp(20px,3.1vw,30px);margin:0}.sba{font-size:clamp(22px,3.5vw,34px)}.sb .cos{font-size:20px;margin:0}.vb .az{min-height:34px}.tub{min-height:36px;font-size:16px}.prova{font-size:15px;margin-bottom:5%}}
+html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
+@media(max-width:800px) and (min-height:600px) and (orientation:portrait){.di.sb>.so{display:none}html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:14px}}
+@media(max-width:800px) and (max-height:560px) and (orientation:portrait){html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:9px}}
+@media(max-height:500px) and (orientation:landscape){html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.su *{animation:none!important;transition:none!important}}
+@media(max-width:400px){.b.scarica:not(.sempre){white-space:normal;max-width:100%;box-sizing:border-box;text-align:center}}
+/* version B: only her in the window, two arrows at her sides (the owner, 2026-12-24: the made ones got too thin) */
+.nav{display:none}.vb .fatte{display:none}
+.vb .win{width:100%;max-width:calc((min(100svh - 150px,880px) - 200px)*.571 + 190px);margin-inline:auto}.vb .pal{justify-content:center;align-items:center}
+.vb .nav:not([hidden]){display:grid;place-items:center;position:absolute;z-index:3;top:50%;width:52px;height:52px;margin-top:-26px;padding:0;border:0;border-radius:50%;background:#252a31;color:#fff;cursor:pointer;transition:background .15s,opacity .15s}.nav svg{width:26px;height:26px}.nav.ind{left:14px}.nav.ava{right:14px}
+.vb .nav:hover{background:#39404a}.vb .nav:disabled{opacity:.28;cursor:default;background:#252a31}.nav:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.vb .win{max-width:none}}
+@media(max-height:500px) and (orientation:landscape){.vb .win{max-width:none}.vb .nav:not([hidden]){width:44px;height:44px;margin-top:-22px}}
+.vb .conta{white-space:nowrap;overflow:hidden}
+@media(max-width:1100px){.vb .conta{font-size:15px}}@media(max-width:374px){.vb .conta{font-size:14px}.vb .conta i{display:none}}
+/* version B: used and left, over her, as soon as the picture is there (the owner, 2026-12-24) */
+.conto{display:none}.vb .az{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+.vb .ri{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:clamp(8px,1.3svh,14px)}
+.vb .conto:not([hidden]){display:grid;grid-template-columns:1fr 1fr;width:calc(100% - 16px);border-radius:14px;background:#0f1114d9;color:#fff;padding:.5em 0 .6em;font-size:clamp(12px,1.75svh,17px);animation:conta .45s cubic-bezier(.2,1.5,.4,1)}@keyframes conta{from{opacity:0;transform:translateY(24px) scale(.7)}}
+.conto span{display:grid;justify-items:center;gap:.1em;text-align:center}.conto span+span{border-left:1px solid #ffffff2e}.conto b{height:.95em;font-size:2.9em;line-height:.95;letter-spacing:-.04em}.conto i{font-style:normal;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+@media(max-height:500px) and (orientation:landscape){.vb .conto:not([hidden]){width:calc(100% + 40px);font-size:9px;padding:.2em 0 .3em}.vb .ri{gap:3px}}
+@media(prefers-reduced-motion:reduce){.vb .conto:not([hidden]){animation:none}}
+.vb .prova{align-self:center}.conto span+span b{font-size:3.5em;height:.788em;line-height:.76}
+@media(max-width:374px){.vb .conto:not([hidden]){width:calc(100% - 6px);font-size:11px}}
+.sb h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere;line-height:1.15}.sb .so{max-width:23em;text-wrap:balance}.sba{margin-top:.42em}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sba{margin-top:6px}.sb h1{font-size:clamp(19px,min(6.7vw,3.7svh),42px)}}
+@media(max-width:800px) and (min-height:640px) and (orientation:portrait){.di.sb>.so{display:block;margin:0;font-size:14px;line-height:1.3;max-width:none}}
+@media(max-height:500px) and (orientation:landscape){.sba{margin-top:6px}.sb h1{font-size:clamp(18px,2.8vw,28px)}}
+/* ---- limits (the owner, 2026-12-24: "non deve per forza essere tutto a w-full con cards enormi, sii PRO"): one column of 1200px for the whole page ---- */
+:root{--m:max(clamp(18px,3.4vw,56px),calc((100vw - 1200px)/2));--v:clamp(64px,7.5vw,116px)}
+.su{max-width:none}.vb .sb h1{max-width:15em}
+@media(min-width:801px){
+.gal h2,.sv h2,.av h2,.zeri h2{font-size:clamp(38px,4.2vw,60px);line-height:1}
+.gal h2,.sv h2{margin-bottom:clamp(24px,2.6vw,38px)}
+.sb h1{font-size:clamp(28px,min(3.3vw,6svh),50px);line-height:1.04}.sba{font-size:clamp(34px,min(4.4vw,8svh),66px)}
+.gr{grid-template-columns:repeat(5,1fr);max-width:none;gap:16px}
+.cg{gap:20px}.cs b{font-size:21px;margin:14px 0 5px}.cs span{font-size:16px}
+.tre{gap:44px}.tre h3{font-size:26px}.tre p{font-size:18px}
+.zeri b{font-size:clamp(96px,11vw,150px)}.zeri strong{font-size:30px}.zeri p{font-size:18px}.zeri .b,.av .b{font-size:20px;padding:20px 30px}
+.tanto .filmbox{max-width:860px}.tanto p{font-size:21px;margin-bottom:22px}
+}
+@media(min-width:801px) and (max-width:1000px){.cg{grid-template-columns:repeat(3,1fr);row-gap:32px}}
+/* the other tutorials: a list to press, "Show me" on every line */
+.tut{margin-top:clamp(48px,5vw,76px)}.tut h3{margin:0 0 20px;font-size:clamp(28px,3vw,42px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.lista{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,56px)}.riga{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(10px,1.4vw,20px);min-height:62px;padding:6px 8px 6px 0;box-sizing:border-box;border-top:1px solid #eef1f433;text-decoration:none}
+.riga b{font-size:clamp(18px,1.6vw,21px);font-weight:600;letter-spacing:-.025em;line-height:1.15}.riga i{font-style:normal;font-size:15px;color:#c9ced4;font-variant-numeric:tabular-nums}
+.riga span{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:99px;background:#2a3038;color:#fff;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;transition:background .15s}.riga span::before{content:"";width:9px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.riga:hover span{background:var(--rosso)}.riga:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.riga.tutti{grid-template-columns:auto 1fr}.riga.tutti b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}.riga.tutti::after{content:"→";font-size:22px}
+@media(max-width:1000px){.lista{grid-template-columns:1fr}}@media(max-width:800px){.riga.rt{display:none}}@media(max-width:374px){.riga i{display:none}}
+/* a video on a computer: in the middle, the page behind dark */
+.luce{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);background:#07080af0;animation:luce .18s ease-out}.luce.ferma0{animation:none}@keyframes luce{from{opacity:0}}
+.luce .pp{position:relative;inset:auto;flex:none;height:min(calc(100svh - 64px),900px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;animation:none}.luce .pp.fs{position:fixed;aspect-ratio:auto;border-radius:0;height:100dvh}
+.fr{flex:none;display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:#252a31;color:#fff}.fr svg{width:28px;height:28px}.fr:hover{background:#39404a}.fr:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.luce{animation:none}}
+/* pressed: the play sign grows and goes; the ring turns until the film moves */
+.via1{position:absolute;z-index:3;left:50%;top:45.5%;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none}
+.via1::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--rosso);opacity:0;animation:via1 .75s cubic-bezier(.2,.7,.2,1)}
+.via1::after{content:"";position:absolute;inset:8px;border-radius:50%;border:7px solid #ffffff3d;border-top-color:#fff;opacity:0}
+.attende .via1::after{opacity:1;animation:gira .8s linear infinite;transition:opacity .15s .35s}.vic .via1,.finito .via1,.fermo .via1{display:none}
+@keyframes via1{0%{opacity:1;transform:scale(.55)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}@keyframes gira{to{transform:rotate(1turn)}}
+.via1{display:block}.luce .pp:not(.fs){animation:entra .28s cubic-bezier(.2,.8,.2,1)}.luce.ferma0 .pp{animation:none!important}@keyframes entra{from{transform:scale(.86)}}
+@media(prefers-reduced-motion:reduce){.via1::before,.luce .pp:not(.fs){animation:none}}
+.via1::before{background:var(--rosso) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/76% no-repeat}
+.luce:focus{outline:0}@media(min-width:801px){.tanto .filmbox{margin-inline:0}}
+/* the light button lights up under the pointer, never fades into the page; the arrows stay beside her, not over her */
+.b:hover{opacity:1}.su .di .b:hover,.tut .b:hover{background:#fff;color:#15181c!important}.su .di .b{transition:background .15s,transform .15s}.su .di .b:hover{transform:scale(1.03)}
+.vb .pal{container-type:size}.vb .vid{height:min(100cqh,calc((100cqw - 124px)*1.75))}
+.vb .nav.ind:disabled{visibility:hidden}
+@media(max-width:800px){.vb .vid{height:min(100cqh,calc((100cqw - 112px)*1.75))}}
+@media(min-width:801px) and (max-width:1250px) and (min-height:501px){.vb .win{height:min(calc(100svh - 150px),calc(65vw - 34px))}}
+/* the owner, 2026-12-24: "inverti ... e fallo piu' grande": the invitation first and huge, then what Anymatix is */
+.sb .sba{margin:0 0 .3em;font-size:calc(clamp(56px,min(7.7vw,14.5svh),108px)*var(--h1));line-height:.94;letter-spacing:-.055em}
+.vb .sb h1{margin:0;font-size:clamp(23px,min(2.35vw,4.6svh),34px);line-height:1.16;letter-spacing:-.03em;max-width:17.5em}
+.sb .so{margin-top:.8em}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sb .sba{margin:0 0 7px;font-size:calc(min(14.4vw,8svh)*var(--h1));line-height:.95}.vb .sb h1{font-size:clamp(15px,min(4.7vw,2.6svh),26px);line-height:1.2;max-width:none}.di.sb>.so{margin-top:4px}}
+@media(max-height:500px) and (orientation:landscape){.sb .sba{margin:0 0 8px;font-size:calc(clamp(30px,5.8vw,54px)*var(--h1))}.vb .sb h1{font-size:clamp(14px,2.1vw,19px)}}
+.tanto h2{margin-bottom:clamp(24px,2.6vw,38px)}
+/* the disk space, said well and in sight: who finds out during the download leaves (the owner, 2026-12-24) */
+.disco{margin-top:clamp(40px,4.4vw,64px);padding:clamp(24px,3vw,44px);background:#1b1e23;border-radius:var(--r)}
+.disco h3{margin:0 0 14px;font-size:clamp(26px,2.5vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}.disco .come{margin:0;max-width:42em;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:#dfe3e8}
+.gb{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);margin:clamp(24px,2.6vw,36px) 0 24px}.gb p{margin:0;padding-top:14px;border-top:2px solid #eef1f459}.gb b{display:block;font-size:clamp(27px,2.8vw,40px);letter-spacing:-.045em;line-height:1.08}.gb span{display:block;margin-top:5px;font-size:17px;line-height:1.3;color:#c9ced4}
+.gb .no{border-color:var(--rosso)}.disco a{font-size:16px}
+@media(max-width:800px){.gb{grid-template-columns:1fr;gap:16px}.disco{padding:24px 18px}}
+/* what you work with: folders, collections, characters, skills (the owner, 2026-12-24: "orientata ai contenuti") */
+.cont{padding-top:0}.qu{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px) clamp(24px,3vw,44px)}
+.qu img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);border:1px solid #eef1f426;box-sizing:border-box}
+.qu h3{margin:18px 0 6px;font-size:clamp(23px,2vw,27px);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}.qu p{margin:0;max-width:33em;font-size:clamp(17px,1.35vw,18px);line-height:1.42;color:#c9ced4}
+.vedi{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 16px;border-radius:99px;background:#2a3038;color:#fff!important;font-size:15px;font-weight:600;line-height:1;text-decoration:none;transition:background .15s}.vedi::before{content:"";width:9px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.vedi:hover{background:var(--rosso)}
+@media(max-width:700px){.qu{grid-template-columns:1fr}}
+/* the owner, 2026-12-24: the big red button makes the picture, the prompt is above her and is written only on the press,
+   the download belongs with "Mess up all you want"; no more three bands under her */
+.vb .win{position:relative;overflow:clip;--go:clamp(56px,7.4svh,72px)}
+.vb .conta{order:-1;padding:16px 16px 0;border:0;background:none;text-align:center;font-size:clamp(17px,1.35vw,21px);font-weight:600;box-sizing:content-box;flex:none;height:1.4em;line-height:1.4;letter-spacing:-.02em;text-overflow:ellipsis}.vb .conta i{display:none}.vb .conta span:empty::after{content:none}
+.vb .pal{padding:12px 14px}.vb .com{flex:none;padding:0 14px 14px}
+.vb .tub{display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;height:var(--go);min-height:0;padding:0 14px;border:0;border-radius:99px;background:var(--rosso);color:#fff;font:inherit;font-size:clamp(20px,1.6vw,25px);font-weight:700;letter-spacing:-.025em;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .12s}
+.vb .tub:hover{background:#b81834}.vb .tub:active{transform:scale(.97)}.vb .tub svg{width:1.35em;height:1.35em;flex:none}.vb .tub b{font-weight:700}.vb .tub.via{background:#7d1a2b}
+.vb .fatto .tub{animation:none}.vb .tub:not(.via) svg{animation:tocca 1.7s ease-in-out infinite}
+.vb .conto:not([hidden]){position:absolute;z-index:4;left:50%;bottom:calc(var(--go) + 42px);width:clamp(196px,24svh,236px);margin-left:calc(clamp(196px,24svh,236px)/-2);pointer-events:none;font-size:clamp(13px,1.75svh,16px)}
+.vb .nav:not([hidden]){top:calc(50% - 20px)}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
+.vb .su{height:auto;max-height:none;min-height:0;padding:84px 18px 28px}
+.sb{display:block!important;margin:0}.sb .sba{margin:0 0 16px;font-size:calc(min(14.6vw,84px)*var(--h1))}
+.vb .sb h1{font-size:clamp(17px,5vw,28px);line-height:1.24;margin:0}.vb .di.sb>.so{display:block;margin:10px 0 0;font-size:clamp(15px,4vw,19px);line-height:1.35;max-width:none}
+.vb .su .sb>.b{display:block;box-sizing:border-box;width:100%;max-width:none;margin-top:20px;padding:19px 16px;font-size:18px;white-space:normal}
+.vb .win{flex:none;margin-top:28px;--go:60px}.vb .conta{padding-top:14px;font-size:17px}
+.vb .pal{display:block;flex:none;container-type:normal;padding:12px 12px 0}.vb .vid{width:100%;height:auto;aspect-ratio:4/5}.vb .foto>*{object-position:50% 0}.vb .barra{top:30%}
+.vb .com{position:sticky;z-index:5;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#0f1114}
+.vb .tub{flex:1;width:auto;min-width:0;font-size:21px}.vb .nav:not([hidden]){position:static;flex:none;width:56px;height:56px;margin:0}.vb .nav.ind{order:-1}
+.vb .conto:not([hidden]){bottom:calc(100% + 12px);width:210px;margin-left:-105px;font-size:14px}
+}
+@media(max-height:500px) and (orientation:landscape){.vb .win{--go:44px;min-height:270px}.vb .su{height:auto;min-height:100svh}.vb .conta{padding-top:8px;font-size:14px}.vb .pal{padding:6px 10px}.vb .com{padding:0 10px 8px}.vb .tub{font-size:17px}
+.vb .su .sb>.b{display:inline-block;margin-top:14px;padding:13px 18px;font-size:15px}.vb .conto:not([hidden]){width:170px;margin-left:-85px;bottom:60px;font-size:10px}}
+.vb .barra{top:46%}@media(max-width:800px){.vb .conto:not([hidden]){font-size:13px}}
+/* on a phone one tap and the video fills the screen; the finger goes to the next one (the owner, 2026-12-24) */
+.velo{background:#000}.tl{--w:100vw;height:100dvh;padding:0}.velo .pp{width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;background-color:#000}.velo .pp video{object-fit:contain}.velo .vic{opacity:1;background-size:contain!important;background-repeat:no-repeat!important}
+.velo .sf{display:none}.velo .co{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.velo .finito .xx{position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top));right:12px;width:48px!important;height:48px!important;border-radius:50%;background:#0f1114b3!important;display:grid;place-items:center}
+.velo .pp.finito:not(.vic) .co{display:flex!important;visibility:hidden;opacity:1;z-index:7;background:none;pointer-events:none}.velo .pp.finito:not(.vic) .xx{visibility:visible;pointer-events:auto}
+.cont h2{margin-bottom:14px}.sotto{margin:0 0 clamp(26px,2.8vw,40px);max-width:34em;font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:#c9ced4}
+/* phones: Features and Blog on top; the download is right under the title (the owner, 2026-12-24) */
+@media(max-width:800px){.topbar .no{display:inline;padding:10px 0;font-size:16px}.topbar>.b{display:none}.topbar .brand{margin-inline-end:auto}.topbar .langsw{margin-inline-start:0}}
+@media(max-width:374px){.topbar{gap:12px}.topbar .no{font-size:14px}.topbar .brand{font-size:17px;gap:7px}}@media(max-width:340px){.topbar .brand{font-size:0}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><video src="/home/intro.mp4?v=3"
-  muted playsinline preload="auto"></video><button class="skip" type="button">Skip</button></div>
-<script>
-(() => {
-  const el = document.getElementById('intro'), v = el.querySelector('video');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || location.hash === '#lang') { el.remove(); return; }   // #lang: the language menu, no second intro
-  var stage = 0;                                        // 0 video, 1 the page arriving, 2 finished
-  // [what, how, seconds after the cover has gone]: 'focus' comes into focus, 'fade' fades in; nothing moves
-  const steps = [['.hero', 'focus', 0],                 // owner: the hero comes in one step, not three
-                 ['.topbar', 'fade', 1.4], ['.band, .foot', 'fade', 1.4]];
-  const parts = [];
-  addEventListener('DOMContentLoaded', () => { if (stage === 2) return;   // this script runs before the page below is parsed
-    for (const [q, how, d] of steps) for (const n of document.querySelectorAll(q)) { n.classList.add('rv', 'hid', how); parts.push([n, d]); } });
-  const show = now => { for (const [n, d] of parts) { n.style.transitionDelay = now ? '0s' : d + 's'; n.classList.remove('hid'); }
-    setTimeout(() => parts.forEach(([n]) => { n.classList.remove('rv', 'focus', 'fade'); n.style.transitionDelay = ''; }), now ? 1800 : 7500); };
-  const finish = (why, slow) => { if (stage === 2) return; stage = 2; window.__introEnd = why;
-    document.documentElement.style.overflow = '';
-    if (!slow) { el.remove(); show(true); return; }
-    if (slow === 'quick') { el.style.transition = 'opacity .35s ease'; el.classList.add('out'); setTimeout(() => el.remove(), 400); show(true); return; }
-    el.classList.add('out'); setTimeout(() => el.remove(), 950); setTimeout(() => show(false), 1300); };
-  document.documentElement.style.overflow = 'hidden';
-  // Safari, on reload, showed the film's last frame instead of playing it (owner, 2026-11-22). Whatever it restores for the
-  // element (a position, an 'ended' state, the poster, which WAS the last frame), the film starts here from zero, every load:
-  // no poster (frame 0 is black, like the cover), no autoplay attribute (only go() starts it), load() to drop restored state,
-  // and an 'ended' that comes before the film can have played restarts it once instead of closing the intro.
-  let began = 0, restarted = false;
-  v.addEventListener('playing', () => { if (!began) began = performance.now(); });
-  v.addEventListener('ended', () => {
-    const playedMs = began ? performance.now() - began : 0, need = (v.duration || 5) * 1000 * .8;
-    if (playedMs < need && !restarted) { restarted = true; began = 0; try { v.currentTime = 0; } catch (e) {} go(); return; }
-    finish('done', 'quick'); });   // owner, 2026-12-04: 3 s film, then the page at once
-  v.addEventListener('error', () => finish('error'));
-  // autoplay starts it; play() only if it is still paused once it can play (an early play() gets aborted by the load)
-  const go = () => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(e => finish('play ' + e.name)); } };
-  v.addEventListener('canplay', go, { once: true }); v.load();
-  // A browser that refuses autoplay (Safari with its own rules) says so at once: ask right away instead of after the
-  // download, so the page is not left black for two seconds (owner, 2026-12-11). Any other refusal waits for canplay.
-  { const p = v.play(); if (p && p.catch) p.catch(e => { if (e.name === 'NotAllowedError') finish('play ' + e.name); }); }
-  setTimeout(() => { if (!stage && v.currentTime === 0) finish('stalled'); }, 3000);
-  // Safari can hand a new page a keydown within its first 0.1 s (seen 2026-12-10/11, the key that opened it), which closed
-  // the intro unseen: a gesture skips only once the film has been playing for 0.3 s; before that the rules above decide.
-  for (const e of ['click', 'wheel', 'touchstart', 'keydown'])
-    addEventListener(e, ev => ev.isTrusted && !ev.repeat && began && performance.now() - began > 300 && finish(e), { passive: true });
-  setTimeout(() => finish('timeout', true), 9000);      // never longer than this, whatever happens
-})();
-</script>
-
-<header class="topbar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-102.8 -99.8 972.8 972.8" class="navmark" aria-hidden="true"><defs><filter id="neon-n" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
-      <feMerge><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="holeglow-n" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <radialGradient id="lit55-n" cx="50%" cy="52%" r="54%"><stop offset="0" stop-color="#a72415"/><stop offset=".45" stop-color="#850e08"/><stop offset=".8" stop-color="#440604"/><stop offset="1" stop-color="#1b0202"/></radialGradient></defs><rect x="-102.8" y="-99.8" width="972.8" height="972.8" rx="218.9" fill="#0a0a0a"/><circle cx="383.6" cy="386.6" r="358.4" fill="url(#lit55-n)"/><circle cx="383.6" cy="386.6" r="410.4" fill="none" stroke="#ff2a1f" stroke-width="18" filter="url(#neon-n)"/><g stroke="#ff2a1f" stroke-width="5" opacity=".8"><line x1="746.0" y1="386.6" x2="776.0" y2="386.6"/><line x1="750.6" y1="418.7" x2="774.5" y2="420.8"/><line x1="746.4" y1="450.6" x2="770.0" y2="454.7"/><line x1="739.4" y1="481.9" x2="762.6" y2="488.2"/><line x1="729.7" y1="512.6" x2="752.3" y2="520.8"/><line x1="717.5" y1="542.3" x2="739.2" y2="552.4"/><line x1="697.4" y1="567.8" x2="723.4" y2="582.8"/><line x1="685.3" y1="597.9" x2="705.0" y2="611.7"/><line x1="665.8" y1="623.4" x2="684.2" y2="638.8"/><line x1="644.1" y1="647.1" x2="661.0" y2="664.0"/><line x1="620.4" y1="668.8" x2="635.8" y2="687.2"/><line x1="594.9" y1="688.3" x2="608.7" y2="708.0"/><line x1="564.8" y1="700.4" x2="579.8" y2="726.4"/><line x1="539.3" y1="720.5" x2="549.4" y2="742.2"/><line x1="509.6" y1="732.7" x2="517.8" y2="755.3"/><line x1="478.9" y1="742.4" x2="485.2" y2="765.6"/><line x1="447.6" y1="749.4" x2="451.7" y2="773.0"/><line x1="415.7" y1="753.6" x2="417.8" y2="777.5"/><line x1="383.6" y1="749.0" x2="383.6" y2="779.0"/><line x1="351.5" y1="753.6" x2="349.4" y2="777.5"/><line x1="319.6" y1="749.4" x2="315.5" y2="773.0"/><line x1="288.3" y1="742.4" x2="282.0" y2="765.6"/><line x1="257.6" y1="732.7" x2="249.4" y2="755.3"/><line x1="227.9" y1="720.5" x2="217.8" y2="742.2"/><line x1="202.4" y1="700.4" x2="187.4" y2="726.4"/><line x1="172.3" y1="688.3" x2="158.5" y2="708.0"/><line x1="146.8" y1="668.8" x2="131.4" y2="687.2"/><line x1="123.1" y1="647.1" x2="106.2" y2="664.0"/><line x1="101.4" y1="623.4" x2="83.0" y2="638.8"/><line x1="81.9" y1="597.9" x2="62.2" y2="611.7"/><line x1="69.8" y1="567.8" x2="43.8" y2="582.8"/><line x1="49.7" y1="542.3" x2="28.0" y2="552.4"/><line x1="37.5" y1="512.6" x2="14.9" y2="520.8"/><line x1="27.8" y1="481.9" x2="4.6" y2="488.2"/><line x1="20.8" y1="450.6" x2="-2.8" y2="454.7"/><line x1="16.6" y1="418.7" x2="-7.3" y2="420.8"/><line x1="21.2" y1="386.6" x2="-8.8" y2="386.6"/><line x1="16.6" y1="354.5" x2="-7.3" y2="352.4"/><line x1="20.8" y1="322.6" x2="-2.8" y2="318.5"/><line x1="27.8" y1="291.3" x2="4.6" y2="285.0"/><line x1="37.5" y1="260.6" x2="14.9" y2="252.4"/><line x1="49.7" y1="230.9" x2="28.0" y2="220.8"/><line x1="69.8" y1="205.4" x2="43.8" y2="190.4"/><line x1="81.9" y1="175.3" x2="62.2" y2="161.5"/><line x1="101.4" y1="149.8" x2="83.0" y2="134.4"/><line x1="123.1" y1="126.1" x2="106.2" y2="109.2"/><line x1="146.8" y1="104.4" x2="131.4" y2="86.0"/><line x1="172.3" y1="84.9" x2="158.5" y2="65.2"/><line x1="202.4" y1="72.8" x2="187.4" y2="46.8"/><line x1="227.9" y1="52.7" x2="217.8" y2="31.0"/><line x1="257.6" y1="40.5" x2="249.4" y2="17.9"/><line x1="288.3" y1="30.8" x2="282.0" y2="7.6"/><line x1="319.6" y1="23.8" x2="315.5" y2="0.2"/><line x1="351.5" y1="19.6" x2="349.4" y2="-4.3"/><line x1="383.6" y1="24.2" x2="383.6" y2="-5.8"/><line x1="415.7" y1="19.6" x2="417.8" y2="-4.3"/><line x1="447.6" y1="23.8" x2="451.7" y2="0.2"/><line x1="478.9" y1="30.8" x2="485.2" y2="7.6"/><line x1="509.6" y1="40.5" x2="517.8" y2="17.9"/><line x1="539.3" y1="52.7" x2="549.4" y2="31.0"/><line x1="564.8" y1="72.8" x2="579.8" y2="46.8"/><line x1="594.9" y1="84.9" x2="608.7" y2="65.2"/><line x1="620.4" y1="104.4" x2="635.8" y2="86.0"/><line x1="644.1" y1="126.1" x2="661.0" y2="109.2"/><line x1="665.8" y1="149.8" x2="684.2" y2="134.4"/><line x1="685.3" y1="175.3" x2="705.0" y2="161.5"/><line x1="697.4" y1="205.4" x2="723.4" y2="190.4"/><line x1="717.5" y1="230.9" x2="739.2" y2="220.8"/><line x1="729.7" y1="260.6" x2="752.3" y2="252.4"/><line x1="739.4" y1="291.3" x2="762.6" y2="285.0"/><line x1="746.4" y1="322.6" x2="770.0" y2="318.5"/><line x1="750.6" y1="354.5" x2="774.5" y2="352.4"/></g><circle cx="383.6" cy="386.6" r="358.4" fill="none" stroke="#ff2a1f" stroke-width="8" opacity=".85"/><circle cx="383.6" cy="386.6" r="222.2" fill="none" stroke="#ff2a1f" stroke-width="4" opacity=".3"/><path d="M88.4 267.3 A318.4 318.4 0 0 1 264.3 91.4" fill="none" stroke="#ffd2c8" stroke-width="11" stroke-linecap="round" opacity=".45"/><path d="M338.8 98.0 L428.4 98.0 L642.2 611.0 L531.7 611.0 L487.6 502.0 L279.6 502.0 L235.5 611.0 L125.0 611.0 Z M383.6 244.6 L447.6 403.0 L319.6 403.0 Z" fill="#070606" fill-rule="evenodd" stroke="#070606" stroke-width="4"/></svg>
-<span class="wm" translate="no">Anymatix</span><a class="tby" translate="no" href="https://make-become.github.io/">by make become</a><nav><a class="watch2 feat" href="/features">Features</a><a class="watch2" href="/blog">Blog</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>English</span></summary><div class="langmenu"><a href="/#lang" lang="en" hreflang="en" aria-current="true">English</a><a href="/de/#lang" lang="de" hreflang="de">Deutsch</a><a href="/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/es/#lang" lang="es" hreflang="es">Español</a><a href="/it/#lang" lang="it" hreflang="it">Italiano</a><a href="/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/ko/#lang" lang="ko" hreflang="ko">한국어</a></div></details><a class="dl" href="/download">Download</a></nav></header>
-<main class="hero">
-  <div class="hlock"><h1 class="hl"><div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-102.8 -99.8 972.8 972.8" class="heromark" aria-hidden="true"><defs><filter id="neon-h" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
-      <feMerge><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="holeglow-h" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <radialGradient id="lit55-h" cx="50%" cy="52%" r="54%"><stop offset="0" stop-color="#a72415"/><stop offset=".45" stop-color="#850e08"/><stop offset=".8" stop-color="#440604"/><stop offset="1" stop-color="#1b0202"/></radialGradient></defs><rect x="-102.8" y="-99.8" width="972.8" height="972.8" rx="218.9" fill="#0a0a0a"/><circle cx="383.6" cy="386.6" r="358.4" fill="url(#lit55-h)"/><circle cx="383.6" cy="386.6" r="410.4" fill="none" stroke="#ff2a1f" stroke-width="18" filter="url(#neon-h)"/><g stroke="#ff2a1f" stroke-width="5" opacity=".8"><line x1="746.0" y1="386.6" x2="776.0" y2="386.6"/><line x1="750.6" y1="418.7" x2="774.5" y2="420.8"/><line x1="746.4" y1="450.6" x2="770.0" y2="454.7"/><line x1="739.4" y1="481.9" x2="762.6" y2="488.2"/><line x1="729.7" y1="512.6" x2="752.3" y2="520.8"/><line x1="717.5" y1="542.3" x2="739.2" y2="552.4"/><line x1="697.4" y1="567.8" x2="723.4" y2="582.8"/><line x1="685.3" y1="597.9" x2="705.0" y2="611.7"/><line x1="665.8" y1="623.4" x2="684.2" y2="638.8"/><line x1="644.1" y1="647.1" x2="661.0" y2="664.0"/><line x1="620.4" y1="668.8" x2="635.8" y2="687.2"/><line x1="594.9" y1="688.3" x2="608.7" y2="708.0"/><line x1="564.8" y1="700.4" x2="579.8" y2="726.4"/><line x1="539.3" y1="720.5" x2="549.4" y2="742.2"/><line x1="509.6" y1="732.7" x2="517.8" y2="755.3"/><line x1="478.9" y1="742.4" x2="485.2" y2="765.6"/><line x1="447.6" y1="749.4" x2="451.7" y2="773.0"/><line x1="415.7" y1="753.6" x2="417.8" y2="777.5"/><line x1="383.6" y1="749.0" x2="383.6" y2="779.0"/><line x1="351.5" y1="753.6" x2="349.4" y2="777.5"/><line x1="319.6" y1="749.4" x2="315.5" y2="773.0"/><line x1="288.3" y1="742.4" x2="282.0" y2="765.6"/><line x1="257.6" y1="732.7" x2="249.4" y2="755.3"/><line x1="227.9" y1="720.5" x2="217.8" y2="742.2"/><line x1="202.4" y1="700.4" x2="187.4" y2="726.4"/><line x1="172.3" y1="688.3" x2="158.5" y2="708.0"/><line x1="146.8" y1="668.8" x2="131.4" y2="687.2"/><line x1="123.1" y1="647.1" x2="106.2" y2="664.0"/><line x1="101.4" y1="623.4" x2="83.0" y2="638.8"/><line x1="81.9" y1="597.9" x2="62.2" y2="611.7"/><line x1="69.8" y1="567.8" x2="43.8" y2="582.8"/><line x1="49.7" y1="542.3" x2="28.0" y2="552.4"/><line x1="37.5" y1="512.6" x2="14.9" y2="520.8"/><line x1="27.8" y1="481.9" x2="4.6" y2="488.2"/><line x1="20.8" y1="450.6" x2="-2.8" y2="454.7"/><line x1="16.6" y1="418.7" x2="-7.3" y2="420.8"/><line x1="21.2" y1="386.6" x2="-8.8" y2="386.6"/><line x1="16.6" y1="354.5" x2="-7.3" y2="352.4"/><line x1="20.8" y1="322.6" x2="-2.8" y2="318.5"/><line x1="27.8" y1="291.3" x2="4.6" y2="285.0"/><line x1="37.5" y1="260.6" x2="14.9" y2="252.4"/><line x1="49.7" y1="230.9" x2="28.0" y2="220.8"/><line x1="69.8" y1="205.4" x2="43.8" y2="190.4"/><line x1="81.9" y1="175.3" x2="62.2" y2="161.5"/><line x1="101.4" y1="149.8" x2="83.0" y2="134.4"/><line x1="123.1" y1="126.1" x2="106.2" y2="109.2"/><line x1="146.8" y1="104.4" x2="131.4" y2="86.0"/><line x1="172.3" y1="84.9" x2="158.5" y2="65.2"/><line x1="202.4" y1="72.8" x2="187.4" y2="46.8"/><line x1="227.9" y1="52.7" x2="217.8" y2="31.0"/><line x1="257.6" y1="40.5" x2="249.4" y2="17.9"/><line x1="288.3" y1="30.8" x2="282.0" y2="7.6"/><line x1="319.6" y1="23.8" x2="315.5" y2="0.2"/><line x1="351.5" y1="19.6" x2="349.4" y2="-4.3"/><line x1="383.6" y1="24.2" x2="383.6" y2="-5.8"/><line x1="415.7" y1="19.6" x2="417.8" y2="-4.3"/><line x1="447.6" y1="23.8" x2="451.7" y2="0.2"/><line x1="478.9" y1="30.8" x2="485.2" y2="7.6"/><line x1="509.6" y1="40.5" x2="517.8" y2="17.9"/><line x1="539.3" y1="52.7" x2="549.4" y2="31.0"/><line x1="564.8" y1="72.8" x2="579.8" y2="46.8"/><line x1="594.9" y1="84.9" x2="608.7" y2="65.2"/><line x1="620.4" y1="104.4" x2="635.8" y2="86.0"/><line x1="644.1" y1="126.1" x2="661.0" y2="109.2"/><line x1="665.8" y1="149.8" x2="684.2" y2="134.4"/><line x1="685.3" y1="175.3" x2="705.0" y2="161.5"/><line x1="697.4" y1="205.4" x2="723.4" y2="190.4"/><line x1="717.5" y1="230.9" x2="739.2" y2="220.8"/><line x1="729.7" y1="260.6" x2="752.3" y2="252.4"/><line x1="739.4" y1="291.3" x2="762.6" y2="285.0"/><line x1="746.4" y1="322.6" x2="770.0" y2="318.5"/><line x1="750.6" y1="354.5" x2="774.5" y2="352.4"/></g><circle cx="383.6" cy="386.6" r="358.4" fill="none" stroke="#ff2a1f" stroke-width="8" opacity=".85"/><circle cx="383.6" cy="386.6" r="222.2" fill="none" stroke="#ff2a1f" stroke-width="4" opacity=".3"/><path d="M88.4 267.3 A318.4 318.4 0 0 1 264.3 91.4" fill="none" stroke="#ffd2c8" stroke-width="11" stroke-linecap="round" opacity=".45"/><path d="M338.8 98.0 L428.4 98.0 L642.2 611.0 L531.7 611.0 L487.6 502.0 L279.6 502.0 L235.5 611.0 L125.0 611.0 Z M383.6 244.6 L447.6 403.0 L319.6 403.0 Z" fill="#070606" fill-rule="evenodd" stroke="#070606" stroke-width="4"/><g filter="url(#holeglow-h)"><rect x="152.6" y="565.1" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 157.0 577.0)" fill="#ffbe98"/><rect x="605.7" y="565.1" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 610.2 577.0)" fill="#ffbe98"/><rect x="172.9" y="516.4" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 177.3 528.2)" fill="#ffbe98"/><rect x="585.4" y="516.4" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 589.9 528.2)" fill="#ffbe98"/><rect x="193.2" y="467.6" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 197.7 479.4)" fill="#ffbe98"/><rect x="565.1" y="467.6" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 569.5 479.4)" fill="#ffbe98"/><rect x="213.5" y="418.8" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 218.0 430.7)" fill="#ffbe98"/><rect x="544.8" y="418.8" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 549.2 430.7)" fill="#ffbe98"/><rect x="233.9" y="370.0" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 238.3 381.9)" fill="#ffbe98"/><rect x="524.4" y="370.0" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 528.9 381.9)" fill="#ffbe98"/><rect x="254.2" y="321.3" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 258.7 333.1)" fill="#ffbe98"/><rect x="504.1" y="321.3" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 508.5 333.1)" fill="#ffbe98"/><rect x="274.5" y="272.5" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 279.0 284.3)" fill="#ffbe98"/><rect x="483.8" y="272.5" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 488.2 284.3)" fill="#ffbe98"/><rect x="294.9" y="223.7" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 299.3 235.6)" fill="#ffbe98"/><rect x="463.4" y="223.7" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 467.9 235.6)" fill="#ffbe98"/><rect x="315.2" y="174.9" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 319.6 186.8)" fill="#ffbe98"/><rect x="443.1" y="174.9" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 447.6 186.8)" fill="#ffbe98"/><rect x="335.5" y="126.2" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 340.0 138.0)" fill="#ffbe98"/><rect x="422.8" y="126.2" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 427.2 138.0)" fill="#ffbe98"/></g></svg>
-<span class="name" translate="no">Anymatix</span></div></h1>
-  <a class="hby" translate="no" href="https://make-become.github.io/">by make become</a></div>
-  <p class="tag">The professional studio for AI pictures, video and sound.</p>
-  <p class="hsub">Create images, edit photos with a prompt, animate them with keyframes and give them a voice. In one app, on your own computer.</p>
-  <div class="ctas"><a class="dl" href="/download">Download Anymatix, free</a></div>
-  <p class="os">Private: it runs on your own Windows, Mac or Linux computer. No cloud, no credit card.</p>
-  <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="Anymatix 1.2 in one minute"></video><button class="bigplay" type="button" aria-label="Play the film"><i></i></button>
-    <figure class="turn"><img src="/home/collections.webp" alt="Five pictures from the Anymatix collections: a woman in a yellow suit at the edge of a pool, an older woman in a pale blue kimono under cherry blossom, a baker at work, a man in a camel coat with a coffee, and ribbons of liquid chrome"></figure>
-    <figure class="turn"><video src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="none" aria-label="A clip playing next to its keyframes timeline, the playhead crossing three pictures"></video></figure>
+<header class="topbar">
+  <a class="brand" href="/" translate="no"><img class="mk" src="/mark/anymatix-round.png" alt="" width="30" height="30">Anymatix</a><a class="no" href="/features">Features</a><a class="no" href="/blog">Blog</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>English</span></summary><div class="langmenu"><a href="/#lang" lang="en" hreflang="en" aria-current="true">English</a><a href="/de/#lang" lang="de" hreflang="de">Deutsch</a><a href="/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/es/#lang" lang="es" hreflang="es">Español</a><a href="/it/#lang" lang="it" hreflang="it">Italiano</a><a href="/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/ko/#lang" lang="ko" hreflang="ko">한국어</a></div></details><a class="b" href="/download" data-from="top">Download</a>
+</header>
+<a class="b sempre scarica" href="/download" data-from="bar">Download Anymatix, free</a>
+<script>document.documentElement.classList.add('vb')</script><noscript><style>html:not(.vb) .di.sb{display:block!important}</style></noscript>
+<main class="su">
+  <div class="di sb">
+    <p class="sba">Mess up all you want.</p>
+    <h1>Anymatix is the app that makes photos, videos and music with local AI, on your computer. No cloud, no credits.</h1>
+    <p class="so">A desktop app for Windows, Mac and Linux. It is free.</p>
+    <a class="b scarica" href="/download" data-from="hero">Download Anymatix, free</a>
   </div>
-  <div class="turns"><button type="button" aria-pressed="true">Video</button><button type="button" aria-pressed="false">Collections</button><button type="button" aria-pressed="false">Keyframes</button></div>
+  <div class="win">
+    <div class="pal"><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="Create" hidden><i></i></div><button class="ri" type="button" aria-label="Create"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span></button></div><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <p class="conta" aria-hidden="true"><i>You write:</i><span></span></p>
+    <div class="az"><p class="esito" aria-live="polite"><b hidden>Zero credits used!</b><span>Press play and watch it being made.</span></p><a class="b tu" href="/download" data-from="tries" hidden>Download Anymatix</a></div>
+    <div class="com"><span class="conto" hidden><span><b>0</b><i>credits used</i></span><span><b>∞</b><i>credits left</i></span></span><button class="nav ind" type="button" aria-label="Previous" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="tub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>Try me</b></button><button class="nav ava" type="button" aria-label="Next" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
 </main>
-
-
-
-<section class="band jobs">
-  <figure class="screen"><img src="/home/start-jobs.webp" alt="The Start page of Anymatix: create, edit, extend and control an image; create and control a video; create audio, a voice, speech"></figure>
-  <div class="jt">
-    <h2>Cards</h2>
-    <p class="sub">Every tool is a card: a prompt, your pictures, a Run button. Open one from the Start page and use it.</p>
-    <dl>
-      <dt>Images</dt><dd>Image Generation, Prompt Edit, Background Removal, Extend Photo, Upscale</dd>
-      <dt>Video</dt><dd>Keyframes, Photo to Video, Lip Sync, Motion Control, Upscale</dd>
-      <dt>Audio</dt><dd>Voice Cloning, Text to Speech, Music, Sound Effects, Transcribe</dd>
-    </dl>
+<section class="gal" id="videos">
+  <h2>What does it do?</h2>
+  <div class="gr">
+    <div class="bx g"><a href="/video/photo-from-a-prompt/"><img src="/home/v/en/photo-from-a-prompt.webp" alt="Make a photo from a prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+    <div class="bx"><a href="/video/video-from-a-prompt/"><img src="/home/v/en/video-from-a-prompt.webp" alt="Make a video from a prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:19</span></a></div>
+    <div class="bx"><a href="/video/edit-a-photo/"><img src="/home/v/en/edit-a-photo.webp" alt="Edit a photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+    <div class="bx"><a href="/video/make-a-photo-speak/"><img src="/home/v/en/make-a-photo-speak.webp" alt="Make a photo talk" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:40</span></a></div>
+    <div class="bx"><a href="/video/make-a-song/"><img src="/home/v/en/make-a-song.webp" alt="Make a song" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
+    <div class="bx tel"><a href="/video/video-from-keyframes/"><img src="/home/v/en/video-from-keyframes.webp" alt="Make a video from keyframes" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:41</span></a></div>
+  </div>
+  <div class="tut">
+    <h3>And much more</h3>
+    <div class="lista">
+      <a class="riga rt" href="/video/video-from-keyframes/"><b>Make a video from keyframes</b><i>0:41</i><span>Show me</span></a>
+      <a class="riga" href="/video/change-outfit/"><b>Change the outfit in a photo</b><i>0:43</i><span>Show me</span></a>
+      <a class="riga" href="/video/change-background/"><b>Change the background</b><i>0:49</i><span>Show me</span></a>
+      <a class="riga" href="/video/remove-background/"><b>Remove the background</b><i>0:25</i><span>Show me</span></a>
+      <a class="riga" href="/video/extend-a-photo/"><b>Make a photo wider</b><i>0:39</i><span>Show me</span></a>
+      <a class="riga" href="/video/create-a-character/"><b>Create a character</b><i>1:38</i><span>Show me</span></a>
+      <a class="riga" href="/video/transcribe-a-video/"><b>Transcribe a video</b><i>0:39</i><span>Show me</span></a>
+      <a class="riga" href="/video/remake-a-photo/"><b>Remake a photo</b><i>0:33</i><span>Show me</span></a>
+      <a class="riga" href="/video/use-collections/"><b>Use Anymatix Collections</b><i>0:48</i><span>Show me</span></a>
+      <a class="riga" href="/video/ask-claude/"><b>Ask Claude for photos, videos and edits</b><i>0:47</i><span>Show me</span></a>
+      <a class="riga" href="/video/video-from-a-laptop/"><b>Make videos even on a laptop</b><i>0:47</i><span>Show me</span></a>
+      <a class="riga" href="/video/queue-photos-and-videos/"><b>Queue up photos and videos</b><i>0:48</i><span>Show me</span></a>
+      <a class="riga" href="/video/connect-two-cards/"><b>Connect two cards</b><i>0:55</i><span>Show me</span></a>
+      <a class="riga tutti" href="/blog#tutorials"><b>All the tutorials</b></a>
+    </div>
+      <div class="bx piu"><a href="/video/change-outfit/"><img src="/home/v/en/change-outfit.webp" alt="Change the outfit in a photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:43</span></a></div>
+      <div class="bx piu"><a href="/video/change-background/"><img src="/home/v/en/change-background.webp" alt="Change the background" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:49</span></a></div>
+      <div class="bx piu"><a href="/video/remove-background/"><img src="/home/v/en/remove-background.webp" alt="Remove the background" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
+      <div class="bx piu"><a href="/video/extend-a-photo/"><img src="/home/v/en/extend-a-photo.webp" alt="Make a photo wider" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
+      <div class="bx piu"><a href="/video/create-a-character/"><img src="/home/v/en/create-a-character.webp" alt="Create a character" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:38</span></a></div>
+      <div class="bx piu"><a href="/video/transcribe-a-video/"><img src="/home/v/en/transcribe-a-video.webp" alt="Transcribe a video" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
+      <div class="bx piu"><a href="/video/remake-a-photo/"><img src="/home/v/en/remake-a-photo.webp" alt="Remake a photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+      <div class="bx piu"><a href="/video/use-collections/"><img src="/home/v/en/use-collections.webp" alt="Use Anymatix Collections" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
+      <div class="bx piu"><a href="/video/ask-claude/"><img src="/home/v/en/ask-claude.webp" alt="Ask Claude for photos, videos and edits" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
+      <div class="bx piu"><a href="/video/video-from-a-laptop/"><img src="/home/v/en/video-from-a-laptop.webp" alt="Make videos even on a laptop" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
+      <div class="bx piu"><a href="/video/queue-photos-and-videos/"><img src="/home/v/en/queue-photos-and-videos.webp" alt="Queue up photos and videos" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
+      <div class="bx piu"><a href="/video/connect-two-cards/"><img src="/home/v/en/connect-two-cards.webp" alt="Connect two cards" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:55</span></a></div>
   </div>
 </section>
-
-<section class="band wide">
-  <h2>Workspace</h2>
-  <p class="sub">The whole project on one screen: every card you use, with its results.</p>
-  <figure class="screen"><img src="/home/workspace.webp" alt="The Anymatix workspace: a character's outfits in a section on the left, one of them open on the right"></figure>
-  <div class="snd four">
-    <div><b>Sections</b><p>Keep outfits, poses, voices and backgrounds together, ready to drop into a card.</p></div>
-    <div><b>Linked Cards</b><p>The result of one card becomes the input of the next.</p></div>
-    <div><b>Run Queue</b><p>Line up the runs and let the graphics card work.</p></div>
-    <div><b>Run History</b><p>Every run is kept, on its own card. Go back to any of them.</p></div>
+<section class="gal cont">
+  <h2>Galleries, characters and skills</h2>
+  <p class="sotto">Keep photos, videos, voices and outfits in folders, and use them again when you need them.</p>
+  <div class="qu">
+  <div><img src="/home/casi/cartelle.webp" alt="A folder of the Workspace with the outfits of a character" width="1200" height="800" loading="lazy" decoding="async"><h3>Folders</h3><p>Make a folder for each job in the Workspace, the gallery on the left. Photos, videos, voices and prompts stay together, and from there you drag them into a card.</p></div>
+  <div><img src="/home/casi/collezioni.webp" alt="An open collection: fifteen fashion photos, each with its card" width="1200" height="800" loading="lazy" decoding="async"><h3>Collections</h3><p>Galleries of photos and videos that already came out well, by theme. Open the one you like, find its prompt and change it.</p><a class="vedi" href="/video/use-collections/">Show me</a></div>
+  <div><img src="/home/casi/personaggi.webp" alt="The same man in four scenes: in the snow, in a bar, in a park, on a train" width="1200" height="800" loading="lazy" decoding="async"><h3>Characters</h3><p>Keep a character’s face, outfits, poses and voice in a folder. The same person comes back in every photo and every video.</p><a class="vedi" href="/video/create-a-character/">Show me</a></div>
+  <div><img src="/home/casi/skills.webp" alt="A microdrama, a presenter and a tutorial host, made with Anymatix" width="1200" height="800" loading="lazy" decoding="async"><h3>Skills</h3><p>Ready methods for whole jobs: a character, a microdrama, a UGC video. Connect Claude, tell it what you want, and it works in the app while you watch.</p><a class="vedi" href="/video/ask-claude/">Show me</a></div>
   </div>
 </section>
-
-<section class="band wide">
-  <h2>Collections</h2>
-  <p class="sub">Cards grouped by theme, each with the picture it made. Subscribe to one and open its cards in the app.</p>
-  <figure class="screen"><img src="/home/collections.webp" alt="Five pictures from the Anymatix collections: a woman in a yellow suit at the edge of a pool, an older woman in a pale blue kimono under cherry blossom, a baker at work, a man in a camel coat with a coffee, and ribbons of liquid chrome"></figure>
-</section>
-
-<section class="band">
-  <p class="chap">Images</p>
-  <h2>Prompt Edit</h2>
-  <p class="sub">Change a photo by writing what you want.</p>
-  <div class="pair" data-ui="qwen">
-    <figure class="pic" style="--r:-1.6deg"><img src="/home/vespa-red-900.jpg" alt="A red scooter parked on wet cobblestones in front of a pale ochre building"></figure>
-    <div class="pcard" style="--r:1.3deg"><p>Make the scooter mint green and add a wicker basket full of flowers on the back.</p><small>Qwen Image 2.1 Edit card</small></div>
-    <figure class="pic" style="--r:2.1deg"><img src="/home/vespa-mint.jpg" alt="The same scooter on the same street, now mint green, with a wicker basket of roses and lavender on the back"></figure>
+<section class="sv"><h2>Yes, but what computer do I need?</h2><p class="boh">Not sure what you have? Download it anyway: Anymatix looks at your computer and tells you what it can do.</p><div class="tre">
+  <div><h3>A PC with an NVIDIA card</h3><p><b>From 16 GB</b> you can do everything.</p><p><b>From 10 GB</b> you can make photos, voices and songs. Videos are slow.</p><p>We tested every card. They all run.</p><p class="pi">Windows 10 or 11, or Linux. The GB are the memory of the graphics card.</p></div>
+  <div><h3>Or a Mac</h3><p>On a Mac the simplest way is to <b>rent a remote GPU</b>, right from the app: you can do everything, videos too.</p><p>You can certainly use the Mac on its own as well: <b>from 16 GB</b> you can make photos with Stable Diffusion, <b>from 48 GB</b> almost everything, but videos are slow.</p><p class="pi">With an Apple chip and macOS 13 or later.</p></div>
+  <div><h3>Another computer?</h3><p><b>Rent a graphics card</b> inside the app and do everything, even from a laptop.</p><p class="pi">You pay RunPod by the minute, with your own account. Turn it off when you are done.</p></div>
+</div><p class="sp">Anymatix installs ComfyUI and recommends the model size for your graphics card. </p><div class="disco"><h3>How much disk space does it take?</h3>
+<p class="come">It is like the big 3D games: each model you use inside the app can be a download of tens of gigabytes. You download only the ones you choose, once. If you rent the GPU, the models stay on the rented machine and your disk stays free.</p>
+<div class="gb"><p><b>10 GB</b><span>about, for the AI engine (ComfyUI) that the app installs the first time you open it. On a Mac, about 6 GB.</span></p><p><b>up to 70 GB</b><span>for each model you choose</span></p><p class="no"><b>less than 1 GB</b><span>in all, if you rent the GPU</span></p></div>
+<a href="/download">All the requirements</a></div></section>
+<section class="gal casi">
+  <h2>Examples</h2>
+  <div class="cg">
+    <a class="cs" href="https://youtube.com/shorts/poWSUXZwnIU" target="_blank" rel="noopener"><img src="/home/casi/microdrama.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>A microdrama</b><span>La sposa sbagliata, an Italian series. Watch episode 1.</span></a>
+    <a class="cs" href="https://youtu.be/z_kqTKXmoAw" target="_blank" rel="noopener"><img src="/home/casi/ugc.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>UGC videos</b><span>Maya, the same face in every video. Watch how she is made.</span></a>
+    <a class="cs" href="/blog/dubbing-ltx-2-5"><img src="/home/casi/lingua.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Speak another language</b><span>A video dubbed from English to Italian, in her own voice. Read how.</span></a>
+    <a class="cs" href="/blog/italian-voices-local-ai"><img src="/home/casi/tutorial.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>A tutorial</b><span>Nicola, a man made with AI, explains it step by step. Watch it.</span></a>
+    <a class="cs" href="/video/video-from-keyframes/"><img src="/home/casi/keyframes.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Keyframes, with sound</b><span>You decide each frame and what happens between them: the control film and TV people ask for. Watch how.</span></a>
   </div>
 </section>
-
-<section class="band duo">
-  <div class="col"><figure class="screen cut"><img src="/home/cut-before.jpg" alt="A man in a blue jacket running in the rain, a car park behind him"><span class="wipe"><img src="/home/cut-after.webp" alt="The same man on a transparent background"></span></figure><h3>Background Removal</h3><p>Cuts out a person or an object and leaves a transparent background.</p></div>
-  <div class="col"><figure class="screen ext"><img src="/home/extend-after.jpg" alt="A photo of an empty loft growing wider than the original"><i></i></figure><h3>Extend Photo</h3><p>Makes a photo wider or taller. The frame is the original, the rest is generated.</p></div>
-</section>
-
-<section class="band">
-  <h2>Image Generation</h2>
-  <p class="sub">A photo from a written description.</p>
-  <div class="pair two" data-ui="moss">
-    <div class="pcard" style="--r:-2deg"><p>Hyper-realistic close-up portrait of a plain, unremarkable middle-aged man with a big bulbous nose, patchy grey stubble, old acne scars, a double chin and tired baggy eyes, slightly awkward half smile, perfect soft studio key light, neutral grey backdrop, 85mm, every pore visible, unretouched photograph.</p><small>Moss Image card</small></div>
-    <figure class="pic" style="--r:1.2deg"><img src="/home/plain-face.jpg" alt="Close portrait of a plain middle-aged man with a big nose, stubble and old acne scars, giving an awkward half smile in soft, even light"></figure>
+<section class="gal tanto">
+  <h2>Anymatix 1.2 in one minute</h2>
+  <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="Anymatix 1.2 in one minute"></video><button class="bigplay" type="button" aria-label="Play the film"><i></i></button>
   </div>
+
+  <a class="b tutte" href="/features">All features</a>
 </section>
-
-<section class="band wide">
-  <p class="chap">Video</p>
-  <h2>Keyframes</h2>
-  <p class="sub">A timeline for your pictures. Put each one at its moment and get one video that passes through all of them.</p>
-  <figure class="screen"><video class="w" src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="metadata" data-inview aria-label="A clip playing next to its keyframes timeline, the playhead crossing three pictures"></video><video class="t" src="/home/keyframes-tall.mp4" poster="/home/keyframes-tall.jpg" muted loop playsinline preload="none" data-inview aria-label="A clip playing above its keyframes timeline"></video></figure>
-  <p class="note">MiniMax H3 Keyframes card. Also with LTX 2.5. Keyframes and MiniMax H3 are in closed beta.</p>
-</section>
-
-<section class="band">
-  <h2>Photo to Video</h2>
-  <p class="sub">A still photo moves and speaks, from a prompt.</p>
-  <div class="pair" data-ui="i2v">
-    <figure class="pic" style="--r:-2.2deg"><img src="/home/still-balcony.jpg" alt="A woman laughing on a sunny balcony by the sea"><figcaption>The picture it started from.</figcaption></figure>
-    <div class="pcard" style="--r:1.5deg"><p>She turns her head towards the sea and her laugh softens into a smile. She says "I love this place". …</p><small>LTX 2.3 Image to Video card</small></div>
-    <figure class="pic film" style="--r:1.7deg"><video src="/home/balcony.mp4" poster="/home/still-balcony.jpg" muted loop playsinline preload="metadata" data-inview></video></figure>
-  </div>
-</section>
-
-<section class="band">
-  <h2>Lip Sync</h2>
-  <p class="sub">Drag in a song or a voice. The person in the photo sings it or says it.</p>
-  <div class="pair" data-ui="ia2v">
-    <figure class="pic" style="--r:-1.8deg"><img src="/home/sing-still.jpg" alt="A young woman in a teal satin bomber jacket on a rooftop at night, a city of neon behind her"><figcaption>The picture it started from.</figcaption></figure>
-    <div class="pcard" style="--r:1.2deg"><p>She sings straight to camera with precise lip sync, breathy pop attitude. She first reads the tablet screen, then she looks straight into the camera. The camera eases slowly back from the initial shot.</p><div class="atile"><img src="/home/sing-audio.jpg" alt=""><span>song.mp3, dragged in</span></div><small>LTX 2.3 Image Audio to Video card</small></div>
-    <figure class="pic film" style="--r:1.9deg"><video src="/home/sing.mp4" poster="/home/sing-poster.jpg" muted loop playsinline preload="metadata" data-inview></video><button class="sound" type="button">Sound on</button></figure>
-  </div>
-</section>
-
-<section class="band wide">
-  <h2>Motion Control</h2>
-  <p class="sub">Your character repeats the movements of a person in another video.</p>
-  <figure class="screen"><video src="/home/control-two.mp4" poster="/home/control-two.jpg" muted loop playsinline preload="metadata" data-inview aria-label="A woman waves and speaks; on the right another woman makes the same gesture in time with her"></video></figure>
-  <p class="note">LTX 2.5 Control Video card</p>
-</section>
-
-<section class="band">
-  <p class="chap">Audio</p>
-  <h2>Voices, Music and Sound Effects</h2>
-  <div class="snd">
-    <div><b>Voice Cloning</b><p>Reads any text with a voice you recorded.</p></div>
-    <div><b>Text to Speech</b><p>Reads a text aloud, in many languages.</p></div>
-    <div><b>Music</b><p>Writes a song from your lyrics and a style, or remixes one.</p></div>
-    <div><b>Sound Effects</b><p>Makes a sound from its description.</p></div>
-    <div><b>Transcribe</b><p>Writes down every word of a clip, with its time.</p></div>
-  </div>
-</section>
-
-<section class="band three">
-  <div class="col"><figure class="pic" style="--r:-1.1deg"><img src="/home/new-model.jpg" alt="Two tiny removal men in red overalls carrying a glowing cardboard box onto a laptop, as if moving in"></figure><h3>Model Library</h3><p>Installs a model in one click. It searches Civitai too; installing from Civitai is in closed beta.</p></div>
-  <div class="col"><figure class="pic" style="--r:2.4deg"><img src="/home/rent-gpu.jpg" alt="A small laptop on a desk by a window at night, and outside a graphics card the size of a skyscraper glows red over the city"></figure><h3>GPU Rental</h3><p>A powerful graphics card by the hour, on your own RunPod account.</p></div>
-  <div class="col"><figure class="pic" style="--r:-1.8deg"><img src="/home/ask-ai.jpg" alt="A small white robot in a red director's chair on a miniature film set, calling through a megaphone"></figure><h3>Agents</h3><p>Ask Claude or Codex for a video. They make it in Anymatix.</p><a href="/film" class="more">See how Claude made our film</a></div>
-  <p class="all">Nano Banana, Seedance and Veo run online, on your own Comfy credits.</p>
-  <p class="all"><a href="/features" class="more">All features</a></p>
-</section>
-
-<section class="band which">
-  <h2>System Requirements</h2>
-  <p class="sub">Anymatix installs ComfyUI and recommends the model size for your graphics card.</p>
-  <div class="specs">
-    <div class="spec"><span class="who">Windows or Linux PC</span><b>10 GB+</b><span class="unit">NVIDIA graphics memory</span><p>We tested every card. They all run.</p></div>
-    <div class="spec"><span class="who">Mac</span><b>16 GB+</b><span class="unit">memory</span><p>Stable Diffusion from 16 GB. The newest models may require more RAM. Video on a rented GPU.</p></div>
-  </div>
-</section>
-
-<section class="band close">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="-102.8 -99.8 972.8 972.8" class="bigmark" aria-hidden="true"><defs><filter id="neon-c" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
-      <feMerge><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="holeglow-c" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <radialGradient id="lit55-c" cx="50%" cy="52%" r="54%"><stop offset="0" stop-color="#a72415"/><stop offset=".45" stop-color="#850e08"/><stop offset=".8" stop-color="#440604"/><stop offset="1" stop-color="#1b0202"/></radialGradient></defs><rect x="-102.8" y="-99.8" width="972.8" height="972.8" rx="218.9" fill="#0a0a0a"/><circle cx="383.6" cy="386.6" r="358.4" fill="url(#lit55-c)"/><circle cx="383.6" cy="386.6" r="410.4" fill="none" stroke="#ff2a1f" stroke-width="18" filter="url(#neon-c)"/><g stroke="#ff2a1f" stroke-width="5" opacity=".8"><line x1="746.0" y1="386.6" x2="776.0" y2="386.6"/><line x1="750.6" y1="418.7" x2="774.5" y2="420.8"/><line x1="746.4" y1="450.6" x2="770.0" y2="454.7"/><line x1="739.4" y1="481.9" x2="762.6" y2="488.2"/><line x1="729.7" y1="512.6" x2="752.3" y2="520.8"/><line x1="717.5" y1="542.3" x2="739.2" y2="552.4"/><line x1="697.4" y1="567.8" x2="723.4" y2="582.8"/><line x1="685.3" y1="597.9" x2="705.0" y2="611.7"/><line x1="665.8" y1="623.4" x2="684.2" y2="638.8"/><line x1="644.1" y1="647.1" x2="661.0" y2="664.0"/><line x1="620.4" y1="668.8" x2="635.8" y2="687.2"/><line x1="594.9" y1="688.3" x2="608.7" y2="708.0"/><line x1="564.8" y1="700.4" x2="579.8" y2="726.4"/><line x1="539.3" y1="720.5" x2="549.4" y2="742.2"/><line x1="509.6" y1="732.7" x2="517.8" y2="755.3"/><line x1="478.9" y1="742.4" x2="485.2" y2="765.6"/><line x1="447.6" y1="749.4" x2="451.7" y2="773.0"/><line x1="415.7" y1="753.6" x2="417.8" y2="777.5"/><line x1="383.6" y1="749.0" x2="383.6" y2="779.0"/><line x1="351.5" y1="753.6" x2="349.4" y2="777.5"/><line x1="319.6" y1="749.4" x2="315.5" y2="773.0"/><line x1="288.3" y1="742.4" x2="282.0" y2="765.6"/><line x1="257.6" y1="732.7" x2="249.4" y2="755.3"/><line x1="227.9" y1="720.5" x2="217.8" y2="742.2"/><line x1="202.4" y1="700.4" x2="187.4" y2="726.4"/><line x1="172.3" y1="688.3" x2="158.5" y2="708.0"/><line x1="146.8" y1="668.8" x2="131.4" y2="687.2"/><line x1="123.1" y1="647.1" x2="106.2" y2="664.0"/><line x1="101.4" y1="623.4" x2="83.0" y2="638.8"/><line x1="81.9" y1="597.9" x2="62.2" y2="611.7"/><line x1="69.8" y1="567.8" x2="43.8" y2="582.8"/><line x1="49.7" y1="542.3" x2="28.0" y2="552.4"/><line x1="37.5" y1="512.6" x2="14.9" y2="520.8"/><line x1="27.8" y1="481.9" x2="4.6" y2="488.2"/><line x1="20.8" y1="450.6" x2="-2.8" y2="454.7"/><line x1="16.6" y1="418.7" x2="-7.3" y2="420.8"/><line x1="21.2" y1="386.6" x2="-8.8" y2="386.6"/><line x1="16.6" y1="354.5" x2="-7.3" y2="352.4"/><line x1="20.8" y1="322.6" x2="-2.8" y2="318.5"/><line x1="27.8" y1="291.3" x2="4.6" y2="285.0"/><line x1="37.5" y1="260.6" x2="14.9" y2="252.4"/><line x1="49.7" y1="230.9" x2="28.0" y2="220.8"/><line x1="69.8" y1="205.4" x2="43.8" y2="190.4"/><line x1="81.9" y1="175.3" x2="62.2" y2="161.5"/><line x1="101.4" y1="149.8" x2="83.0" y2="134.4"/><line x1="123.1" y1="126.1" x2="106.2" y2="109.2"/><line x1="146.8" y1="104.4" x2="131.4" y2="86.0"/><line x1="172.3" y1="84.9" x2="158.5" y2="65.2"/><line x1="202.4" y1="72.8" x2="187.4" y2="46.8"/><line x1="227.9" y1="52.7" x2="217.8" y2="31.0"/><line x1="257.6" y1="40.5" x2="249.4" y2="17.9"/><line x1="288.3" y1="30.8" x2="282.0" y2="7.6"/><line x1="319.6" y1="23.8" x2="315.5" y2="0.2"/><line x1="351.5" y1="19.6" x2="349.4" y2="-4.3"/><line x1="383.6" y1="24.2" x2="383.6" y2="-5.8"/><line x1="415.7" y1="19.6" x2="417.8" y2="-4.3"/><line x1="447.6" y1="23.8" x2="451.7" y2="0.2"/><line x1="478.9" y1="30.8" x2="485.2" y2="7.6"/><line x1="509.6" y1="40.5" x2="517.8" y2="17.9"/><line x1="539.3" y1="52.7" x2="549.4" y2="31.0"/><line x1="564.8" y1="72.8" x2="579.8" y2="46.8"/><line x1="594.9" y1="84.9" x2="608.7" y2="65.2"/><line x1="620.4" y1="104.4" x2="635.8" y2="86.0"/><line x1="644.1" y1="126.1" x2="661.0" y2="109.2"/><line x1="665.8" y1="149.8" x2="684.2" y2="134.4"/><line x1="685.3" y1="175.3" x2="705.0" y2="161.5"/><line x1="697.4" y1="205.4" x2="723.4" y2="190.4"/><line x1="717.5" y1="230.9" x2="739.2" y2="220.8"/><line x1="729.7" y1="260.6" x2="752.3" y2="252.4"/><line x1="739.4" y1="291.3" x2="762.6" y2="285.0"/><line x1="746.4" y1="322.6" x2="770.0" y2="318.5"/><line x1="750.6" y1="354.5" x2="774.5" y2="352.4"/></g><circle cx="383.6" cy="386.6" r="358.4" fill="none" stroke="#ff2a1f" stroke-width="8" opacity=".85"/><circle cx="383.6" cy="386.6" r="222.2" fill="none" stroke="#ff2a1f" stroke-width="4" opacity=".3"/><path d="M88.4 267.3 A318.4 318.4 0 0 1 264.3 91.4" fill="none" stroke="#ffd2c8" stroke-width="11" stroke-linecap="round" opacity=".45"/><path d="M338.8 98.0 L428.4 98.0 L642.2 611.0 L531.7 611.0 L487.6 502.0 L279.6 502.0 L235.5 611.0 L125.0 611.0 Z M383.6 244.6 L447.6 403.0 L319.6 403.0 Z" fill="#070606" fill-rule="evenodd" stroke="#070606" stroke-width="4"/><g filter="url(#holeglow-c)"><rect x="152.6" y="565.1" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 157.0 577.0)" fill="#ffbe98"/><rect x="605.7" y="565.1" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 610.2 577.0)" fill="#ffbe98"/><rect x="172.9" y="516.4" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 177.3 528.2)" fill="#ffbe98"/><rect x="585.4" y="516.4" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 589.9 528.2)" fill="#ffbe98"/><rect x="193.2" y="467.6" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 197.7 479.4)" fill="#ffbe98"/><rect x="565.1" y="467.6" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 569.5 479.4)" fill="#ffbe98"/><rect x="213.5" y="418.8" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 218.0 430.7)" fill="#ffbe98"/><rect x="544.8" y="418.8" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 549.2 430.7)" fill="#ffbe98"/><rect x="233.9" y="370.0" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 238.3 381.9)" fill="#ffbe98"/><rect x="524.4" y="370.0" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 528.9 381.9)" fill="#ffbe98"/><rect x="254.2" y="321.3" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 258.7 333.1)" fill="#ffbe98"/><rect x="504.1" y="321.3" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 508.5 333.1)" fill="#ffbe98"/><rect x="274.5" y="272.5" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 279.0 284.3)" fill="#ffbe98"/><rect x="483.8" y="272.5" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 488.2 284.3)" fill="#ffbe98"/><rect x="294.9" y="223.7" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 299.3 235.6)" fill="#ffbe98"/><rect x="463.4" y="223.7" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 467.9 235.6)" fill="#ffbe98"/><rect x="315.2" y="174.9" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 319.6 186.8)" fill="#ffbe98"/><rect x="443.1" y="174.9" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 447.6 186.8)" fill="#ffbe98"/><rect x="335.5" y="126.2" width="8.9" height="23.7" rx="2.5" transform="rotate(22.62 340.0 138.0)" fill="#ffbe98"/><rect x="422.8" y="126.2" width="8.9" height="23.7" rx="2.5" transform="rotate(-22.62 427.2 138.0)" fill="#ffbe98"/></g></svg>
-
-  <h2>Make your first picture now.</h2>
-  <p class="sub">Free, for Windows, Mac and Linux.</p>
-  <a class="dl big" href="/download">Download Anymatix</a>
-</section>
-
+<section class="av"><div><h2>How do I get it?</h2><a class="b scarica" href="/download" data-from="end">Download Anymatix, free</a><small>For Windows, Mac and Linux. <a href="/download">Or ask Claude to install it</a></small><small>Private: it runs on your own Windows, Mac or Linux computer. No cloud, no credit card.</small></div>
+<ol><li><b>Download it</b>It is about 330 MB.</li><li><b>Open it</b>It installs what it needs by itself.</li><li><b>Choose a card and write what you want</b>The first time, it downloads the model. Then mess up all you want.</li></ol></section>
 <footer class="foot2"><p class="fby">Made by: <a href="https://make-become.github.io/" translate="no">make become</a></p><p class="flinks"><a href="/features">All features</a> · <a href="/download">Download</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p><p>Every picture and clip on this page was made with Anymatix.</p><p class="legal" translate="no">Author: Vincenzo Ciancia — produced and distributed by Pagina 46 Italia S.r.l. unipersonale · VAT IT02579350469</p><p class="by" translate="no">by make become</p></footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></svg>
-
-<script>
-// videos start only when they come into view, and pause when they leave it
-(function(){
-  const vids=[...document.querySelectorAll('video')].filter(v=>!v.closest('.filmbox, #intro'));
-  vids.forEach(v=>{v.removeAttribute('autoplay');v.autoplay=false;v.pause();});
-  if(!('IntersectionObserver' in window)){vids.forEach(v=>v.play().catch(()=>{}));return;}
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.5){v.play().catch(()=>{});}else{v.pause();}}),{threshold:[0,.5]});
-  vids.forEach(v=>io.observe(v));
-})();
-</script>
-<div class="uiv" aria-hidden="true"><div class="uiframe"><div class="amxstage" aria-description="Drop a picture">
-  <img class="base" alt=""><img class="base b2" alt="">
-  <div class="gpanel"><div class="tabs" translate="no"><span>Start</span><span>Library</span><span>Collections</span><span class="on">Workspace</span></div>
-    <div class="wsl" translate="no">WORKSPACE</div><div class="tiles"></div><div class="hint gh">Now try another card</div></div>
-  <span class="uilit"></span>
-  <div class="veil"><div class="prog"><i></i></div><div class="plab">Running on this computer</div></div>
-  <textarea class="pedit" spellcheck="false" aria-label="Prompt"></textarea><img class="dropimg" alt="">
-  <span class="runplay"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><button class="runhalo" type="button" aria-label="Run"></button><div class="hint rh">Press Run</div>
-</div><button class="uix" type="button" aria-label="Close">×</button></div><div class="needapp" role="dialog"><b>This runs on your computer</b><p>To run your own prompts and pictures, download Anymatix. It is free. Use your own graphics card if you have one, or rent one by the hour from inside the app.</p>
-    <div><a class="dl" href="/download">Download Anymatix</a><button class="keep" type="button">Keep exploring</button></div></div></div>
-<script>
-(() => {
-  // One Anymatix screen for every use case, and it can be (fake) used. Clicking a use case flies its parts into that card;
-  // its result fades out and Run blinks; Run shows a quick progress bar and the result comes back; then the gallery,
-  // which holds all the showcase cards, lights up to suggest another one. The x at the top right closes it, by playing
-  // the opening backwards. Screenshots (1440 x 818) from the throwaway showcase install (tools/anymatix-showcase-install.ts);
-  // the left pane is drawn here, as the workspace holding the four cards.
-  const UW = 1440, UH = 818, RUN = [980, 505];
-  const UI = {
-    qwen: { name: 'Qwen Image 2.1 Edit', tile: '/home/vespa-mint.jpg', src: '/home/ui-qwen-image-2-1-edit.webp', res: [814, 80, 334, 334],
-      fly: [['figure.pic:nth-of-type(1)', [1108, 598, 138, 162]], ['.pcard', [554, 560, 540, 233], 'top'], ['figure.pic:nth-of-type(2)', [814, 80, 334, 334]]] },
-    moss: { name: 'Moss Image', tile: '/home/plain-face.jpg', src: '/home/ui-moss-image.webp', res: [814, 80, 334, 334],
-      fly: [['.pcard', [554, 560, 855, 233], 'top'], ['figure.pic', [814, 80, 334, 334]]] },
-    i2v: { name: 'LTX 2.3 Image to Video', tile: '/home/still-balcony.jpg', src: '/home/ui-ltx-2-3-image-to-video.webp', res: [807, 74, 348, 348],
-      fly: [['figure.pic:nth-of-type(1)', [1212, 594, 192, 192]], ['.pcard', [554, 560, 641, 233], 'top'], ['figure.pic:nth-of-type(2)', [807, 74, 348, 348]]] },
-    ia2v: { name: 'LTX 2.3 Image Audio to Video', tile: '/home/sing-still.jpg', src: '/home/ui-ltx-2-3-image-audio-to-video.webp', res: [807, 74, 348, 348],
-      fly: [['figure.pic:nth-of-type(1)', [1232, 594, 172, 192]], ['.pcard', [554, 560, 473, 233], 'top'], ['.atile', [1040, 600, 172, 186]], ['figure.pic:nth-of-type(2)', [807, 74, 348, 348]]] } };
-  const KEYS = Object.keys(UI), TILE = k => { const n = KEYS.indexOf(k); return [21 + (n % 3) * 151, 146 + Math.floor(n / 3) * 190, 124, 124]; };
-  const ov = document.querySelector('.uiv'), fr = ov.querySelector('.uiframe'), st = fr.querySelector('.amxstage');
-  const [b1, b2] = st.querySelectorAll('.base'), lit = st.querySelector('.uilit'), veil = st.querySelector('.veil'), bar = veil.querySelector('i'), plab = veil.querySelector('.plab');
-  const halo = st.querySelector('.runhalo'), rh = st.querySelector('.rh'), gh = st.querySelector('.gh'), tiles = st.querySelector('.tiles'), gp = st.querySelector('.gpanel');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const k of KEYS) { const i = new Image(); i.src = UI[k].src;
-    const t = document.createElement('button'); t.type = 'button'; t.className = 'tile'; t.dataset.k = k; const [x, y] = TILE(k);
-    t.style.left = x + 'px'; t.style.top = y + 'px'; t.innerHTML = `<img src="${UI[k].tile}" alt=""><span>${UI[k].name}</span>`; tiles.appendChild(t); }
-  Object.assign(halo.style, { left: RUN[0] - 34 + 'px', top: RUN[1] - 34 + 'px' }); Object.assign(rh.style, { left: RUN[0] + 'px', top: RUN[1] - 58 + 'px' });
-  const ped = st.querySelector('.pedit'), dimg = st.querySelector('.dropimg'), need = ov.querySelector('.needapp');
-  let dirty = false;
-  const pairOf = k => document.querySelector(`.pair[data-ui="${k}"]`);
-  const slotOf = k => { const f = UI[k].fly.find(([q]) => q === 'figure.pic:nth-of-type(1)'); return f && f[1]; };
-  const setPrompt = () => { const f = UI[card].fly.find(([, , how]) => how === 'top'), [x, y, w, h] = f[1];
-    Object.assign(ped.style, { left: x + 12 + 'px', top: y + 36 + 'px', width: w - 26 + 'px', height: h - 48 + 'px' });
-    const pc = pairOf(card) && pairOf(card).querySelector('.pcard p'); ped.value = pc ? pc.textContent.trim() : '';
-    dimg.classList.remove('on'); dimg.removeAttribute('src'); dirty = false; need.classList.remove('on'); };
-  ped.addEventListener('input', () => { dirty = true; });
-  st.addEventListener('dragover', e => { e.preventDefault(); st.classList.add('drag'); });
-  st.addEventListener('dragleave', () => st.classList.remove('drag'));
-  st.addEventListener('drop', e => { e.preventDefault(); st.classList.remove('drag'); const f = e.dataTransfer.files && e.dataTransfer.files[0];
-    if (!f || !f.type.startsWith("image/") || !card) return; const sl = slotOf(card); dirty = true;
-    if (sl) { const [x, y, w, h] = sl; Object.assign(dimg.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); dimg.src = URL.createObjectURL(f); dimg.classList.add('on'); } });
-  need.querySelector('.keep').addEventListener('click', e => { e.stopPropagation(); need.classList.remove('on'); phase = 'run'; halo.classList.add('on'); });
-  let opened = null, card = null, flights = [], hidden = [], timers = [], busy = false, phase = '';
-  const T = (f, ms) => timers.push(setTimeout(f, ms));
-  const clearT = () => { timers.forEach(clearTimeout); timers = []; };
-  const place = () => { const fw = Math.min(innerWidth * .94, 1280, innerHeight * .86 * UW / UH), fh = fw * UH / UW;
-    const L = (innerWidth - fw) / 2, Tp = (innerHeight - fh) / 2, k = fw / UW;
-    Object.assign(fr.style, { left: L + 'px', top: Tp + 'px', width: fw + 'px', height: fh + 'px' }); st.style.transform = `scale(${k})`;
-    st.style.setProperty('--hs', Math.max(16, 13 / k) + 'px'); return [L, Tp, k]; };
-  const setVeil = (on, quick) => { const [x, y, w, h] = UI[card].res; Object.assign(veil.style, { left: x - 8 + 'px', top: y - 8 + 'px', width: w + 16 + 'px', height: h + 16 + 'px' });
-    veil.classList.toggle('quick', !!quick); veil.classList.toggle('on', on); };
-  const setLit = () => { const [x, y, w, h] = TILE(card); Object.assign(lit.style, { left: x - 3 + 'px', top: y - 3 + 'px', width: w + 6 + 'px', height: h + 6 + 'px' });
-    tiles.querySelectorAll('.tile').forEach(t => t.classList.toggle('cur', t.dataset.k === card)); };
-  const invite = () => { if (phase === 'running' || phase === 'need') return; phase = 'run'; setVeil(true);
-    T(() => { if (phase === 'run') { halo.classList.add('on'); rh.classList.add('on'); } }, 500); };
-  // Run plays the fake run on every press while the card is untouched (the result blanks, the bar fills, the result comes back);
-  // after an edit to the prompt or a dropped picture it says the app is needed. The ring is only an invitation: the button takes
-  // presses whenever the screen is open, not only while the ring shows (it used to take one press, then the result screenshot took the rest).
-  const run = () => { if (!opened || busy || !card || phase === 'running' || phase === 'need') return; halo.classList.remove('on'); rh.classList.remove('on');
-    gp.classList.remove('glow'); lit.classList.remove('blink'); gh.classList.remove('on'); setVeil(true);
-    if (dirty) { phase = 'need'; need.classList.add('on'); return; }
-    phase = 'running';
-    veil.classList.add('busy'); bar.style.transition = 'none'; bar.style.width = '0%'; plab.textContent = "Running on this computer"; void bar.offsetWidth;
-    bar.style.transition = 'width 2.1s cubic-bezier(.55,0,.25,1)'; bar.style.width = '100%';
-    T(() => { plab.textContent = "Done"; }, 2100);
-    T(() => { veil.classList.remove('busy'); setVeil(false); }, 2400);
-    T(() => { phase = 'pick'; gp.classList.add('glow'); lit.classList.add('blink'); gh.classList.add('on'); }, 3300); };
-  const pick = k => { if (busy || !opened || k === card || phase === 'running') return; clearT();
-    gp.classList.remove('glow'); lit.classList.remove('blink'); gh.classList.remove('on'); halo.classList.remove('on'); rh.classList.remove('on');
-    card = k; setLit(); setVeil(true, true); setPrompt();
-    b2.src = UI[k].src; b2.classList.add('on'); T(() => { b1.src = UI[k].src; b2.classList.remove('on'); }, 600);
-    T(invite, 700); };
-  const show = pair => { if (opened || busy) return; const key = pair.dataset.ui; if (!UI[key]) return;
-    opened = pair; card = key; const u = UI[key]; b1.src = u.src; const [L, Tp, k] = place(); setLit(); setVeil(false, true); setPrompt(); ped.classList.remove('on'); T(() => ped.classList.add('on'), still ? 0 : 1500);
-    lit.classList.remove('on', 'blink'); gp.classList.remove('glow');
-    ov.classList.remove('closing'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false');
-    u.fly.forEach(([q, [x, y, w, h], how], i) => { const el = pair.querySelector(q); if (!el) return;
-      const r = el.getBoundingClientRect(), ew = el.offsetWidth, eh = el.offsetHeight, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const rot = parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0;
-      el.style.visibility = 'hidden'; hidden.push(el); if (still) return;
-      const c = el.cloneNode(true); c.classList.add('uifly'); c.classList.remove('sr', 'up', 'in'); c.querySelectorAll('.opens-badge, .sound').forEach(n => n.remove());
-      Object.assign(c.style, { left: cx - ew / 2 + 'px', top: cy - eh / 2 + 'px', width: ew + 'px', height: eh + 'px', visibility: 'visible', filter: 'none', opacity: 1, transition: 'none' });
-      ov.appendChild(c);
-      const tx = L + x * k, ty = Tp + y * k, tw = w * k, th = h * k, sc = Math.min(tw / ew, th / eh);
-      const ux = how === 'top' ? tx + ew * sc / 2 : tx + tw / 2, uy = how === 'top' ? ty + eh * sc / 2 : ty + th / 2;
-      const end = `translate(${ux - cx}px, ${uy - cy}px) scale(${sc}) rotate(0deg)`;
-      flights.push([c, c.animate([{ transform: `rotate(${rot}deg)`, opacity: 1 }, { transform: end, opacity: 1, offset: .72 }, { transform: end, opacity: 0 }],
-                                 { duration: 1500, delay: i * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' })]); flights[flights.length - 1][1].persist(); });   // kept, so closing can play it backwards
-    T(() => lit.classList.add('on'), still ? 0 : 1400); T(invite, still ? 300 : 1700); };
-  const reset = () => { ov.classList.remove('on', 'closing'); ov.setAttribute('aria-hidden', 'true'); flights.forEach(([c]) => c.remove()); flights = [];
-    hidden.splice(0).forEach(n => n.style.visibility = ''); [halo, rh, gh].forEach(n => n.classList.remove('on')); gp.classList.remove('glow');
-    lit.classList.remove('on', 'blink'); veil.classList.remove('on', 'busy'); ped.classList.remove('on'); need.classList.remove('on'); dimg.classList.remove('on'); opened = null; card = null; phase = ''; busy = false; };
-  // closing: the opening played backwards when the card on screen is the one that was clicked; otherwise a plain fade
-  const hide = () => { if (!opened || busy) return; busy = true; clearT(); [halo, rh, gh, ped, need, dimg].forEach(n => n.classList.remove('on')); gp.classList.remove('glow');
-    lit.classList.remove('on', 'blink'); setVeil(false, true);
-    if (still || !flights.length || card !== opened.dataset.ui) { ov.classList.add('closing'); setTimeout(reset, 900); return; }
-    setTimeout(() => { ov.classList.add('closing'); flights.forEach(([, a]) => { a.playbackRate = 1.25; a.reverse(); });
-      Promise.all(flights.map(([, a]) => a.finished)).then(reset, reset); setTimeout(() => busy && reset(), 2600); }, 250); };
-  halo.addEventListener('click', e => { e.stopPropagation(); run(); });
-  tiles.addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) { e.stopPropagation(); pick(t.dataset.k); } });
-  fr.querySelector('.uix').addEventListener('click', e => { e.stopPropagation(); hide(); });
-  // Esc works like the x, from anywhere, the prompt included; with the 'runs on your computer' dialog open it closes the dialog first.
-  addEventListener('keydown', e => { if (e.key !== 'Escape' || !opened) return;
-    if (need.classList.contains('on')) { need.querySelector('.keep').click(); return; }
-    if (document.activeElement === ped) ped.blur(); hide(); });
-  addEventListener('resize', () => { if (opened && !busy) place(); });
-  for (const pair of document.querySelectorAll('.pair[data-ui]')) {
-    const c = pair.querySelector('.pcard'), go = e => { e.preventDefault(); show(pair); };
-    c.classList.add('opens'); c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', "Try this in Anymatix");
-    const b = document.createElement('span'); b.className = 'opens-badge'; b.innerHTML = '<i></i>' + "Click to try it"; c.appendChild(b);
-    for (const f of pair.querySelectorAll('figure.pic')) { f.classList.add('opens'); f.addEventListener('click', go); }
-    c.addEventListener('click', go); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); }); }
-  // the sound of the singing example, on demand
-  for (const b of document.querySelectorAll('.sound')) b.addEventListener('click', e => { e.stopPropagation(); const v = b.parentElement.querySelector('video');
-    v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } b.classList.toggle('on', !v.muted); b.textContent = v.muted ? "Sound on" : "Sound off"; });
-  // phones have no hover: what hover does (the picture lifts and straightens) happens as it crosses the middle of the screen
-  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('up', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
-    document.querySelectorAll('.pair .pic, .pair .pcard, .band.three .col').forEach(n => io.observe(n)); }
-})();
-</script>
 <script>
 (() => {
   const box = document.querySelector('.filmbox'), v = box.querySelector('video'), b = box.querySelector('.bigplay');
@@ -852,15 +642,291 @@ a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2
 })();
 </script>
 <script>
+// The first screen: a prompt waits, the button makes its picture, the credits stay at zero. Then the videos, played inside their own card.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }),
-                                      { rootMargin: '0px 0px -12% 0px' });
-  for (const band of document.querySelectorAll('.band, .foot, .foot2')) {
-    if (band.getBoundingClientRect().top < innerHeight) continue;
-    const parts = band.matches('.band') ? band.querySelectorAll(':scope > h2, :scope > .sub, :scope > p, .pair > *, .band.three > .col, :scope > .specs, :scope > .dl, :scope > .screen') : [band];
-    [...parts].forEach((n, i) => { n.classList.add('sr'); n.style.setProperty('--d', (i * 0.12) + 's'); io.observe(n); }); }
-})();
+const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)]
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`
+const PLAY = 'M8 5v14l11-7z', PAU = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'
+
+// [still, prompt, seconds of the clip]: the clips are cut from the keyframes video of the same person
+// the first tries are videos (confetti, balloon, dove): the owner, 2026-12-24
+const P = [['fermo', "A girl in a green dress"], ['salto', "Confetti, and she celebrates", 1.5], ['palloncino', "A red balloon", 1.3], ['colomba', "A dove on her hand", 1.4], ['ab1', "A red miniskirt and a shirt"], ['fuoco', "Fire in her hands", 1], ['blu', "The blue dress"], ['saluta', "She waves hello", 1.45], ['ab4', "An elegant black suit"], ['rosso', "The dress turns red", 2.05], ['giallo', "The yellow dress"], ['ab2', "Jeans and a white shirt"], ['ab3', "A summer dress with flowers"]]
+const H = '/home/tries/', F = P.map(([s, t, d]) => {
+  const e = document.createElement(d ? 'video' : 'img')
+  if (d) { e.muted = true; e.playsInline = true; e.preload = 'none'; e.poster = `${H}${s}.webp`; e.src = `${H}${s}.mp4`; e.setAttribute('aria-label', t) }
+  else { e.alt = t; e.src = `${H}${s}.webp` }
+  $('.foto').append(e)
+  return e
+})
+const txt = $('.conta span'), R = $('.ri')
+let n = 0, seen = 0, typing, out = false, left = 1.6
+const stopped = () => out || document.hidden
+function reveal(k) {
+  F.forEach((f, i) => { f.classList.toggle('gi', i == seen); f.classList.remove('on') })
+  if (P[seen][2] && seen != k) F[seen].pause()
+  seen = k
+  F[k].classList.add('on')
+  // the edges fade to nothing: the picture before must not show through them
+  setTimeout(() => { if (seen == k) F.forEach(f => f.classList.remove('gi')) }, 300)
+  if (P[k][2]) { F[k].currentTime = 0; F[k].play().catch(() => {}) }
+}
+function write(t, then) {
+  clearInterval(typing)
+  if (calm) { txt.textContent = t; return then() }
+  let l = 0
+  const step = Math.max(1, Math.round(t.length / 13))
+  typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); then() } }, 24)
+}
+const mine = $('.tu'), bar = $('.barra'), won = $('.esito b'), more = $('.esito span')
+let busy = false
+const vb = document.documentElement.classList.contains('vb'), go1 = $('.tub'), ask = $('b', go1)
+if (vb) more.textContent = "Press Try me: she changes in a second."
+// what has been made stays beside the player: every press fills one more place
+const kept = $$('.fatte i')
+function keep(at, k) {
+  const places = kept.filter(x => x.offsetParent), m = document.createElement('img')
+  if (!places.length) return
+  m.src = `${H}${P[k][0]}.webp`; m.alt = ''
+  places[at % places.length].replaceChildren(m)
+}
+keep(0, 0)
+// version B keeps no places beside her: two arrows go back and forth among what has been made, and after the last one the right arrow makes another
+const ind = $('.nav.ind'), ava = $('.nav.ava')
+let at = 0
+function arrows() { if (!vb || !n) return; ind.hidden = ava.hidden = false; ind.disabled = busy || at <= Math.max(0, n - P.length + 1); ava.disabled = busy }
+function go(d) {
+  if (busy) return
+  look()
+  at += d
+  clearInterval(typing)
+  left = Infinity
+  txt.textContent = P[at % P.length][1]
+  R.classList.remove('via')
+  reveal(at % P.length)
+  arrows()
+}
+ind.onclick = () => go(-1); ava.onclick = () => at >= n ? again() : go(1)
+// on a phone the press brings the whole of her on the screen
+const look = () => { const w = $('.win'); if (vb && innerWidth <= 800 && w.getBoundingClientRect().bottom > innerHeight + 4) w.scrollIntoView({ block: 'end', behavior: calm ? 'instant' : 'smooth' }) }
+// pressed: the bar runs, then the picture is there and the credits are still zero
+function again() {
+  if (busy) return
+  busy = true
+  look()
+  n++
+  arrows()
+  const k = n % P.length
+  clearInterval(typing)
+  vb ? write(P[k][1], () => {}) : txt.textContent = P[k][1]
+  go1.classList.add('via')
+  left = Infinity
+  R.classList.remove('ora'); R.classList.add('via')
+  if (P[k][2]) F[k].preload = 'auto'
+  bar.hidden = false
+  $('.conto').hidden = true
+  won.hidden = true
+  more.textContent = "Making it…"
+  const done = () => {
+    bar.hidden = true
+    reveal(k)
+    keep(n, k)
+    left = P[k][2] ? P[k][2] + .5 : 1.2
+    won.hidden = false
+    more.textContent = "You still have: infinite generations"
+    won.parentElement.classList.remove('batte'); void won.offsetWidth; won.parentElement.classList.add('batte')
+    $('.conto').hidden = false
+    ask.textContent = "Another one"
+    if (vb) $('.win').classList.add('fatto')
+    else if (n == 2) mine.hidden = false   // the hand is warm: now the offer
+    busy = false
+    go1.classList.remove('via')
+    at = n
+    arrows()
+  }
+  calm ? done() : setTimeout(done, 1300)
+}
+// Nothing runs by itself: after a while the next prompt is written and waits, and only the button makes the picture.
+setInterval(() => {
+  if (vb || stopped() || (left -= .1) > 0) return   // version B writes the prompt only when the button is pressed
+  left = Infinity
+  R.classList.remove('via')
+  write(P[(n + 1) % P.length][1], () => { if (!busy) R.classList.add('ora') })
+}, 100)
+function state() {
+  const s = stopped()
+  if (P[seen][2]) s ? F[seen].pause() : F[seen].ended || F[seen].play().catch(() => {})
+}
+txt.textContent = vb ? '' : P[0][1]
+reveal(0)
+R.onclick = go1.onclick = again
+document.addEventListener('visibilitychange', state)
+new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
+// the download button that stays at hand: not over the first screen, the last one or the legal line, which have their own say
+const own = new Set([$('.su')]), hand = $('.sempre'), here = new IntersectionObserver(e => { e.forEach(x => own[x.isIntersecting ? 'add' : 'delete'](x.target)); hand.classList.toggle('su-b', !own.size) }, { threshold: .3 })
+;['.su', '.av', '.foot2'].forEach(x => here.observe($(x)))
+// which invitation works: the name of the button, nothing about the person
+document.addEventListener('click', e => { const a = e.target.closest('a[data-from]'); if (a && window.umami && umami.track) try { umami.track('home_cta', { from: a.dataset.from, ab: vb ? 'b' : 'a' }) } catch {} })
+addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
+
+// On a phone the app cannot be installed: the download buttons say so, and /download offers to send the link to a computer.
+if (/Android|iPhone|iPod|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+  $$('a.scarica').forEach(a => { a.textContent = "Get it on your computer" })
+
+// ---- the videos. Without this script the cards are plain links to the video pages.
+const ON = 'M4 9v6h4l5 4V5L8 9zM15.5 8.5a5 5 0 0 1 0 7l1.4 1.4a7 7 0 0 0 0-9.8z'
+const OFF = 'M4 9v6h4l5 4V5L8 9zM15 10.4l1.4-1.4 2 2 2-2 1.4 1.4-2 2 2 2-1.4 1.4-2-2-2 2-1.4-1.4 2-2z'
+const FS = 'M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z'
+const NOFS = 'M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z'
+const X = 'M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z'
+const V = $$('.bx')
+let q = null, turned = false
+const turn = matchMedia('(orientation:landscape) and (pointer:coarse)')
+function full(yes) {
+  if (!q) return
+  q.p.classList.toggle('fs', yes)
+  document.documentElement.classList.toggle('ferma', yes || !!q.w)
+  q.f.innerHTML = ic(yes ? NOFS : FS)
+  q.f.setAttribute('aria-label', yes ? "Exit full screen" : "Full screen")
+}
+function close() {
+  if (!q) return
+  if (document.fullscreenElement) document.exitFullscreen()
+  full(false)
+  q.v.pause()
+  if (q.w) q.w.end()
+  ;(q.w || q.p).replaceWith()
+  document.documentElement.classList.remove('ferma')
+  q.b.classList.remove('on')
+  q = null
+}
+const leave = () => q && q.w && (history.state || {}).video ? history.back() : close()
+addEventListener('popstate', close)
+// On a phone the videos are one column to scroll with the finger: the one in the middle plays, the next is already loading.
+// Three <video>, loaded inside the tap, serve them all: so iPhones let the following ones start with their sound too.
+let quiet = false
+function feed(i) {
+  const n = V.length, w = document.createElement('div'), pool = [0, 1, 2].map(() => { const v = document.createElement('video'); v.playsInline = true; v.load(); return v })
+  w.className = 'velo'
+  w.innerHTML = V.concat(V, V).map((b, k) => `<div class="tl"><div class="pp vic"></div></div>`).join('')
+  document.body.append(w)
+  const T = [...w.children], cover = k => $('img', V[k % n]).getAttribute('src')
+  const plain = k => { const p = document.createElement('div'); p.className = 'pp vic'; p.style.background = `#000 url("${cover(k)}") center/cover`; T[k].replaceChildren(p) }
+  const go = (k, soft) => T[k] && w.scrollTo({ top: T[k].offsetTop + (T[k].offsetHeight - w.clientHeight) / 2, behavior: soft && !calm ? 'smooth' : 'instant' })
+  const held = {}
+  let at = -1
+  function arrive(k) {
+    if (k == at) return
+    const fs = q && q.p.classList.contains('fs')
+    if (q) { if (document.fullscreenElement) document.exitFullscreen(); full(false); q.v.pause(); q.p.classList.add('vic') }
+    at = k
+    for (const j in held) if (Math.abs(j - k) > 1) { plain(j); delete held[j] }
+    for (const j of [k, k + 1, k - 1]) if (T[j] && !held[j]) {
+      held[j] = player(j % n, pool[j % 3], () => go(j + 1, true))
+      held[j].classList.add('vic')
+      T[j].replaceChildren(held[j])
+      pool[j % 3].preload = 'auto'
+    }
+    const p = held[k], v = pool[k % 3]
+    p.classList.remove('vic', 'finito')
+    q = { p, b: V[k % n], v, w, f: $('.sf', p), go: () => go(at) }
+    full(fs || turn.matches)
+    v.muted = quiet
+    p.sound()
+    if (v.currentTime) v.currentTime = 0
+    v.play().catch(e => { if (e.name == 'NotAllowedError' && q && q.v == v) { v.muted = true; p.sound(); v.play().catch(() => {}) } })
+  }
+  T.forEach((t, k) => { t.go = () => go(k, true); plain(k) })
+  go(n + i)
+  arrive(n + i)
+  const see = new IntersectionObserver(e => { if (w.isConnected) e.forEach(x => x.isIntersecting && arrive(T.indexOf(x.target))) }, { root: w, threshold: .6 })
+  T.forEach(t => see.observe(t))
+  w.end = () => { see.disconnect(); pool.forEach(v => { v.pause(); v.removeAttribute('src'); v.load() }) }
+}
+let wide = innerWidth
+addEventListener('resize', () => { if (wide != innerWidth) { wide = innerWidth; if (q && q.go) q.go() } })
+// the player of a video, with its bar and what comes at the end
+function player(i, v, next) {
+  const a = $('a', V[i]), im = $('img', a), title = im.alt, poster = im.getAttribute('src'), p = document.createElement('div')
+  p.className = 'pp'
+  p.innerHTML = `<div class="co"><button class="pg" aria-label="${"Pause"}">${ic(PAU)}</button><input type="range" min="0" max="1000" value="0" aria-label="${"Position in the video"}"><button class="au" aria-label="${"Sound off"}">${ic(ON)}</button><button class="sf"></button><button class="xx" aria-label="${"Close"}">${ic(X)}</button></div>
+<div class="fi"><b></b><a class="b fa" data-from="video">${"Download Anymatix"}</a><button class="nx2">${"Next video"}</button><button class="an">${"Watch again"}</button><p>${"Share this video"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"Copy the link"}</button></div></div>`
+  p.prepend(v)
+  $('.fi b', p).textContent = title
+  $('.fa', p).href = mine.href
+  const r = $('input', p), g = $('.pg', p), s = $('.au', p), live = () => q && q.p == p
+  v.poster = poster; v.src = poster.replace(/webp$/, 'mp4'); v.setAttribute('aria-label', title)
+  v.onclick = g.onclick = () => !live() ? p.parentElement.go && p.parentElement.go() : v.paused ? v.play().catch(() => {}) : v.pause()
+  v.onplay = () => { p.classList.remove('finito', 'fermo'); g.innerHTML = ic(PAU); g.setAttribute('aria-label', "Pause") }
+  v.onpause = () => { p.classList.add('fermo'); g.innerHTML = ic(PLAY); g.setAttribute('aria-label', "Play") }
+  v.ontimeupdate = () => { if (v.duration) { r.value = 1000 * v.currentTime / v.duration; r.style.setProperty('--p', r.value / 10 + '%') } }
+  r.oninput = () => { v.currentTime = r.value / 1000 * v.duration }
+  p.sound = () => { s.innerHTML = ic(v.muted ? OFF : ON); s.setAttribute('aria-label', v.muted ? "Sound on" : "Sound off") }
+  s.onclick = () => { quiet = v.muted = !v.muted; p.sound() }
+  v.onended = () => p.classList.add('finito')
+  // it says at once that it was pressed: the play sign grows and goes, and a ring turns as long as the film is not moving yet
+  const go1 = document.createElement('i'); go1.className = 'via1'; go1.setAttribute('aria-hidden', 'true'); p.append(go1)
+  p.classList.add('attende')
+  v.addEventListener('timeupdate', () => { if (v.currentTime > .05) p.classList.remove('attende') })
+  v.addEventListener('waiting', () => p.classList.add('attende'))
+  $('.xx', p).onclick = leave
+  $('.an', p).onclick = () => { v.currentTime = 0; v.play() }
+  $('.nx2', p).onclick = next
+  $('.sf', p).onclick = () => {
+    const yes = !p.classList.contains('fs')
+    turned = false
+    full(yes)
+    if (yes && p.requestFullscreen) p.requestFullscreen().catch(() => {})
+    else if (document.fullscreenElement) document.exitFullscreen()
+  }
+  const u = new URL(a.getAttribute('href'), 'https://www.anymatix.com').href, e = encodeURIComponent, U = k => e(u + '?utm_source=' + k + '&utm_medium=share'), T = e(title + ' · Anymatix')
+  const S = { WhatsApp: () => 'https://wa.me/?text=' + T + '%20' + U('whatsapp'), Facebook: () => 'https://www.facebook.com/sharer/sharer.php?u=' + U('facebook'), X: () => 'https://twitter.com/intent/tweet?text=' + T + '&url=' + U('x'), Telegram: () => 'https://t.me/share/url?url=' + U('telegram') + '&text=' + T, LinkedIn: () => 'https://www.linkedin.com/sharing/share-offsite/?url=' + U('linkedin'), Reddit: () => 'https://www.reddit.com/submit?url=' + U('reddit') + '&title=' + T }
+  $$('.sh', p).forEach(x => { x.onclick = () => window.open(S[x.textContent](), '_blank', 'noopener') })
+  $('.lk', p).onclick = x => navigator.clipboard.writeText(u).then(() => { x.target.textContent = "Link copied" }, () => prompt("Copy the link", u))
+  return p
+}
+let from0
+function open(i) {
+  i = (i + V.length) % V.length
+  const was = q && q.p.classList.contains('fs'), b = V[i]
+  if (!q) from0 = document.activeElement
+  const was0 = !!q
+  close()
+  if (innerWidth <= 800 || innerHeight <= 500) {
+    const from = b.getBoundingClientRect(), p = (feed(i), q.p), to = p.getBoundingClientRect()
+    if (!calm && !p.classList.contains('fs')) p.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' })
+    if (!(history.state || {}).video) history.pushState({ video: 1 }, '')   // the phone's back button closes the video
+    return
+  }
+  const v = document.createElement('video'), w = document.createElement('div')
+  v.playsInline = true
+  // on a computer the video has its own place, in the middle, and the page behind goes dark (the owner, 2026-12-24)
+  const p = player(i, v, () => open(i + 1))
+  const freccia = (c, n, d, k) => { const x = document.createElement('button'); x.className = 'fr ' + c; x.setAttribute('aria-label', n); x.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`; x.onclick = () => open(i + k); return x }
+  w.className = was0 ? 'luce ferma0' : 'luce'
+  w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', $('img', b).alt)
+  w.append(freccia('fi1', "Previous", 'M15 5l-7 7 7 7', -1), p, freccia('fa1', "Next", 'M9 5l7 7-7 7', 1))
+  document.body.append(w)
+  w.end = () => { if (from0 && from0.isConnected) from0.focus({ preventScroll: true }) }
+  q = { p, b, v, w, f: $('.sf', p) }
+  full(!!was || turn.matches)
+  w.tabIndex = -1; w.focus({ preventScroll: true })
+  v.play().catch(() => {})
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('.bx>a'), r = e.target.closest('.riga:not(.tutti), .vedi')
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(V.indexOf(a.parentElement)) }
+  else if (r && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(V.findIndex(b => $('a', b).getAttribute('href') == r.getAttribute('href'))) }
+  else if (q && e.isTrusted && e.target.isConnected && !e.target.closest('.pp, .fr')) leave()
+})
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full(false) })
+addEventListener('keydown', e => { if (q && /^Arrow(Left|Right)$/.test(e.key) && $('.luce') && e.target.type != 'range') $(e.key == 'ArrowLeft' ? '.fi1' : '.fa1').click(); if (e.key == 'Escape' && q) q.p.classList.contains('fs') ? full(false) : leave() })
+turn.addEventListener('change', () => {
+  if (!q) return
+  if (turn.matches && !q.p.classList.contains('fs')) { turned = true; full(true) }
+  else if (!turn.matches && turned) { turned = false; full(false) }
+})
+})()
 </script>
 </body>
 </html>

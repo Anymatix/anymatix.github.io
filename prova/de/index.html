@@ -475,6 +475,9 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 .velo .finito .xx{position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top));right:12px;width:48px!important;height:48px!important;border-radius:50%;background:#0f1114b3!important;display:grid;place-items:center}
 .velo .pp.finito:not(.vic) .co{display:flex!important;visibility:hidden;opacity:1;z-index:7;background:none;pointer-events:none}.velo .pp.finito:not(.vic) .xx{visibility:visible;pointer-events:auto}
 .cont h2{margin-bottom:14px}.sotto{margin:0 0 clamp(26px,2.8vw,40px);max-width:34em;font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:#c9ced4}
+/* phones: Features and Blog on top; the download is right under the title (the owner, 2026-12-24) */
+@media(max-width:800px){.topbar .no{display:inline;padding:10px 0;font-size:16px}.topbar>.b{display:none}.topbar .brand{margin-inline-end:auto}.topbar .langsw{margin-inline-start:0}}
+@media(max-width:374px){.topbar{gap:12px}.topbar .no{font-size:14px}.topbar .brand{font-size:17px;gap:7px}}@media(max-width:340px){.topbar .brand{font-size:0}}
 </style>
 </head>
 <body>
@@ -482,21 +485,12 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
   <a class="brand" href="/prova/de/" translate="no"><img class="mk" src="/prova/mark/anymatix-round.png" alt="" width="30" height="30">Anymatix</a><a class="no" href="/prova/de/features">Funktionen</a><a class="no" href="/prova/de/blog">Blog</a><details class="langsw" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Deutsch</span></summary><div class="langmenu"><a href="/prova/de/#lang" lang="en" hreflang="en">English</a><a href="/prova/de/#lang" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="/prova/fr/#lang" lang="fr" hreflang="fr">Français</a><a href="/prova/es/#lang" lang="es" hreflang="es">Español</a><a href="/prova/it/#lang" lang="it" hreflang="it">Italiano</a><a href="/prova/ja/#lang" lang="ja" hreflang="ja">日本語</a><a href="/prova/ko/#lang" lang="ko" hreflang="ko">한국어</a></div></details><a class="b" href="/prova/de/download" data-from="top">Download</a>
 </header>
 <a class="b sempre scarica" href="/prova/de/download" data-from="bar">Anymatix kostenlos laden</a>
-<script>try{const q=new URLSearchParams(location.search).get('ab');if(/^[ab]$/.test(q))sessionStorage.ab=q;if(sessionStorage.ab=='b')document.documentElement.classList.add('vb')}catch{}</script>
+<script>document.documentElement.classList.add('vb')</script><noscript><style>html:not(.vb) .di.sb{display:block!important}</style></noscript>
 <main class="su">
   <div class="di sb">
     <p class="sba">Vertu dich, so oft du willst.</p>
     <h1>Anymatix ist die App, die Fotos, Videos und Musik mit lokaler KI macht, auf deinem Computer. Ohne Cloud, ohne Credits.</h1>
     <p class="so">Eine Desktop-App für Windows, Mac und Linux. Sie ist kostenlos.</p>
-    <a class="b scarica" href="/prova/de/download" data-from="hero">Anymatix kostenlos laden</a>
-  </div>
-  <div class="di sa">
-    <p class="dom">Was ist das?</p>
-    <h1>Eine App, die aus deinen Worten Fotos, Videos und Songs macht.</h1>
-    <p class="so">Sie heißt Anymatix. Du lädst sie herunter und sie arbeitet auf deinem Computer, mit Windows, Mac oder Linux.</p>
-    <p class="dom">Was kostet das?</p>
-    <p class="cos">Nichts! Kostenlos.</p>
-    <p class="so">Du zahlst nicht pro Versuch: Probier, so oft du willst.</p>
     <a class="b scarica" href="/prova/de/download" data-from="hero">Anymatix kostenlos laden</a>
   </div>
   <div class="win">
