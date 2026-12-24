@@ -445,6 +445,35 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 .qu h3{margin:18px 0 6px;font-size:clamp(23px,2vw,27px);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}.qu p{margin:0;max-width:33em;font-size:clamp(17px,1.35vw,18px);line-height:1.42;color:#c9ced4}
 .vedi{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 16px;border-radius:99px;background:#2a3038;color:#fff!important;font-size:15px;font-weight:600;line-height:1;text-decoration:none;transition:background .15s}.vedi::before{content:"";width:9px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.vedi:hover{background:var(--rosso)}
 @media(max-width:700px){.qu{grid-template-columns:1fr}}
+/* the owner, 2026-12-24: the big red button makes the picture, the prompt is above her and is written only on the press,
+   the download belongs with "Mess up all you want"; no more three bands under her */
+.vb .win{position:relative;overflow:clip;--go:clamp(56px,7.4svh,72px)}
+.vb .conta{order:-1;padding:16px 16px 0;border:0;background:none;text-align:center;font-size:clamp(17px,1.35vw,21px);font-weight:600;box-sizing:content-box;flex:none;height:1.4em;line-height:1.4;letter-spacing:-.02em;text-overflow:ellipsis}.vb .conta i{display:none}.vb .conta span:empty::after{content:none}
+.vb .pal{padding:12px 14px}.vb .com{flex:none;padding:0 14px 14px}
+.vb .tub{display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;height:var(--go);min-height:0;padding:0 14px;border:0;border-radius:99px;background:var(--rosso);color:#fff;font:inherit;font-size:clamp(20px,1.6vw,25px);font-weight:700;letter-spacing:-.025em;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .12s}
+.vb .tub:hover{background:#b81834}.vb .tub:active{transform:scale(.97)}.vb .tub svg{width:1.35em;height:1.35em;flex:none}.vb .tub b{font-weight:700}.vb .tub.via{background:#7d1a2b}
+.vb .fatto .tub{animation:none}.vb .tub:not(.via) svg{animation:tocca 1.7s ease-in-out infinite}
+.vb .conto:not([hidden]){position:absolute;z-index:4;left:50%;bottom:calc(var(--go) + 42px);width:clamp(196px,24svh,236px);margin-left:calc(clamp(196px,24svh,236px)/-2);pointer-events:none;font-size:clamp(13px,1.75svh,16px)}
+.vb .nav:not([hidden]){top:calc(50% - 20px)}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
+.vb .su{height:auto;max-height:none;min-height:0;padding:84px 18px 28px}
+.sb{display:block!important;margin:0}.sb .sba{margin:0 0 16px;font-size:calc(min(14.6vw,84px)*var(--h1))}
+.vb .sb h1{font-size:clamp(17px,5vw,28px);line-height:1.24;margin:0}.vb .di.sb>.so{display:block;margin:10px 0 0;font-size:clamp(15px,4vw,19px);line-height:1.35;max-width:none}
+.vb .su .sb>.b{display:block;box-sizing:border-box;width:100%;max-width:none;margin-top:20px;padding:19px 16px;font-size:18px;white-space:normal}
+.vb .win{flex:none;margin-top:28px;--go:60px}.vb .conta{padding-top:14px;font-size:17px}
+.vb .pal{display:block;flex:none;container-type:normal;padding:12px 12px 0}.vb .vid{width:100%;height:auto;aspect-ratio:4/5}.vb .foto>*{object-position:50% 0}.vb .barra{top:30%}
+.vb .com{position:sticky;z-index:5;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#0f1114}
+.vb .tub{flex:1;width:auto;min-width:0;font-size:21px}.vb .nav:not([hidden]){position:static;flex:none;width:56px;height:56px;margin:0}.vb .nav.ind{order:-1}
+.vb .conto:not([hidden]){bottom:calc(100% + 12px);width:210px;margin-left:-105px;font-size:14px}
+}
+@media(max-height:500px) and (orientation:landscape){.vb .win{--go:44px;min-height:270px}.vb .su{height:auto;min-height:100svh}.vb .conta{padding-top:8px;font-size:14px}.vb .pal{padding:6px 10px}.vb .com{padding:0 10px 8px}.vb .tub{font-size:17px}
+.vb .su .sb>.b{display:inline-block;margin-top:14px;padding:13px 18px;font-size:15px}.vb .conto:not([hidden]){width:170px;margin-left:-85px;bottom:60px;font-size:10px}}
+.vb .barra{top:46%}@media(max-width:800px){.vb .conto:not([hidden]){font-size:13px}}
+/* on a phone one tap and the video fills the screen; the finger goes to the next one (the owner, 2026-12-24) */
+.velo{background:#000}.tl{--w:100vw;height:100dvh;padding:0}.velo .pp{width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;background-color:#000}.velo .pp video{object-fit:contain}.velo .vic{opacity:1;background-size:contain!important;background-repeat:no-repeat!important}
+.velo .sf{display:none}.velo .co{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.velo .finito .xx{position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top));right:12px;width:48px!important;height:48px!important;border-radius:50%;background:#0f1114b3!important;display:grid;place-items:center}
+.velo .pp.finito:not(.vic) .co{display:flex!important;visibility:hidden;opacity:1;z-index:7;background:none;pointer-events:none}.velo .pp.finito:not(.vic) .xx{visibility:visible;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -470,10 +499,10 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
     <a class="b scarica" href="/prova/it/download" data-from="hero">Scarica Anymatix gratis</a>
   </div>
   <div class="win">
-    <div class="pal"><button class="nav ind" type="button" aria-label="Precedente" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="Crea" hidden><i></i></div><button class="ri" type="button" aria-label="Crea"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span><span class="conto" hidden><span><b>0</b><i>crediti usati</i></span><span><b>∞</b><i>crediti rimasti</i></span></span><span class="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>Provami</b></span></button></div><button class="nav ava" type="button" aria-label="Successiva" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="pal"><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="Crea" hidden><i></i></div><button class="ri" type="button" aria-label="Crea"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span></button></div><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <p class="conta" aria-hidden="true"><i>Tu scrivi:</i><span></span></p>
     <div class="az"><p class="esito" aria-live="polite"><b hidden>Zero crediti usati!</b><span>Premi play e guarda cosa crea.</span></p><a class="b tu" href="/prova/it/download" data-from="tries" hidden>Scarica Anymatix</a></div>
-    <a class="tub" href="/prova/it/download" data-from="tries">Scarica Anymatix</a>
+    <div class="com"><span class="conto" hidden><span><b>0</b><i>crediti usati</i></span><span><b>∞</b><i>crediti rimasti</i></span></span><button class="nav ind" type="button" aria-label="Precedente" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="tub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>Provami</b></button><button class="nav ava" type="button" aria-label="Successiva" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </main>
 <section class="gal" id="videos">
@@ -629,7 +658,7 @@ function write(t, then) {
 }
 const mine = $('.tu'), bar = $('.barra'), won = $('.esito b'), more = $('.esito span')
 let busy = false
-const vb = document.documentElement.classList.contains('vb'), ask = $('.prova b')
+const vb = document.documentElement.classList.contains('vb'), go1 = $('.tub'), ask = $('b', go1)
 if (vb) more.textContent = "Premi Provami: lei cambia in un secondo."
 // what has been made stays beside the player: every press fills one more place
 const kept = $$('.fatte i')
@@ -646,6 +675,7 @@ let at = 0
 function arrows() { if (!vb || !n) return; ind.hidden = ava.hidden = false; ind.disabled = busy || at <= Math.max(0, n - P.length + 1); ava.disabled = busy }
 function go(d) {
   if (busy) return
+  look()
   at += d
   clearInterval(typing)
   left = Infinity
@@ -655,15 +685,19 @@ function go(d) {
   arrows()
 }
 ind.onclick = () => go(-1); ava.onclick = () => at >= n ? again() : go(1)
+// on a phone the press brings the whole of her on the screen
+const look = () => { const w = $('.win'); if (vb && innerWidth <= 800 && w.getBoundingClientRect().bottom > innerHeight + 4) w.scrollIntoView({ block: 'end', behavior: calm ? 'instant' : 'smooth' }) }
 // pressed: the bar runs, then the picture is there and the credits are still zero
 function again() {
   if (busy) return
   busy = true
+  look()
   n++
   arrows()
   const k = n % P.length
   clearInterval(typing)
-  txt.textContent = P[k][1]
+  vb ? write(P[k][1], () => {}) : txt.textContent = P[k][1]
+  go1.classList.add('via')
   left = Infinity
   R.classList.remove('ora'); R.classList.add('via')
   if (P[k][2]) F[k].preload = 'auto'
@@ -684,6 +718,7 @@ function again() {
     if (vb) $('.win').classList.add('fatto')
     else if (n == 2) mine.hidden = false   // the hand is warm: now the offer
     busy = false
+    go1.classList.remove('via')
     at = n
     arrows()
   }
@@ -691,7 +726,7 @@ function again() {
 }
 // Nothing runs by itself: after a while the next prompt is written and waits, and only the button makes the picture.
 setInterval(() => {
-  if (stopped() || (left -= .1) > 0) return
+  if (vb || stopped() || (left -= .1) > 0) return   // version B writes the prompt only when the button is pressed
   left = Infinity
   R.classList.remove('via')
   write(P[(n + 1) % P.length][1], () => { if (!busy) R.classList.add('ora') })
@@ -700,9 +735,9 @@ function state() {
   const s = stopped()
   if (P[seen][2]) s ? F[seen].pause() : F[seen].ended || F[seen].play().catch(() => {})
 }
-txt.textContent = P[0][1]
+txt.textContent = vb ? '' : P[0][1]
 reveal(0)
-R.onclick = again
+R.onclick = go1.onclick = again
 document.addEventListener('visibilitychange', state)
 new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
 // the download button that stays at hand: not over the first screen, the last one or the legal line, which have their own say
