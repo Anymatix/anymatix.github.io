@@ -83,7 +83,7 @@ a.dl:hover{background:var(--rosso);}
 .turns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px auto 0}
 .turns button{font:600 15px/1 'Instrument Sans';color:var(--ink2);background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;transition:color .3s,background .3s}
 .turns button:hover{color:var(--ink)}
-.turns button[aria-pressed="true"]{color:var(--ink);background:#f5eee62e}
+.turns button[aria-pressed="true"]{color:var(--ink);background:#eef1f42e}
 .turns button:focus-visible{outline:2px solid #ece6dc;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.filmbox .turn,.filmbox .turn.on{transition:none}}
 .filmbox video{object-fit:cover}
@@ -100,7 +100,7 @@ a.dl:hover{background:var(--rosso);}
 /* The page above the old sections (owner, 2026-12-23): sand, flat, no shadows. Tokens shared with src/lib/site.css. */
 /* the colours of the mark: black, the neon red of the ring, the peach of the lights. The sand is only the studio she stands in. */
 /* one measure of air between the parts of the page */
-:root{--v:clamp(76px,9.5vw,160px);--sabbia:#1b1615;--chiaro:#070606;--ink:#f5eee6;--ink2:#f5eee6b8;--carta:#070606;--rosso:#ff2a1f;--pesca:#fff;--lei:#debb97;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
+:root{--v:clamp(76px,9.5vw,160px);--sabbia:#1b1e23;--chiaro:#15181c;--ink:#eef1f4;--ink2:#eef1f4b8;--carta:#15181c;--rosso:#d21d3d;--pesca:#fff;--lei:#debb97;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--carta);-webkit-font-smoothing:antialiased}
 h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
@@ -120,7 +120,7 @@ h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.045em;text-wrap:balanc
 
 /* first screen */
 .su{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden}
-.su,.topbar{--ink:#070606;--ink2:#070606c4;--carta:#fff;color:var(--ink)}.su{background:var(--lei)}
+.su,.topbar{--ink:#15181c;--ink2:#15181cc4;--carta:#fff;color:var(--ink)}.su{background:var(--lei)}
 .foto{position:absolute;right:0;top:0;bottom:0;width:46%;-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
 .foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 0;visibility:hidden}
 .foto>.gi{visibility:visible}.foto>.on{visibility:visible;z-index:1}.foto>.gi~.on,.foto>.on:has(~.gi){animation:sc .26s cubic-bezier(.3,0,.2,1)}
@@ -132,14 +132,14 @@ h1{font-size:calc(clamp(56px,min(10.2vw,18vh),180px)*var(--h1));line-height:.9}
 /* after two tries, the invitation: the button stops calling and the other one speaks */
 .tu{flex:1.15 1 0;min-width:0;display:grid;place-items:center;padding:0 16px;font-size:clamp(19px,2.7vh,25px);line-height:1.1;white-space:normal!important;text-wrap:balance;animation:tu .28s cubic-bezier(.2,.8,.2,1)}.tu[hidden]{display:none}@keyframes tu{from{opacity:0;transform:translateX(30px)}}
 .due .ri{font-size:clamp(26px,4.2vh,40px);animation:none}
-.sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);color:#fff!important;font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#e3180e}
+.sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);color:#fff!important;font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#b81834}
 body:has(.pp) .sempre{display:none}
 .ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.ri:hover{background:#e3180e}.ri:hover svg{transform:rotate(90deg)}
+.ri:hover{background:#b81834}.ri:hover svg{transform:rotate(90deg)}
 /* the prompt is there, it is waiting for you */
 .ri.ora{animation:ora 1.3s ease-in-out infinite}@keyframes ora{50%{transform:scale(1.035)}}.ri.ora:active{animation:none}
-.ri:active,.ri.giu{transform:scale(.92);background:#c4130a}.ri.giu svg{transform:rotate(180deg)}
+.ri:active,.ri.giu{transform:scale(.92);background:#a01429}.ri.giu svg{transform:rotate(180deg)}
 
 /* the prompt waits right above the button that makes it */
 .conta{font-size:clamp(24px,2.5vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:clamp(22px,6.5vh,72px) 0 clamp(12px,2vh,20px);white-space:nowrap}
@@ -172,7 +172,7 @@ body:has(.pp) .sempre{display:none}
 .altri p{font-size:clamp(22px,2.3vw,38px);font-weight:600;letter-spacing:-.035em;line-height:1.14;color:var(--pesca);margin-bottom:clamp(20px,2.2vw,34px);text-wrap:balance}
 .altri .b{display:inline-block;font-size:clamp(18px,1.5vw,23px);padding:20px 30px}
 .es{display:block;margin-top:.5em}.es a{display:block;width:fit-content;margin-top:.3em;color:var(--pesca)!important;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:2px}.es a:hover{color:#fff!important}
-.pl{position:absolute;left:50%;top:45.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffffff0;color:#070606;display:grid;place-items:center}
+.pl{position:absolute;left:50%;top:45.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffffff0;color:#15181c;display:grid;place-items:center}
 .pl::before{content:"";width:34%;aspect-ratio:.86;margin-left:9%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .g .pl{width:14%}
 .bx:hover .pl,a:focus-visible .pl{background:var(--rosso);color:#fff}.bx>a:focus-visible{outline:0}
@@ -220,8 +220,8 @@ body:has(.pp) .sempre{display:none}
 
 /* how do I get it */
 .sp+.sp{margin-top:12px}
-.av{padding:var(--v) var(--m);border-top:1px solid #f5eee62e;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(34px,5vw,90px);align-items:end}
-.av .b{background:var(--rosso);color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px;margin-top:clamp(28px,3.4vw,54px)}.av .b:hover{background:#e3180e}
+.av{padding:var(--v) var(--m);border-top:1px solid #eef1f42e;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(34px,5vw,90px);align-items:end}
+.av .b{background:var(--rosso);color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px;margin-top:clamp(28px,3.4vw,54px)}.av .b:hover{background:#b81834}
 .av small{display:block;margin-top:14px;font-size:16px}
 .av ol{list-style:none;margin:0;padding:0;counter-reset:a}
 .av li{counter-increment:a;position:relative;padding:16px 0 16px 44px;font-size:18px;border-top:2px solid var(--ink)}
@@ -231,19 +231,19 @@ body:has(.pp) .sempre{display:none}
 /* the sections of the page as it was */
 .gal h2:has(+.gu){margin-bottom:14px}.gu{color:var(--pesca);font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-bottom:clamp(26px,3.4vw,52px)}
 /* the offer: the zero of the first screen, three times */
-.zeri{background:var(--rosso);color:#070606;padding:var(--v) var(--m)}
+.zeri{background:var(--rosso);color:#15181c;padding:var(--v) var(--m)}
 .zeri h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance;font-size:clamp(44px,6.6vw,112px);line-height:.95}
 .zeri div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,70px);margin:clamp(30px,4vw,60px) 0 clamp(34px,4.4vw,66px)}
 .zeri p{font-size:clamp(18px,1.45vw,22px);line-height:1.35}
 .zeri b{display:block;font-size:clamp(120px,17vw,290px);line-height:.8;letter-spacing:-.06em}
 .zeri strong{display:block;font-size:clamp(28px,2.9vw,46px);letter-spacing:-.045em;line-height:1.1;margin:.4em 0 .25em}
-.zeri .b{background:#070606;color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px}.zeri .b:hover{background:#2a1210}
+.zeri .b{background:#15181c;color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px}.zeri .b:hover{background:#0e1013}
 :lang(ja) .zeri h2,:lang(ko) .zeri h2{font-size:clamp(36px,5.2vw,84px)}
 .tanto{padding-top:0}.tanto h2{margin-bottom:14px}.tanto p{font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;margin-bottom:clamp(24px,3vw,44px)}
 .tanto .filmbox{margin-top:0;width:100%}
 /* everything that is inside, said once */
-.indice{margin:var(--v) 0 0;border-bottom:1px solid #f5eee62e}
-.indice div{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:20px;padding:clamp(18px,2vw,30px) 0;border-top:1px solid #f5eee62e;align-items:baseline}
+.indice{margin:var(--v) 0 0;border-bottom:1px solid #eef1f42e}
+.indice div{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:20px;padding:clamp(18px,2vw,30px) 0;border-top:1px solid #eef1f42e;align-items:baseline}
 .indice dt{font-weight:700;font-size:clamp(24px,2.6vw,42px);letter-spacing:-.04em;line-height:1.05}
 .indice dd{margin:0;font-size:clamp(19px,1.75vw,27px);line-height:1.35;color:var(--ink2)}
 .el span:not(:last-child)::after{content:", "}
@@ -303,12 +303,12 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 
 /* 2026-12-24, Vincenzo on the first screen: "feeling: only fans", "vaporware". A girl cut out on a skin-coloured page reads as her page.
    So: black as the rest, and she is a result inside a window of the app; right below, the app's real window. */
-.su{background:#070606}.su,.topbar{--ink:#f5eee6;--ink2:#f5eee6c4;--carta:#070606}.topbar .b:hover,.su .b:hover{background:#fff}
+.su{background:#15181c}.su,.topbar{--ink:#eef1f4;--ink2:#eef1f4c4;--carta:#15181c}.topbar .b:hover,.su .b:hover{background:#fff}
 .su .foto{-webkit-mask:none;mask:none;overflow:hidden;border-radius:18px;background:var(--lei);right:var(--m);top:clamp(78px,11.5vh,126px);bottom:clamp(24px,5vh,52px);width:min(40%,(100svh - 150px)*.66)}
 .su .foto>*{-webkit-mask:none;mask:none}
-.su .foto::after{content:"Anymatix";position:absolute;z-index:2;left:0;right:0;top:0;height:34px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;background:#1c1c20;color:#f5eee6;font-size:13px;font-weight:600;letter-spacing:0}
-.cr{color:#070606;right:calc(var(--m) + 22px);bottom:calc(clamp(24px,5vh,52px) + 20px)}
-.app{margin:var(--v) 0 0}.app img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #f5eee62e}.app figcaption{margin-top:14px;font-size:clamp(17px,1.5vw,22px);color:var(--ink2)}
+.su .foto::after{content:"Anymatix";position:absolute;z-index:2;left:0;right:0;top:0;height:34px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;background:#1b1e23;color:#eef1f4;font-size:13px;font-weight:600;letter-spacing:0}
+.cr{color:#15181c;right:calc(var(--m) + 22px);bottom:calc(clamp(24px,5vh,52px) + 20px)}
+.app{margin:var(--v) 0 0}.app img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #eef1f42e}.app figcaption{margin-top:14px;font-size:clamp(17px,1.5vw,22px);color:var(--ink2)}
 @media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
 .su .foto{position:relative;inset:auto;width:auto;margin:8px 0 0;border-radius:16px}
 .su .foto::after{height:28px;font-size:12px}
@@ -318,6 +318,13 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .su .foto{top:58px;bottom:14px;right:18px;width:clamp(230px,34%,340px)}
 .cr{right:34px;bottom:26px}
 }
+/* 2026-12-24, Vincenzo: "la versione ancora online era già branded". The colours are the live home's: #15181c, #1b1e23, #eef1f4, crimson #d21d3d. */
+/* the whole jobs: four things made with it, each with its example (Vincenzo, 2026-12-24: "microdrama, ugc, speak another language, tutorial sono casi d'uso") */
+.casi{padding-top:0}.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,26px)}
+.cs{display:block;text-decoration:none}.cs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.cs b{display:block;margin:16px 0 6px;font-size:clamp(22px,2.1vw,34px);letter-spacing:-.04em;line-height:1.05}
+.cs span{display:block;font-size:clamp(16px,1.3vw,20px);line-height:1.35;color:var(--ink2)}.cs:hover b{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
+@media(max-width:800px){.cg{grid-template-columns:1fr 1fr;row-gap:30px}}
 </style>
 </head>
 <body>
@@ -367,6 +374,15 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
     <div class="altri"><p>옷 바꾸기, 배경 지우기, 캐릭터 만들기, 영상 받아쓰기 등.</p><a class="b" href="/prova/ko/blog#tutorials">모든 튜토리얼</a></div>
   </div>
 </section>
+<section class="gal casi">
+  <h2>Anymatix로 만든 것</h2>
+  <div class="cg">
+    <a class="cs" href="https://youtube.com/shorts/poWSUXZwnIU" target="_blank" rel="noopener"><img src="/prova/home/casi/microdrama.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>마이크로드라마</b><span>이탈리아 시리즈 La sposa sbagliata. 1화 보기.</span></a>
+    <a class="cs" href="https://youtu.be/z_kqTKXmoAw" target="_blank" rel="noopener"><img src="/prova/home/casi/ugc.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>UGC 영상</b><span>모든 영상에서 같은 얼굴의 Maya. 만드는 법 보기 (이탈리아어).</span></a>
+    <a class="cs" href="/prova/blog/dubbing-ltx-2-5-ko"><img src="/prova/home/casi/lingua.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>다른 언어로 말하기</b><span>영어에서 이탈리아어로, 본인 목소리 그대로 더빙한 영상. 방법 읽기.</span></a>
+    <a class="cs" href="/prova/blog/italian-voices-local-ai-ko"><img src="/prova/home/casi/tutorial.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>튜토리얼</b><span>AI로 만든 남자 Nicola가 차근차근 설명합니다. 보기.</span></a>
+  </div>
+</section>
 <section class="gal tanto">
   <h2>그 밖에도 많아요</h2>
   <p>1분 만에 보는 Anymatix 1.2</p>
@@ -377,7 +393,6 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
   <div class="turns"><button type="button" aria-pressed="true">영상</button><button type="button" aria-pressed="false">컬렉션</button><button type="button" aria-pressed="false">키프레임</button></div>
 
   <dl class="indice">
-    <div><dt>Claude와 함께</dt><dd>Claude를 연결하고 작업 전체를 맡기세요. 예시 두 가지:<span class="es"><a href="https://youtube.com/shorts/poWSUXZwnIU" target="_blank" rel="noopener">마이크로드라마: La sposa sbagliata 1화 (이탈리아어)</a><a href="https://youtu.be/z_kqTKXmoAw" target="_blank" rel="noopener">매번 같은 얼굴의 UGC 진행자: 튜토리얼 (이탈리아어)</a></span></dd></div>
     <div><dt>이미지</dt><dd>이미지 생성, 프롬프트 편집, 배경 제거, 사진 확장, 업스케일</dd></div>
     <div><dt>영상</dt><dd>키프레임, 사진을 영상으로, 립싱크, 모션 컨트롤, 업스케일</dd></div>
     <div><dt>오디오</dt><dd>음성 복제, 텍스트 음성 변환, 음악, 효과음, 받아쓰기</dd></div>
