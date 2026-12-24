@@ -356,6 +356,15 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 /* the app itself above each of the two answers: the keyframes card, and the screen where you choose your computer (free) or a rented card */
 .dopo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#0b0b0c;border-radius:14px;border:1px solid #eef1f42e;margin-bottom:clamp(18px,2vw,30px)}
 .dopo div:nth-child(2) img{object-fit:cover}
+/* 2026-12-24, Vincenzo: the videos overflowed a 27-inch screen, and they must not change place. Five equal tiles, each shorter than the
+   screen, and the words with the button under them. The two pictures of the app: each in its own shape, the same height. */
+.dopo img,.dopo div:nth-child(2) img{width:auto;max-width:100%;height:clamp(300px,46vh,520px);aspect-ratio:auto;object-fit:contain;background:none;border:0}
+@media(min-width:801px){
+.gr{grid-template-columns:repeat(5,1fr);max-width:calc((100vh - 170px)*2.8125 + 80px)}
+.bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}.g .du{font-size:13px}
+.altri{grid-column:1/-1;grid-row:auto;align-self:auto;padding:clamp(14px,1.6vw,28px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:40px}.altri p{margin:0;max-width:24em}.altri .b{flex:none}
+}
+@media(max-width:800px){.dopo img,.dopo div:nth-child(2) img{height:auto;max-height:62vh}}
 </style>
 </head>
 <body>
@@ -375,8 +384,8 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 </main>
 <section class="dopo">
     <dl>
-      <div><img src="/screens/app-1-2-keyframes.webp" alt="" width="1100" height="1048" loading="lazy" decoding="async"><dt>「これは何？」</dt><dd>AIで写真、動画、声、曲を作るアプリです。ほしいものを書くと、クラウドを使わず自分のパソコンで作ります。</dd></div>
-      <div><img src="/screens/app-machines-1440.webp" alt="" width="1440" height="818" loading="lazy" decoding="async"><dt>「いくらかかる？」</dt><dd>0円！無料です。パソコンの性能が足りないときは、グラフィックカードを分単位で借りられます。</dd></div>
+      <div><img src="/prova/home/casi/app-keyframes.webp" alt="" width="688" height="955" loading="lazy" decoding="async"><dt>「これは何？」</dt><dd>AIで写真、動画、声、曲を作るアプリです。ほしいものを書くと、クラウドを使わず自分のパソコンで作ります。</dd></div>
+      <div><img src="/prova/home/casi/app-costi.webp" alt="" width="1000" height="723" loading="lazy" decoding="async"><dt>「いくらかかる？」</dt><dd>0円！無料です。パソコンの性能が足りないときは、グラフィックカードを分単位で借りられます。</dd></div>
     </dl>
 </section>
 <section class="gal" id="videos">
@@ -621,24 +630,10 @@ function feed(i) {
 }
 let wide = innerWidth
 addEventListener('resize', () => { if (wide != innerWidth) { wide = innerWidth; if (q && q.go) q.go() } })
-// the card chosen takes the place of the nearest big one, which goes to its place: nothing overlaps
-function stage(c, place) {
-  const before = V.map(b => b.getBoundingClientRect())
+// the video plays where it is: nothing moves, nothing changes place (the owner, 2026-12-24)
+function stage(c) {
   $$('.bx.on').forEach(b => b.classList.remove('on'))
   c.classList.add('on')
-  if (innerWidth > 800 && !c.classList.contains('g')) {
-    const y = b => { const k = b.getBoundingClientRect(); return k.top + k.height / 2 }
-    const g = place && place.classList.contains('g') ? place : $$('.bx.g').sort((a, b) => Math.abs(y(a) - y(c)) - Math.abs(y(b) - y(c)))[0]
-    const cls = g.className, mk = document.createComment('')
-    g.className = 'bx'
-    c.className = cls + ' on'
-    g.replaceWith(mk); c.replaceWith(g); mk.replaceWith(c)
-  }
-  if (!calm) V.forEach((b, k) => {
-    const d = b.getBoundingClientRect(), a = before[k]
-    if (Math.abs(a.left - d.left) + Math.abs(a.top - d.top) + Math.abs(a.width - d.width) < 2) return
-    b.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - d.left}px,${a.top - d.top}px) scale(${a.width / d.width},${a.height / d.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' })
-  })
 }
 // the player of a video, with its bar and what comes at the end
 function player(i, v, next) {
@@ -677,7 +672,7 @@ function player(i, v, next) {
 }
 function open(i) {
   i = (i + V.length) % V.length
-  const was = q && q.p.classList.contains('fs'), place = q && q.b, b = V[i]
+  const was = q && q.p.classList.contains('fs'), b = V[i]
   close()
   if (innerWidth <= 800 || innerHeight <= 500) {
     const from = b.getBoundingClientRect(), p = (feed(i), q.p), to = p.getBoundingClientRect()
@@ -685,7 +680,7 @@ function open(i) {
     if (!(history.state || {}).video) history.pushState({ video: 1 }, '')   // the phone's back button closes the video
     return
   }
-  stage(b, place)
+  stage(b)
   const v = document.createElement('video')
   v.playsInline = true
   const shown = V.filter(x => x.offsetParent)   // on a computer the next one is the next of those on the page
