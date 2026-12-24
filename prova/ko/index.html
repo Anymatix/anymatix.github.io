@@ -364,6 +364,15 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 @media(max-height:500px) and (orientation:landscape){.vb .win{max-width:none}.vb .nav:not([hidden]){width:44px;height:44px;margin-top:-22px}}
 .vb .conta{white-space:nowrap;overflow:hidden}
 @media(max-width:1100px){.vb .conta{font-size:15px}}@media(max-width:374px){.vb .conta{font-size:14px}.vb .conta i{display:none}}
+/* version B: used and left, over her, as soon as the picture is there (the owner, 2026-12-24) */
+.conto{display:none}.vb .az{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+.vb .ri{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:clamp(8px,1.3svh,14px)}
+.vb .conto:not([hidden]){display:grid;grid-template-columns:1fr 1fr;width:calc(100% - 16px);border-radius:14px;background:#0f1114d9;color:#fff;padding:.5em 0 .6em;font-size:clamp(12px,1.75svh,17px);animation:conta .45s cubic-bezier(.2,1.5,.4,1)}@keyframes conta{from{opacity:0;transform:translateY(24px) scale(.7)}}
+.conto span{display:grid;justify-items:center;gap:.1em;text-align:center}.conto span+span{border-left:1px solid #ffffff2e}.conto b{height:.95em;font-size:2.9em;line-height:.95;letter-spacing:-.04em}.conto i{font-style:normal;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+@media(max-height:500px) and (orientation:landscape){.vb .conto:not([hidden]){width:calc(100% + 40px);font-size:9px;padding:.2em 0 .3em}.vb .ri{gap:3px}}
+@media(prefers-reduced-motion:reduce){.vb .conto:not([hidden]){animation:none}}
+.vb .prova{align-self:center}.conto span+span b{font-size:3.5em;height:.788em;line-height:.76}
+@media(max-width:374px){.vb .conto:not([hidden]){width:calc(100% - 6px);font-size:11px}}
 </style>
 </head>
 <body>
@@ -388,7 +397,7 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
     <a class="b scarica" href="/prova/ko/download" data-from="hero">Anymatix 무료 다운로드</a>
   </div>
   <div class="win">
-    <div class="pal"><button class="nav ind" type="button" aria-label="이전" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="만들기" hidden><i></i></div><button class="ri" type="button" aria-label="만들기"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span><span class="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>눌러 보세요</b></span></button></div><button class="nav ava" type="button" aria-label="다음" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="pal"><button class="nav ind" type="button" aria-label="이전" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="만들기" hidden><i></i></div><button class="ri" type="button" aria-label="만들기"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span><span class="conto" hidden><span><b>0</b><i>크레딧 사용</i></span><span><b>∞</b><i>남은 크레딧</i></span></span><span class="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>눌러 보세요</b></span></button></div><button class="nav ava" type="button" aria-label="다음" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <p class="conta" aria-hidden="true"><i>내가 쓴 글:</i><span></span></p>
     <div class="az"><p class="esito" aria-live="polite"><b hidden>사용한 크레딧 0!</b><span>재생을 누르면 만드는 모습을 볼 수 있어요.</span></p><a class="b tu" href="/prova/ko/download" data-from="tries" hidden>직접 해보기, 무료</a></div>
     <a class="tub" href="/prova/ko/download" data-from="tries">직접 해보기, 무료</a>
@@ -565,6 +574,7 @@ function again() {
   R.classList.remove('ora'); R.classList.add('via')
   if (P[k][2]) F[k].preload = 'auto'
   bar.hidden = false
+  $('.conto').hidden = true
   won.hidden = true
   more.textContent = "만드는 중…"
   const done = () => {
@@ -575,6 +585,7 @@ function again() {
     won.hidden = false
     more.textContent = "아직 남은 횟수: 무제한"
     won.parentElement.classList.remove('batte'); void won.offsetWidth; won.parentElement.classList.add('batte')
+    $('.conto').hidden = false
     ask.textContent = "하나 더"
     if (vb) $('.win').classList.add('fatto')
     else if (n == 2) mine.hidden = false   // the hand is warm: now the offer
