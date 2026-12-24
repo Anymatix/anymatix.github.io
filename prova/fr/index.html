@@ -70,7 +70,7 @@ html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .
 .pic.film::before{top:5px}
 .pic.film::after{bottom:5px}
 .pic figcaption{font:400 13px 'Instrument Sans';color:var(--ink2);padding:10px 12px;background:var(--sabbia)}
-.pcard{background:var(--sabbia);border:1px solid #17120d2e;border-radius:16px;padding:16px;}
+.pcard{background:var(--sabbia);border:1px solid #f5eee62e;border-radius:16px;padding:16px;}
 .pcard b{display:block;font:600 15px 'Instrument Sans';color:var(--ink);margin-bottom:10px}
 .pcard p{font:400 14px/1.5 'Instrument Sans';color:var(--ink)}
 .pcard small{display:block;margin-top:12px;font:400 12.5px 'Instrument Sans';color:var(--ink2)}
@@ -197,7 +197,7 @@ a.dl:hover{background:var(--rosso);}
 .turns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px auto 0}
 .turns button{font:600 15px/1 'Instrument Sans';color:var(--ink2);background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;transition:color .3s,background .3s}
 .turns button:hover{color:var(--ink)}
-.turns button[aria-pressed="true"]{color:var(--ink);background:#17120d2e}
+.turns button[aria-pressed="true"]{color:var(--ink);background:#f5eee62e}
 .turns button:focus-visible{outline:2px solid #ece6dc;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.filmbox .turn,.filmbox .turn.on{transition:none}}
 .sr{opacity:0;filter:blur(10px);transition:opacity 1s ease var(--d,0s),filter 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
@@ -228,7 +228,7 @@ a.dl:hover{background:var(--rosso);}
 .ext i{position:absolute;left:17.0%;top:0.9%;width:65.6%;height:98.4%;border:2px solid #fff;border-radius:4px;}
 @keyframes grow{0%,22%{clip-path:inset(.9% 17.4% .7% 17%)}78%,100%{clip-path:inset(0)}}
 .snd{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;text-align:start}
-.snd div{background:var(--sabbia);border:1px solid #17120d2e;border-radius:16px;padding:18px}
+.snd div{background:var(--sabbia);border:1px solid #f5eee62e;border-radius:16px;padding:18px}
 .snd.four{grid-template-columns:repeat(4,1fr);margin-top:28px}
 .snd b{font:700 17px/1.2 'Instrument Sans';letter-spacing:-.02em;color:var(--ink)}
 .snd p{margin-top:8px;color:var(--ink2);font-size:15px;line-height:1.45}
@@ -250,19 +250,20 @@ a.dl:hover{background:var(--rosso);}
 .band .screen,.pic,.filmbox{border-radius:var(--r);box-shadow:none}
 .pic.film{padding:0;background:none}.pic.film::before,.pic.film::after{display:none}
 .pcard,.snd div{background:var(--sabbia);border:0}
-.turns button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.turns button[aria-pressed="true"]{background:var(--ink);color:var(--carta)}
 .foot2 a{color:inherit}
 /* The page above the old sections (owner, 2026-12-23): sand, flat, no shadows. Tokens shared with src/lib/site.css. */
-:root{--sabbia:#debb97;--chiaro:#f0dfcc;--ink:#17120d;--ink2:#17120dc4;--rosso:#df1c3c;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
+/* the colours of the mark: black, the neon red of the ring, the peach of the lights. The sand is only the studio she stands in. */
+:root{--sabbia:#1b1615;--chiaro:#070606;--ink:#f5eee6;--ink2:#f5eee6b8;--carta:#070606;--rosso:#ff2a1f;--pesca:#ffbe98;--lei:#debb97;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 .vecchi{overflow:hidden}
-body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--sabbia);-webkit-font-smoothing:antialiased}
+body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--carta);-webkit-font-smoothing:antialiased}
 h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.055em;text-wrap:balance}
 .gal h2,.sv h2,.av h2{font-size:clamp(44px,6.6vw,112px);line-height:.95}
 .su a,.gal a,.sv a,.av a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .su img,.gal img{display:block}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.b{display:inline-block;border:0;border-radius:999px;background:var(--ink);color:#fff!important;font-weight:600;font-size:18px;line-height:1;padding:18px 28px;text-decoration:none}
+.b{display:inline-block;border:0;border-radius:999px;background:var(--ink);color:var(--carta)!important;font-weight:600;font-size:18px;line-height:1;padding:18px 28px;text-decoration:none}
 .b:hover{background:#3a2f25}.b:active{transform:scale(.96)}
 
 /* the bar: src/lib/TopBar.svelte is the same one, change both together */
@@ -274,6 +275,7 @@ h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.055em;text-wrap:balanc
 
 /* first screen */
 .su{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden}
+.su,.dopo,.topbar{--ink:#070606;--ink2:#070606c4;--carta:#fff;color:var(--ink)}.su,.dopo{background:var(--lei)}
 .foto{position:absolute;right:0;top:0;bottom:0;width:46%;-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
 .foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 0;visibility:hidden}
 .foto>.gi{visibility:visible}.foto>.on{visibility:visible;z-index:1}.foto>.gi~.on,.foto>.on:has(~.gi){animation:sc .26s cubic-bezier(.3,0,.2,1)}
@@ -286,17 +288,17 @@ h1{font-size:calc(clamp(56px,min(9.6vw,16.4vh),166px)*var(--h1));line-height:.88
 .di dt{font-weight:700;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.03em;margin-bottom:4px}
 .di dd{font-size:clamp(16px,1.2vw,19px);line-height:1.38}
 .az{width:100%;max-width:740px;display:flex;gap:12px}.az .ri{flex:1 1 0;min-width:0;justify-content:center;font-size:clamp(34px,6vh,54px)}
-/* after three tries, the invitation: the button stops calling and the other one speaks */
+/* after two tries, the invitation: the button stops calling and the other one speaks */
 .tu{flex:1.15 1 0;min-width:0;display:grid;place-items:center;padding:0 16px;font-size:clamp(19px,2.7vh,25px);line-height:1.1;white-space:normal!important;text-wrap:balance;animation:tu .28s cubic-bezier(.2,.8,.2,1)}.tu[hidden]{display:none}@keyframes tu{from{opacity:0;transform:translateX(30px)}}
 .due .ri{font-size:clamp(26px,4.2vh,40px);animation:none}
-.sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#c41432}
+.sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);color:#fff!important;font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#e3180e}
 body:has(.pp) .sempre{display:none}
 .ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.ri:hover{background:#c41432}.ri:hover svg{transform:rotate(90deg)}
+.ri:hover{background:#e3180e}.ri:hover svg{transform:rotate(90deg)}
 /* the prompt is there, it is waiting for you */
 .ri.ora{animation:ora 1.3s ease-in-out infinite}@keyframes ora{50%{transform:scale(1.035)}}.ri.ora:active{animation:none}
-.ri:active,.ri.giu{transform:scale(.92);background:#a90f29}.ri.giu svg{transform:rotate(180deg)}
+.ri:active,.ri.giu{transform:scale(.92);background:#c4130a}.ri.giu svg{transform:rotate(180deg)}
 
 /* the prompt waits right above the button that makes it */
 .conta{font-size:clamp(24px,2.5vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:clamp(14px,4.4vh,48px) 0 clamp(10px,1.8vh,18px);white-space:nowrap}
@@ -320,7 +322,7 @@ body:has(.pp) .sempre{display:none}
 .bx>a{position:absolute;inset:0;display:block}.bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bx.g{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .bx.d{grid-column:-3/-1;grid-row:3/5}
-.pl{position:absolute;left:50%;top:45.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffffff0;color:var(--ink);display:grid;place-items:center}
+.pl{position:absolute;left:50%;top:45.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffffff0;color:#070606;display:grid;place-items:center}
 .pl::before{content:"";width:34%;aspect-ratio:.86;margin-left:9%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .g .pl{width:14%}
 .bx:hover .pl,a:focus-visible .pl{background:var(--rosso);color:#fff}.bx>a:focus-visible{outline:0}
@@ -344,7 +346,7 @@ body:has(.pp) .sempre{display:none}
 .fi p{font-size:15px;margin-top:14px}
 .fi div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .fi button{border-radius:999px;background:#ffffff24;padding:12px 15px;font:600 15px/1 'Instrument Sans',system-ui}
-.fi .fa{background:var(--rosso);padding:19px 28px;font-size:19px}.fi .nx2{background:#fff;color:#000}
+.fi .fa{background:var(--rosso);color:#fff!important;padding:19px 28px;font-size:19px}.fi .nx2{background:#fff;color:#000}
 .ferma{overflow:hidden}
 .pp.fs{position:fixed;inset:0!important;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw!important;height:100dvh;animation:none}
 .fs .co{left:50%;right:auto;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));min-width:min(100vw,320px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
@@ -369,7 +371,7 @@ body:has(.pp) .sempre{display:none}
 /* how do I get it */
 .sp+.sp{margin-top:12px}
 .av{padding:clamp(64px,8vw,130px) var(--m) clamp(50px,6vw,90px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(34px,5vw,90px);align-items:end}
-.av .b{background:var(--rosso);font-size:clamp(20px,1.7vw,26px);padding:26px 38px;margin-top:clamp(28px,3.4vw,54px)}.av .b:hover{background:#c41432}
+.av .b{background:var(--rosso);color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px;margin-top:clamp(28px,3.4vw,54px)}.av .b:hover{background:#e3180e}
 .av small{display:block;margin-top:14px;font-size:16px}
 .av ol{list-style:none;margin:0;padding:0;counter-reset:a}
 .av li{counter-increment:a;position:relative;padding:16px 0 16px 44px;font-size:18px;border-top:2px solid var(--ink)}
@@ -378,9 +380,19 @@ body:has(.pp) .sempre{display:none}
 
 /* the sections of the page as it was */
 .vecchi{background:var(--chiaro);padding:1px 0 clamp(70px,8vw,120px)}
+.gal h2:has(+.gu){margin-bottom:14px}.gu{color:var(--pesca);font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-bottom:clamp(26px,3.4vw,52px)}
+/* the offer: the zero of the first screen, three times */
+.zeri{background:var(--rosso);color:#070606;padding:clamp(60px,7.5vw,120px) var(--m);margin-bottom:clamp(64px,8vw,130px)}
+.zeri h2{font-weight:700;letter-spacing:-.055em;text-wrap:balance;font-size:clamp(44px,6.6vw,112px);line-height:.95}
+.zeri div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,70px);margin:clamp(30px,4vw,60px) 0 clamp(34px,4.4vw,66px)}
+.zeri p{font-size:clamp(18px,1.45vw,22px);line-height:1.35}
+.zeri b{display:block;font-size:clamp(120px,17vw,290px);line-height:.8;letter-spacing:-.06em}
+.zeri strong{display:block;font-size:clamp(28px,2.9vw,46px);letter-spacing:-.045em;line-height:1.1;margin:.4em 0 .25em}
+.zeri .b{background:#070606;color:#fff!important;font-size:clamp(20px,1.7vw,26px);padding:26px 38px}.zeri .b:hover{background:#2a1210}
+:lang(ja) .zeri h2,:lang(ko) .zeri h2{font-size:clamp(36px,5.2vw,84px)}
 .tanto{padding-top:0}.tanto h2{margin-bottom:14px}.tanto p{font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;margin-bottom:clamp(24px,3vw,44px)}
 .tanto .filmbox{margin-top:0;width:100%}
-.foot2{background:var(--sabbia)}
+.foot2{background:var(--carta)}
 :lang(ja) .gal h2,:lang(ja) .sv h2,:lang(ja) .av h2,:lang(ko) .gal h2,:lang(ko) .sv h2,:lang(ko) .av h2{font-size:clamp(36px,5.2vw,84px)}
 html[lang=de]{--h1:.86}html[lang=fr]{--h1:.72}html[lang=es]{--h1:.84}html[lang=ja],html[lang=ko]{--h1:.74}
 html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
@@ -399,7 +411,7 @@ html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
 h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
 .so{order:2;margin:7px 0 0;font-size:clamp(15px,4.6vw,20px)}
 .foto{order:3;position:relative;inset:auto;flex:1;min-height:0;width:auto;margin:6px -18px 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000)}
-.foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
+.foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:142%;max-width:none;translate:-52% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 .conta{order:4;margin:10px 0 0;font-size:clamp(15px,4.6vw,20px);line-height:23px;height:23px}
 .az{order:6;margin-top:12px;max-width:none;height:var(--tasti)}.az .ri{height:100%;padding:0 8px;font-size:31px}.az.due .ri{font-size:21px}.tu{font-size:17px}
 .cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--tasti) + 51px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
@@ -407,6 +419,7 @@ h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
 .cr b{font-size:clamp(34px,6.6svh,46px)}.cr .ze b{font-size:clamp(58px,12svh,84px);margin-bottom:.06em}
 html[lang=ja] .cr .ze span{width:5em}
 }
+@media(max-width:800px){.zeri div{grid-template-columns:1fr;gap:26px}.zeri p{display:grid;grid-template-columns:86px 1fr;column-gap:16px}.zeri b{font-size:132px;grid-row:1/3}.zeri strong{margin:0 0 4px;align-self:end;font-size:30px}}
 @media(max-width:350px){.topbar{gap:8px}.topbar .brand{margin-inline-end:0}.topbar .b{padding-inline:12px}}
 /* a phone on its side */
 @media(max-height:500px) and (orientation:landscape){
@@ -442,7 +455,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
   <div class="foto"></div>
   <div class="di">
     <h1>Trompez-vous autant que vous voulez.</h1>
-    <p class="so">Pas besoin de crédits pour utiliser Anymatix.</p>
+    <p class="so">Photos et vidéos avec l’IA. Gratuit, sans crédits.</p>
     <p class="conta" aria-hidden="true"><i>Prompt :</i> <span></span></p>
     <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>Refaire</span></button><a class="b tu" href="/prova/fr/download" data-from="tries" hidden>À vous de jouer, c’est gratuit</a></div>
     <dl>
@@ -460,6 +473,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 </section>
 <section class="gal" id="videos">
   <h2>Que peut-elle faire pour moi ?</h2>
+  <p class="gu">Regardez comment on fait. Puis faites-le avec vos photos.</p>
   <div class="gr">
     <div class="bx g"><a href="/prova/fr/video/photo-from-a-prompt/"><img src="/prova/home/v/fr/photo-from-a-prompt.webp" alt="Faire une photo avec un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
     <div class="bx"><a href="/prova/fr/video/video-from-a-prompt/"><img src="/prova/home/v/fr/video-from-a-prompt.webp" alt="Faire une vidéo avec un prompt" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:19</span></a></div>
@@ -489,6 +503,11 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
     <figure class="turn"><video src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="none" aria-label="Un clip en lecture à côté de sa timeline d’images clés, la tête de lecture traversant trois images"></video></figure>
   </div>
   <div class="turns"><button type="button" aria-pressed="true">Vidéo</button><button type="button" aria-pressed="false">Collections</button><button type="button" aria-pressed="false">Images clés</button></div>
+</section>
+<section class="zeri">
+  <h2>Combien je dépense ?</h2>
+  <div><p><b>0</b><strong>crédit</strong>Sur votre ordinateur, chaque essai est gratuit, même le centième.</p><p><b>0</b><strong>abonnement</strong>Rien à payer chaque mois et pas de carte bancaire.</p><p><b>0</b><strong>cloud</strong>Ce que vous faites sur votre ordinateur reste sur votre ordinateur.</p></div>
+  <a class="b scarica" href="/prova/fr/download" data-from="zeros">Télécharger Anymatix gratuitement</a>
 </section>
 <section class="sv"><h2>Qu’est-ce qu’il me faut ?</h2><div class="tre">
   <div><h3>Un PC avec une carte NVIDIA</h3><p><b>Dès 16 Go</b> vous faites tout.</p><p><b>Dès 10 Go</b> vous faites des photos, des voix et des chansons. Les vidéos sont lentes.</p><p>Nous avons testé chaque fiche. Elles fonctionnent toutes.</p><p class="pi">Windows 10 ou 11, ou Linux. Les Go sont la mémoire de la carte graphique.</p></div>
@@ -848,7 +867,7 @@ function again() {
   R.classList.remove('ora')
   next.textContent = n + 1
   word.textContent = "essais"
-  if (n == 3) { mine.hidden = false; mine.parentElement.classList.add('due') }   // the hand is warm: now the offer
+  if (n == 2) { mine.hidden = false; mine.parentElement.classList.add('due') }   // the hand is warm: now the offer
   zero.classList.remove('batte'); void zero.offsetWidth; zero.classList.add('batte')
 }
 // Nothing runs by itself: after a while the next prompt is written and waits, and only the button makes the picture.
@@ -868,7 +887,7 @@ document.addEventListener('visibilitychange', state)
 new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
 // the download button that stays at hand: not over the first screen, the last one or the legal line, which have their own say
 const own = new Set([$('.su')]), hand = $('.sempre'), here = new IntersectionObserver(e => { e.forEach(x => own[x.isIntersecting ? 'add' : 'delete'](x.target)); hand.classList.toggle('su-b', !own.size) }, { threshold: .3 })
-;['.su', '.av', '.foot2'].forEach(x => here.observe($(x)))
+;['.su', '.zeri', '.av', '.foot2'].forEach(x => here.observe($(x)))
 // which invitation works: the name of the button, nothing about the person
 document.addEventListener('click', e => { const a = e.target.closest('a[data-from]'); if (a && window.umami && umami.track) try { umami.track('home_cta', { from: a.dataset.from }) } catch {} })
 addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
