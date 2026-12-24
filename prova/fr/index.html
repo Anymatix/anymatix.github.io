@@ -68,6 +68,8 @@ a.dl:hover{background:var(--rosso);}
 @keyframes litblink{from{opacity:1}to{opacity:.15}}
 @keyframes runring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.9);opacity:0}}
 @keyframes hintbob{0%,100%{margin-top:0}50%{margin-top:-5px}}
+.sound{position:absolute;right:10px;bottom:10px;font:600 12px/1 'Instrument Sans';color:#f2f3f5;background:rgba(14,16,19,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 11px;cursor:pointer}
+.sound.on{background:#d21d3d;border-color:transparent}
 .filmbox{position:relative;width:min(980px,100%);margin:72px auto 0;border-radius:14px;overflow:hidden;background:#000;
   box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07)}
 .filmbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
@@ -320,9 +322,9 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 }
 /* 2026-12-24, Vincenzo: "la versione ancora online era già branded". The colours are the live home's: #15181c, #1b1e23, #eef1f4, crimson #d21d3d. */
 /* the whole jobs: four things made with it, each with its example (Vincenzo, 2026-12-24: "microdrama, ugc, speak another language, tutorial sono casi d'uso") */
-.casi{padding-top:0}.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,26px)}
+.casi{padding-top:0}.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,26px)}
 .cs{display:block;text-decoration:none}.cs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
-.cs b{display:block;margin:16px 0 6px;font-size:clamp(22px,2.1vw,34px);letter-spacing:-.04em;line-height:1.05}
+.cs b{display:block;margin:16px 0 6px;font-size:clamp(20px,1.8vw,29px);letter-spacing:-.04em;line-height:1.05}
 .cs span{display:block;font-size:clamp(16px,1.3vw,20px);line-height:1.35;color:var(--ink2)}.cs:hover b{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
 @media(max-width:800px){.cg{grid-template-columns:1fr 1fr;row-gap:30px}}
 /* the bar's button is crimson, as on the home that is online; her picture starts under the window's bar, so her head is whole */
@@ -386,6 +388,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
     <a class="cs" href="https://youtu.be/z_kqTKXmoAw" target="_blank" rel="noopener"><img src="/prova/home/casi/ugc.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Vidéos UGC</b><span>Maya, le même visage dans chaque vidéo. Regardez comment on la crée (en italien).</span></a>
     <a class="cs" href="/prova/blog/dubbing-ltx-2-5-fr"><img src="/prova/home/casi/lingua.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Parler une autre langue</b><span>Une vidéo doublée de l’anglais vers l’italien, avec sa propre voix. Lisez comment.</span></a>
     <a class="cs" href="/prova/blog/italian-voices-local-ai-fr"><img src="/prova/home/casi/tutorial.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Un tutoriel</b><span>Nicola, un homme créé avec l’IA, explique pas à pas. Regardez.</span></a>
+    <a class="cs" href="/prova/fr/video/video-from-keyframes/"><img src="/prova/home/casi/keyframes.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Keyframes, avec le son</b><span>Vous décidez chaque image et ce qui se passe entre elles : le contrôle que demandent le cinéma et la télé. Regardez comment.</span></a>
   </div>
 </section>
 <section class="gal tanto">
