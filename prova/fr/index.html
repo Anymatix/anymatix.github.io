@@ -337,7 +337,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .boh{font-size:clamp(20px,1.9vw,32px);line-height:1.35;max-width:32em;margin:calc(-1*clamp(10px,1.6vw,30px)) 0 clamp(30px,4vw,60px)}
 /* ---- the first screen, version B (the owner, 2026-12-24: no cloud, your computer, no credits, big; "try me", not "play"; the invitation cannot be missed) ---- */
 html:not(.vb) :is(.sb,.prova,.tub),.vb :is(.sa,.tondo,.tu){display:none!important}
-.sb h1{font-size:calc(clamp(56px,min(7.6vw,15svh),160px)*var(--h1));line-height:.92}.sb .so{font-size:clamp(21px,1.9vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.25;color:#eef1f4;max-width:20em;text-wrap:balance}
+.sb h1{font-size:clamp(34px,min(4.3vw,8svh),88px);line-height:1}.sba{margin:.32em 0 0;font-size:clamp(34px,min(4.3vw,8svh),88px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--rosso);text-wrap:balance}
 .sb .cos{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45em;margin-bottom:clamp(22px,2vw,36px);font-size:clamp(26px,2.3vw,44px)}.sb .cos span{font-size:.62em;font-weight:600;letter-spacing:-.02em;color:#c9ced4}
 .prova{display:flex;align-items:center;gap:.4em;align-self:end;margin-bottom:12%;padding:.62em 1.05em .62em .85em;border-radius:99px;background:#fff;color:#15181c;font-size:clamp(20px,1.55vw,30px);letter-spacing:-.02em;white-space:nowrap;transition:transform .12s,opacity .15s}
 .prova b{font-weight:700}.prova svg{width:1.35em;height:1.35em;flex:none}
@@ -346,11 +346,11 @@ html:not(.vb) :is(.sb,.prova,.tub),.vb :is(.sa,.tondo,.tu){display:none!importan
 .ri:not(.via) .prova{animation:ora 1.7s ease-in-out infinite}
 .tub{display:grid;place-items:center;min-height:clamp(58px,4.6vw,84px);background:#252a31;color:#eef1f4;text-decoration:none;font-size:clamp(20px,1.6vw,30px);font-weight:700;letter-spacing:-.025em;transition:background .25s}
 .fatto .tub{background:var(--rosso);color:#fff}.tub:hover{background:#b81834}.fatto .tub{animation:chiama .5s cubic-bezier(.2,.8,.2,1)}@keyframes chiama{40%{font-size:1.9em}}.tub:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sb h1{font-size:calc(min(14.6vw,8.6svh)*var(--h1));line-height:.95;margin-bottom:7px}.sb .cos{margin:0;font-size:clamp(17px,min(5.2vw,3svh),26px)}.sb .cos span{font-size:.78em}.vb .az{min-height:52px}.tub{min-height:50px;font-size:19px}.prova{font-size:18px;margin-bottom:9%;padding:.6em .8em .6em .65em}}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sb h1{font-size:clamp(20px,min(7.4vw,4.1svh),44px);line-height:1.03;margin:0}.sba{margin:5px 0 8px;font-size:clamp(22px,min(8.2vw,4.6svh),48px)}.sb .cos{margin:0;font-size:clamp(17px,min(5.2vw,3svh),26px)}.sb .cos span{font-size:.78em}.vb .az{min-height:52px}.tub{min-height:50px;font-size:19px}.prova{font-size:18px;margin-bottom:9%;padding:.6em .8em .6em .65em}}
 @media(max-width:800px) and (max-height:560px) and (orientation:portrait){.vb .az{min-height:32px}.tub{min-height:40px;font-size:16px}.prova{font-size:14px;margin-bottom:6%}}
-@media(max-height:500px) and (orientation:landscape){.sb h1{font-size:calc(clamp(30px,5.6vw,54px)*var(--h1));margin-bottom:8px}.di.sb>.so{display:block;font-size:15px;line-height:1.25;margin:0}.sb .cos{font-size:20px;margin:0}.vb .az{min-height:34px}.tub{min-height:36px;font-size:16px}.prova{font-size:15px;margin-bottom:5%}}
+@media(max-height:500px) and (orientation:landscape){.sb h1{font-size:clamp(20px,3.1vw,30px);margin:0}.sba{font-size:clamp(22px,3.5vw,34px)}.sb .cos{font-size:20px;margin:0}.vb .az{min-height:34px}.tub{min-height:36px;font-size:16px}.prova{font-size:15px;margin-bottom:5%}}
 html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
-@media(max-width:800px) and (min-height:600px) and (orientation:portrait){.di.sb>.so{display:block;margin:0 0 6px;font-size:17px;line-height:1.25;max-width:none}html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:14px}}
+@media(max-width:800px) and (min-height:600px) and (orientation:portrait){.di.sb>.so{display:none}html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:14px}}
 @media(max-width:800px) and (max-height:560px) and (orientation:portrait){html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:9px}}
 @media(max-height:500px) and (orientation:landscape){html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.su *{animation:none!important;transition:none!important}}
@@ -373,6 +373,53 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 @media(prefers-reduced-motion:reduce){.vb .conto:not([hidden]){animation:none}}
 .vb .prova{align-self:center}.conto span+span b{font-size:3.5em;height:.788em;line-height:.76}
 @media(max-width:374px){.vb .conto:not([hidden]){width:calc(100% - 6px);font-size:11px}}
+.sb h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere;line-height:1.15}.sb .so{max-width:23em;text-wrap:balance}.sba{margin-top:.42em}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sba{margin-top:6px}.sb h1{font-size:clamp(19px,min(6.7vw,3.7svh),42px)}}
+@media(max-width:800px) and (min-height:640px) and (orientation:portrait){.di.sb>.so{display:block;margin:0;font-size:14px;line-height:1.3;max-width:none}}
+@media(max-height:500px) and (orientation:landscape){.sba{margin-top:6px}.sb h1{font-size:clamp(18px,2.8vw,28px)}}
+/* ---- limits (the owner, 2026-12-24: "non deve per forza essere tutto a w-full con cards enormi, sii PRO"): one column of 1200px for the whole page ---- */
+:root{--m:max(clamp(18px,3.4vw,56px),calc((100vw - 1200px)/2));--v:clamp(64px,7.5vw,116px)}
+.su{max-width:none}.vb .sb h1{max-width:15em}
+@media(min-width:801px){
+.gal h2,.sv h2,.av h2,.zeri h2{font-size:clamp(38px,4.2vw,60px);line-height:1}
+.gal h2,.sv h2{margin-bottom:clamp(24px,2.6vw,38px)}
+.sb h1{font-size:clamp(28px,min(3.3vw,6svh),50px);line-height:1.04}.sba{font-size:clamp(34px,min(4.4vw,8svh),66px)}
+.gr{grid-template-columns:repeat(5,1fr);max-width:none;gap:16px}
+.cg{gap:20px}.cs b{font-size:21px;margin:14px 0 5px}.cs span{font-size:16px}
+.tre{gap:44px}.tre h3{font-size:26px}.tre p{font-size:18px}
+.zeri b{font-size:clamp(96px,11vw,150px)}.zeri strong{font-size:30px}.zeri p{font-size:18px}.zeri .b,.av .b{font-size:20px;padding:20px 30px}
+.tanto .filmbox{max-width:860px}.tanto p{font-size:21px;margin-bottom:22px}
+}
+@media(min-width:801px) and (max-width:1000px){.cg{grid-template-columns:repeat(3,1fr);row-gap:32px}}
+/* the other tutorials: a list to press, "Show me" on every line */
+.tut{margin-top:clamp(48px,5vw,76px)}.tut h3{margin:0 0 20px;font-size:clamp(28px,3vw,42px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.lista{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,56px)}.riga{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(10px,1.4vw,20px);min-height:62px;padding:6px 8px 6px 0;box-sizing:border-box;border-top:1px solid #eef1f433;text-decoration:none}
+.riga b{font-size:clamp(18px,1.6vw,21px);font-weight:600;letter-spacing:-.025em;line-height:1.15}.riga i{font-style:normal;font-size:15px;color:#c9ced4;font-variant-numeric:tabular-nums}
+.riga span{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:99px;background:#2a3038;color:#fff;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;transition:background .15s}.riga span::before{content:"";width:9px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.riga:hover span{background:var(--rosso)}.riga:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.riga.tutti{grid-template-columns:auto 1fr}.riga.tutti b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}.riga.tutti::after{content:"→";font-size:22px}
+@media(max-width:1000px){.lista{grid-template-columns:1fr}}@media(max-width:800px){.riga.rt{display:none}}@media(max-width:374px){.riga i{display:none}}
+/* a video on a computer: in the middle, the page behind dark */
+.luce{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);background:#07080af0;animation:luce .18s ease-out}.luce.ferma0{animation:none}@keyframes luce{from{opacity:0}}
+.luce .pp{position:relative;inset:auto;flex:none;height:min(calc(100svh - 64px),900px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;animation:none}.luce .pp.fs{position:fixed;aspect-ratio:auto;border-radius:0;height:100dvh}
+.fr{flex:none;display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:#252a31;color:#fff}.fr svg{width:28px;height:28px}.fr:hover{background:#39404a}.fr:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.luce{animation:none}}
+/* pressed: the play sign grows and goes; the ring turns until the film moves */
+.via1{position:absolute;z-index:3;left:50%;top:45.5%;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none}
+.via1::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--rosso);opacity:0;animation:via1 .75s cubic-bezier(.2,.7,.2,1)}
+.via1::after{content:"";position:absolute;inset:8px;border-radius:50%;border:7px solid #ffffff3d;border-top-color:#fff;opacity:0}
+.attende .via1::after{opacity:1;animation:gira .8s linear infinite;transition:opacity .15s .35s}.vic .via1,.finito .via1,.fermo .via1{display:none}
+@keyframes via1{0%{opacity:1;transform:scale(.55)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}@keyframes gira{to{transform:rotate(1turn)}}
+.via1{display:block}.luce .pp:not(.fs){animation:entra .28s cubic-bezier(.2,.8,.2,1)}.luce.ferma0 .pp{animation:none!important}@keyframes entra{from{transform:scale(.86)}}
+@media(prefers-reduced-motion:reduce){.via1::before,.luce .pp:not(.fs){animation:none}}
+.via1::before{background:var(--rosso) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/76% no-repeat}
+.luce:focus{outline:0}@media(min-width:801px){.tanto .filmbox{margin-inline:0}}
+/* the light button lights up under the pointer, never fades into the page; the arrows stay beside her, not over her */
+.b:hover{opacity:1}.su .di .b:hover,.tut .b:hover{background:#fff;color:#15181c!important}.su .di .b{transition:background .15s,transform .15s}.su .di .b:hover{transform:scale(1.03)}
+.vb .pal{container-type:size}.vb .vid{height:min(100cqh,calc((100cqw - 124px)*1.75))}
+.vb .nav.ind:disabled{visibility:hidden}
+@media(max-width:800px){.vb .vid{height:min(100cqh,calc((100cqw - 112px)*1.75))}}
+@media(min-width:801px) and (max-width:1250px) and (min-height:501px){.vb .win{height:min(calc(100svh - 150px),calc(65vw - 34px))}}
 </style>
 </head>
 <body>
@@ -383,8 +430,9 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 <script>try{const q=new URLSearchParams(location.search).get('ab');if(/^[ab]$/.test(q))sessionStorage.ab=q;if(sessionStorage.ab=='b')document.documentElement.classList.add('vb')}catch{}</script>
 <main class="su">
   <div class="di sb">
-    <h1>Trompez-vous autant que vous voulez.</h1>
-    <p class="so">Faites des photos, des vidéos et de la musique avec l’IA locale. Gratuit, sans crédits.</p>
+    <h1>Anymatix est l’app qui fait des photos, des vidéos et de la musique avec l’IA locale, sur votre ordinateur. Sans cloud, sans crédits.</h1>
+    <p class="sba">Trompez-vous autant que vous voulez.</p>
+    <p class="so">Une app de bureau pour Windows, Mac et Linux. Elle est gratuite.</p>
     <a class="b scarica" href="/prova/fr/download" data-from="hero">Télécharger Anymatix gratuitement</a>
   </div>
   <div class="di sa">
@@ -399,8 +447,8 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
   <div class="win">
     <div class="pal"><button class="nav ind" type="button" aria-label="Précédent" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="Créer" hidden><i></i></div><button class="ri" type="button" aria-label="Créer"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span><span class="conto" hidden><span><b>0</b><i>crédit utilisé</i></span><span><b>∞</b><i>crédits restants</i></span></span><span class="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>Essayez-moi</b></span></button></div><button class="nav ava" type="button" aria-label="Suivant" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <p class="conta" aria-hidden="true"><i>Vous écrivez :</i><span></span></p>
-    <div class="az"><p class="esito" aria-live="polite"><b hidden>Zéro crédit utilisé !</b><span>Appuyez sur play et regardez ce qu’elle crée.</span></p><a class="b tu" href="/prova/fr/download" data-from="tries" hidden>À vous de jouer, c’est gratuit</a></div>
-    <a class="tub" href="/prova/fr/download" data-from="tries">À vous de jouer, c’est gratuit</a>
+    <div class="az"><p class="esito" aria-live="polite"><b hidden>Zéro crédit utilisé !</b><span>Appuyez sur play et regardez ce qu’elle crée.</span></p><a class="b tu" href="/prova/fr/download" data-from="tries" hidden>Télécharger Anymatix</a></div>
+    <a class="tub" href="/prova/fr/download" data-from="tries">Télécharger Anymatix</a>
   </div>
 </main>
 <section class="gal" id="videos">
@@ -412,28 +460,46 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
     <div class="bx"><a href="/prova/fr/video/make-a-photo-speak/"><img src="/prova/home/v/fr/make-a-photo-speak.webp" alt="Faire parler une photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:40</span></a></div>
     <div class="bx"><a href="/prova/fr/video/make-a-song/"><img src="/prova/home/v/fr/make-a-song.webp" alt="Faire une chanson" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
     <div class="bx tel"><a href="/prova/fr/video/video-from-keyframes/"><img src="/prova/home/v/fr/video-from-keyframes.webp" alt="Faire une vidéo avec des keyframes" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:41</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/change-outfit/"><img src="/prova/home/v/fr/change-outfit.webp" alt="Changer de tenue sur une photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:43</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/change-background/"><img src="/prova/home/v/fr/change-background.webp" alt="Changer le fond" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:49</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/remove-background/"><img src="/prova/home/v/fr/remove-background.webp" alt="Supprimer le fond" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/extend-a-photo/"><img src="/prova/home/v/fr/extend-a-photo.webp" alt="Élargir une photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/create-a-character/"><img src="/prova/home/v/fr/create-a-character.webp" alt="Créer un personnage" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:38</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/transcribe-a-video/"><img src="/prova/home/v/fr/transcribe-a-video.webp" alt="Transcrire une vidéo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/remake-a-photo/"><img src="/prova/home/v/fr/remake-a-photo.webp" alt="Refaire une photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/use-collections/"><img src="/prova/home/v/fr/use-collections.webp" alt="Utiliser les Collections d’Anymatix" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/ask-claude/"><img src="/prova/home/v/fr/ask-claude.webp" alt="Demander à Claude photos, vidéos et montages" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/video-from-a-laptop/"><img src="/prova/home/v/fr/video-from-a-laptop.webp" alt="Faire des vidéos même sur un PC portable" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/queue-photos-and-videos/"><img src="/prova/home/v/fr/queue-photos-and-videos.webp" alt="Mettre en file photos et vidéos" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
-    <div class="bx piu"><a href="/prova/fr/video/connect-two-cards/"><img src="/prova/home/v/fr/connect-two-cards.webp" alt="Relier deux cards" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:55</span></a></div>
-    <div class="altri"><p>Changer une tenue, enlever un fond, créer un personnage, transcrire une vidéo et plus encore.</p><a class="b" href="/prova/fr/blog#tutorials">Tous les tutoriels</a></div>
+  </div>
+  <div class="tut">
+    <h3>D’autres tutoriels</h3>
+    <div class="lista">
+      <a class="riga rt" href="/prova/fr/video/video-from-keyframes/"><b>Faire une vidéo avec des keyframes</b><i>0:41</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/change-outfit/"><b>Changer de tenue sur une photo</b><i>0:43</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/change-background/"><b>Changer le fond</b><i>0:49</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/remove-background/"><b>Supprimer le fond</b><i>0:25</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/extend-a-photo/"><b>Élargir une photo</b><i>0:39</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/create-a-character/"><b>Créer un personnage</b><i>1:38</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/transcribe-a-video/"><b>Transcrire une vidéo</b><i>0:39</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/remake-a-photo/"><b>Refaire une photo</b><i>0:33</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/use-collections/"><b>Utiliser les Collections d’Anymatix</b><i>0:48</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/ask-claude/"><b>Demander à Claude photos, vidéos et montages</b><i>0:47</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/video-from-a-laptop/"><b>Faire des vidéos même sur un PC portable</b><i>0:47</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/queue-photos-and-videos/"><b>Mettre en file photos et vidéos</b><i>0:48</i><span>Montrez-moi</span></a>
+      <a class="riga" href="/prova/fr/video/connect-two-cards/"><b>Relier deux cards</b><i>0:55</i><span>Montrez-moi</span></a>
+      <a class="riga tutti" href="/prova/fr/blog#tutorials"><b>Tous les tutoriels</b></a>
+    </div>
+      <div class="bx piu"><a href="/prova/fr/video/change-outfit/"><img src="/prova/home/v/fr/change-outfit.webp" alt="Changer de tenue sur une photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:43</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/change-background/"><img src="/prova/home/v/fr/change-background.webp" alt="Changer le fond" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:49</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/remove-background/"><img src="/prova/home/v/fr/remove-background.webp" alt="Supprimer le fond" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:25</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/extend-a-photo/"><img src="/prova/home/v/fr/extend-a-photo.webp" alt="Élargir une photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/create-a-character/"><img src="/prova/home/v/fr/create-a-character.webp" alt="Créer un personnage" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:38</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/transcribe-a-video/"><img src="/prova/home/v/fr/transcribe-a-video.webp" alt="Transcrire une vidéo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:39</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/remake-a-photo/"><img src="/prova/home/v/fr/remake-a-photo.webp" alt="Refaire une photo" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/use-collections/"><img src="/prova/home/v/fr/use-collections.webp" alt="Utiliser les Collections d’Anymatix" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/ask-claude/"><img src="/prova/home/v/fr/ask-claude.webp" alt="Demander à Claude photos, vidéos et montages" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/video-from-a-laptop/"><img src="/prova/home/v/fr/video-from-a-laptop.webp" alt="Faire des vidéos même sur un PC portable" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:47</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/queue-photos-and-videos/"><img src="/prova/home/v/fr/queue-photos-and-videos.webp" alt="Mettre en file photos et vidéos" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:48</span></a></div>
+      <div class="bx piu"><a href="/prova/fr/video/connect-two-cards/"><img src="/prova/home/v/fr/connect-two-cards.webp" alt="Relier deux cards" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:55</span></a></div>
   </div>
 </section>
 <section class="sv"><h2>Oui, mais quel ordinateur me faut-il ?</h2><p class="boh">Vous ne savez pas ce que vous avez ? Téléchargez-la quand même : Anymatix regarde votre ordinateur et vous dit ce qu’il peut faire.</p><div class="tre">
   <div><h3>Un PC avec une carte NVIDIA</h3><p><b>Dès 16 Go</b> vous faites tout.</p><p><b>Dès 10 Go</b> vous faites des photos, des voix et des chansons. Les vidéos sont lentes.</p><p>Nous avons testé chaque fiche. Elles fonctionnent toutes.</p><p class="pi">Windows 10 ou 11, ou Linux. Les Go sont la mémoire de la carte graphique.</p></div>
-  <div><h3>Ou un Mac</h3><p><b>Le plus pratique : louer une carte graphique</b> dans l’app et tout faire, même les vidéos.</p><p>Sur le Mac lui-même, <b>dès 16 Go</b> vous faites des photos avec Stable Diffusion, <b>dès 48 Go</b> presque tout, mais les vidéos sont lentes.</p><p class="pi">Avec une puce Apple et macOS 13 ou plus récent.</p></div>
+  <div><h3>Ou un Mac</h3><p>Sur Mac, le plus simple est de <b>louer un GPU à distance</b>, directement dans l’app : vous faites tout, même les vidéos.</p><p>Mais vous pouvez bien sûr utiliser aussi le Mac seul : <b>dès 16 Go</b> vous faites des photos avec Stable Diffusion, <b>dès 48 Go</b> presque tout, mais les vidéos sont lentes.</p><p class="pi">Avec une puce Apple et macOS 13 ou plus récent.</p></div>
   <div><h3>Un autre ordinateur ?</h3><p><b>Louez une carte graphique</b> dans l’app et faites tout, même depuis un portable.</p><p class="pi">Vous payez RunPod à la minute, avec votre propre compte. Vous l’éteignez quand vous avez fini.</p></div>
 </div><p class="sp">Anymatix installe ComfyUI et recommande la taille de modèle adaptée à votre carte graphique. </p><p class="sp"><b>Et de l’espace disque.</b> Environ 10 Go pour l’app, plus les modèles que vous choisissez : les plus gros vont jusqu’à 70 Go chacun. Si vous louez, moins de 1 Go suffit. <a href="/prova/fr/download">Toute la configuration requise</a></p></section>
 <section class="gal casi">
-  <h2>Faits avec Anymatix</h2>
+  <h2>Exemples</h2>
   <div class="cg">
     <a class="cs" href="https://youtube.com/shorts/poWSUXZwnIU" target="_blank" rel="noopener"><img src="/prova/home/casi/microdrama.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Un microdrame</b><span>La sposa sbagliata, une série italienne. Regardez l’épisode 1.</span></a>
     <a class="cs" href="https://youtu.be/z_kqTKXmoAw" target="_blank" rel="noopener"><img src="/prova/home/casi/ugc.webp" alt="" width="720" height="900" loading="lazy" decoding="async"><b>Vidéos UGC</b><span>Maya, le même visage dans chaque vidéo. Regardez comment on la crée (en italien).</span></a>
@@ -446,17 +512,9 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
   <h2>Et bien plus encore</h2>
   <p>Anymatix 1.2 en une minute</p>
   <div class="filmbox"><video src="/home/launch-1-2.mp4" poster="/home/launch-1-2.jpg" playsinline preload="none" aria-label="Anymatix 1.2 en une minute"></video><button class="bigplay" type="button" aria-label="Lire le film"><i></i></button>
-    <figure class="turn"><img src="/home/collections.webp" alt="Cinq images des collections Anymatix : une femme en tailleur jaune au bord d’une piscine, une femme âgée en kimono bleu pâle sous des cerisiers en fleurs, un boulanger au travail, un homme en manteau camel avec un café, et des rubans de chrome liquide"></figure>
-    <figure class="turn"><video src="/home/keyframes-wide.mp4" poster="/home/keyframes-wide.jpg" muted loop playsinline preload="none" aria-label="Un clip en lecture à côté de sa timeline d’images clés, la tête de lecture traversant trois images"></video></figure>
   </div>
-  <div class="turns"><button type="button" aria-pressed="true">Vidéo</button><button type="button" aria-pressed="false">Collections</button><button type="button" aria-pressed="false">Images clés</button></div>
 
   <a class="b tutte" href="/prova/fr/features">Toutes les fonctionnalités</a>
-</section>
-<section class="zeri">
-  <h2>Combien je dépense ?</h2>
-  <div><p><b>0</b><strong>crédit</strong>Sur votre ordinateur, chaque essai est gratuit, même le centième.</p><p><b>0</b><strong>abonnement</strong>Rien à payer chaque mois et pas de carte bancaire.</p><p><b>0</b><strong>cloud</strong>Ce que vous faites sur votre ordinateur reste sur votre ordinateur.</p></div>
-  <a class="b scarica" href="/prova/fr/download" data-from="zeros">Télécharger Anymatix gratuitement</a>
 </section>
 <section class="av"><div><h2>Comment l’avoir ?</h2><a class="b scarica" href="/prova/fr/download" data-from="end">Télécharger Anymatix gratuitement</a><small>Pour Windows, Mac et Linux. <a href="/prova/fr/download">Ou demandez à Claude de l’installer</a></small><small>Privé : tout se passe sur votre ordinateur Windows, Mac ou Linux. Sans cloud, sans carte bancaire.</small></div>
 <ol><li><b>Téléchargez-la</b>Environ 330 Mo.</li><li><b>Ouvrez-la</b>Elle installe toute seule ce qu’il lui faut.</li><li><b>Choisissez une fiche et écrivez ce que vous voulez</b>La première fois, elle télécharge le modèle. Ensuite, trompez-vous autant que vous voulez.</li></ol></section>
@@ -546,10 +604,10 @@ function keep(at, k) {
   places[at % places.length].replaceChildren(m)
 }
 keep(0, 0)
-// version B keeps no places beside her: two arrows go back and forth among what has been made
+// version B keeps no places beside her: two arrows go back and forth among what has been made, and after the last one the right arrow makes another
 const ind = $('.nav.ind'), ava = $('.nav.ava')
 let at = 0
-function arrows() { if (!vb || !n) return; ind.hidden = ava.hidden = false; ind.disabled = busy || at <= Math.max(0, n - P.length + 1); ava.disabled = busy || at >= n }
+function arrows() { if (!vb || !n) return; ind.hidden = ava.hidden = false; ind.disabled = busy || at <= Math.max(0, n - P.length + 1); ava.disabled = busy }
 function go(d) {
   if (busy) return
   at += d
@@ -560,7 +618,7 @@ function go(d) {
   reveal(at % P.length)
   arrows()
 }
-ind.onclick = () => go(-1); ava.onclick = () => go(1)
+ind.onclick = () => go(-1); ava.onclick = () => at >= n ? again() : go(1)
 // pressed: the bar runs, then the picture is there and the credits are still zero
 function again() {
   if (busy) return
@@ -613,7 +671,7 @@ document.addEventListener('visibilitychange', state)
 new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
 // the download button that stays at hand: not over the first screen, the last one or the legal line, which have their own say
 const own = new Set([$('.su')]), hand = $('.sempre'), here = new IntersectionObserver(e => { e.forEach(x => own[x.isIntersecting ? 'add' : 'delete'](x.target)); hand.classList.toggle('su-b', !own.size) }, { threshold: .3 })
-;['.su', '.zeri', '.av', '.foot2'].forEach(x => here.observe($(x)))
+;['.su', '.av', '.foot2'].forEach(x => here.observe($(x)))
 // which invitation works: the name of the button, nothing about the person
 document.addEventListener('click', e => { const a = e.target.closest('a[data-from]'); if (a && window.umami && umami.track) try { umami.track('home_cta', { from: a.dataset.from, ab: vb ? 'b' : 'a' }) } catch {} })
 addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
@@ -694,17 +752,12 @@ function feed(i) {
 }
 let wide = innerWidth
 addEventListener('resize', () => { if (wide != innerWidth) { wide = innerWidth; if (q && q.go) q.go() } })
-// the video plays where it is: nothing moves, nothing changes place (the owner, 2026-12-24)
-function stage(c) {
-  $$('.bx.on').forEach(b => b.classList.remove('on'))
-  c.classList.add('on')
-}
 // the player of a video, with its bar and what comes at the end
 function player(i, v, next) {
   const a = $('a', V[i]), im = $('img', a), title = im.alt, poster = im.getAttribute('src'), p = document.createElement('div')
   p.className = 'pp'
   p.innerHTML = `<div class="co"><button class="pg" aria-label="${"Pause"}">${ic(PAU)}</button><input type="range" min="0" max="1000" value="0" aria-label="${"Position dans la vidéo"}"><button class="au" aria-label="${"Couper le son"}">${ic(ON)}</button><button class="sf"></button><button class="xx" aria-label="${"Fermer"}">${ic(X)}</button></div>
-<div class="fi"><b></b><a class="b fa" data-from="video">${"À vous de jouer, c’est gratuit"}</a><button class="nx2">${"Vidéo suivante"}</button><button class="an">${"Revoir"}</button><p>${"Partager cette vidéo"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"Copier le lien"}</button></div></div>`
+<div class="fi"><b></b><a class="b fa" data-from="video">${"Télécharger Anymatix"}</a><button class="nx2">${"Vidéo suivante"}</button><button class="an">${"Revoir"}</button><p>${"Partager cette vidéo"}</p><div>${['WhatsApp', 'Facebook', 'X', 'Telegram', 'LinkedIn', 'Reddit'].map(x => `<button class="sh">${x}</button>`).join('')}<button class="lk">${"Copier le lien"}</button></div></div>`
   p.prepend(v)
   $('.fi b', p).textContent = title
   $('.fa', p).href = mine.href
@@ -718,6 +771,11 @@ function player(i, v, next) {
   p.sound = () => { s.innerHTML = ic(v.muted ? OFF : ON); s.setAttribute('aria-label', v.muted ? "Activer le son" : "Couper le son") }
   s.onclick = () => { quiet = v.muted = !v.muted; p.sound() }
   v.onended = () => p.classList.add('finito')
+  // it says at once that it was pressed: the play sign grows and goes, and a ring turns as long as the film is not moving yet
+  const go1 = document.createElement('i'); go1.className = 'via1'; go1.setAttribute('aria-hidden', 'true'); p.append(go1)
+  p.classList.add('attende')
+  v.addEventListener('timeupdate', () => { if (v.currentTime > .05) p.classList.remove('attende') })
+  v.addEventListener('waiting', () => p.classList.add('attende'))
   $('.xx', p).onclick = leave
   $('.an', p).onclick = () => { v.currentTime = 0; v.play() }
   $('.nx2', p).onclick = next
@@ -734,9 +792,12 @@ function player(i, v, next) {
   $('.lk', p).onclick = x => navigator.clipboard.writeText(u).then(() => { x.target.textContent = "Lien copié" }, () => prompt("Copier le lien", u))
   return p
 }
+let from0
 function open(i) {
   i = (i + V.length) % V.length
   const was = q && q.p.classList.contains('fs'), b = V[i]
+  if (!q) from0 = document.activeElement
+  const was0 = !!q
   close()
   if (innerWidth <= 800 || innerHeight <= 500) {
     const from = b.getBoundingClientRect(), p = (feed(i), q.p), to = p.getBoundingClientRect()
@@ -744,25 +805,29 @@ function open(i) {
     if (!(history.state || {}).video) history.pushState({ video: 1 }, '')   // the phone's back button closes the video
     return
   }
-  stage(b)
-  const v = document.createElement('video')
+  const v = document.createElement('video'), w = document.createElement('div')
   v.playsInline = true
-  const shown = V.filter(x => x.offsetParent)   // on a computer the next one is the next of those on the page
-  const p = player(i, v, () => open(V.indexOf(shown[(shown.indexOf(b) + 1) % shown.length])))
-  b.append(p)
-  q = { p, b, v, f: $('.sf', p) }
+  // on a computer the video has its own place, in the middle, and the page behind goes dark (the owner, 2026-12-24)
+  const p = player(i, v, () => open(i + 1))
+  const freccia = (c, n, d, k) => { const x = document.createElement('button'); x.className = 'fr ' + c; x.setAttribute('aria-label', n); x.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`; x.onclick = () => open(i + k); return x }
+  w.className = was0 ? 'luce ferma0' : 'luce'
+  w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', $('img', b).alt)
+  w.append(freccia('fi1', "Précédent", 'M15 5l-7 7 7 7', -1), p, freccia('fa1', "Suivant", 'M9 5l7 7-7 7', 1))
+  document.body.append(w)
+  w.end = () => { if (from0 && from0.isConnected) from0.focus({ preventScroll: true }) }
+  q = { p, b, v, w, f: $('.sf', p) }
   full(!!was || turn.matches)
+  w.tabIndex = -1; w.focus({ preventScroll: true })
   v.play().catch(() => {})
-  const top = b.offsetTop + b.parentElement.getBoundingClientRect().top, end = top + b.offsetHeight
-  if (!p.classList.contains('fs') && (top < 64 || end > innerHeight)) scrollBy({ top: (top + end - innerHeight - 64) / 2, behavior: calm ? 'auto' : 'smooth' })
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('.bx>a')
+  const a = e.target.closest('.bx>a'), r = e.target.closest('.riga:not(.tutti)')
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(V.indexOf(a.parentElement)) }
-  else if (q && e.isTrusted && e.target.isConnected && !e.target.closest('.pp')) leave()
+  else if (r && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(V.findIndex(b => $('a', b).getAttribute('href') == r.getAttribute('href'))) }
+  else if (q && e.isTrusted && e.target.isConnected && !e.target.closest('.pp, .fr')) leave()
 })
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full(false) })
-addEventListener('keydown', e => { if (e.key == 'Escape' && q) q.p.classList.contains('fs') ? full(false) : leave() })
+addEventListener('keydown', e => { if (q && /^Arrow(Left|Right)$/.test(e.key) && $('.luce') && e.target.type != 'range') $(e.key == 'ArrowLeft' ? '.fi1' : '.fa1').click(); if (e.key == 'Escape' && q) q.p.classList.contains('fs') ? full(false) : leave() })
 turn.addEventListener('change', () => {
   if (!q) return
   if (turn.matches && !q.p.classList.contains('fs')) { turned = true; full(true) }
