@@ -44,7 +44,6 @@ html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/instrument-sans-latin-wght.woff2') format('woff2')}
 *{box-sizing:border-box;margin:0}
 *{box-sizing:border-box;margin:0}
-.dl{display:inline-block;margin-top:22px;background:var(--rosso);color:#fff;font:600 13.5px 'Instrument Sans';padding:9px 18px;border-radius:7px;}
 .film{position:relative;background:#050505;border-radius:10px;padding:13px 0;overflow:hidden}
 .film::before,.film::after{content:"";position:absolute;left:6px;right:6px;height:6px;background:repeating-linear-gradient(90deg,#2b2b2e 0 7px,transparent 7px 14px);border-radius:1px}
 .film::before{top:4px}
@@ -53,6 +52,7 @@ html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .
 .film .play{position:absolute;left:10px;bottom:20px;width:26px;height:26px;border-radius:50%;background:var(--rosso);display:grid;place-items:center;}
 .film .play::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
 @keyframes fadein{to{opacity:1}}
+.watch{font:600 15px var(--f);color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
 .more{display:inline-block;margin-top:10px;color:var(--ink);font:600 15px 'Instrument Sans';border-bottom:1px solid var(--ink);text-decoration:none}
 .foot2{text-align:center;padding:90px 32px 70px;color:var(--ink2);font-size:13.5px}
 .foot2 .by{margin-top:8px;color:var(--ink2)}
@@ -60,8 +60,6 @@ html:is([lang='de'], [lang='fr'], [lang='es'], [lang='it']) :is(h1, h2, h3, b, .
 .foot2 .flinks a{color:inherit;text-decoration:none}
 .foot2 .flinks a:hover{color:var(--ink)}
 .foot2 .legal{font-size:12.5px;color:var(--ink2)}
-a.dl{text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2s}
-a.dl:hover{background:var(--rosso);}
 @keyframes beacon{0%{transform:scale(.4);opacity:1}70%,100%{transform:scale(1.9);opacity:0}}
 @keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes tilepulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
@@ -107,60 +105,31 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--carta);-webkit-font-smoothing:antialiased}
 h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
 .gal h2,.sv h2,.av h2{font-size:clamp(44px,6.6vw,112px);line-height:.95}
-.su a,.gal a,.sv a,.av a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-.su img,.gal img{display:block}
+.gal a,.sv a,.av a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.gal img{display:block}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .b{display:inline-block;border:0;border-radius:999px;background:var(--ink);color:var(--carta)!important;font-weight:600;font-size:18px;line-height:1;padding:18px 28px;text-decoration:none}
 .b:hover{background:#3a2f25}.b:active{transform:scale(.96)}
-
 /* the bar: src/lib/TopBar.svelte is the same one, change both together */
 .topbar{position:absolute;z-index:40;left:var(--m);right:var(--m);top:18px;display:flex;align-items:center;gap:26px;font-size:16px;font-weight:500}
 .topbar .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.03em;margin-inline-end:14px;color:inherit;text-decoration:none}
 .topbar .mk{width:30px;height:30px;display:block;border-radius:50%}
 .topbar a{color:inherit;text-decoration:none}.topbar .no:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .topbar .langsw{margin-inline-start:auto}.topbar .b{font-size:15px;padding:12px 18px}
-
 /* first screen */
-.su{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden}
-.su,.topbar{--ink:#15181c;--ink2:#15181cc4;--carta:#fff;color:var(--ink)}.su{background:var(--lei)}
-.foto{position:absolute;right:0;top:0;bottom:0;width:46%;-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
-.foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 0;visibility:hidden}
-.foto>.gi{visibility:visible}.foto>.on{visibility:visible;z-index:1}.foto>.gi~.on,.foto>.on:has(~.gi){animation:sc .26s cubic-bezier(.3,0,.2,1)}
+.topbar{--ink:#15181c;--ink2:#15181cc4;--carta:#fff;color:var(--ink)}
 @keyframes sc{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.di{position:absolute;z-index:2;left:var(--m);top:clamp(78px,11.5vh,126px);bottom:clamp(24px,5vh,52px);width:56%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 h1{font-size:calc(clamp(56px,min(10.2vw,18vh),180px)*var(--h1));line-height:.9}
-.so{font-size:clamp(20px,2.05vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin:2vh 0 2.2vh}
-.az{width:100%;max-width:740px;display:flex;gap:12px}.az .ri{flex:1 1 0;min-width:0;justify-content:center;font-size:clamp(34px,6vh,54px)}
 /* after two tries, the invitation: the button stops calling and the other one speaks */
-.tu{flex:1.15 1 0;min-width:0;display:grid;place-items:center;padding:0 16px;font-size:clamp(19px,2.7vh,25px);line-height:1.1;white-space:normal!important;text-wrap:balance;animation:tu .28s cubic-bezier(.2,.8,.2,1)}.tu[hidden]{display:none}@keyframes tu{from{opacity:0;transform:translateX(30px)}}
-.due .ri{font-size:clamp(26px,4.2vh,40px);animation:none}
+@keyframes tu{from{opacity:0;transform:translateX(30px)}}
 .sempre{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--rosso);color:#fff!important;font-size:19px;padding:19px 30px;transform:translate(-50%,120px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}.sempre.su-b{transform:translate(-50%,0);visibility:visible}.sempre:hover{background:#b81834}
 body:has(.pp) .sempre{display:none}
-.ri{border:0;border-radius:999px;background:var(--rosso);color:#fff;font-weight:700;font-size:clamp(26px,4.2vh,38px);letter-spacing:-.045em;line-height:1;padding:.6em 1em .64em .8em;display:flex;align-items:center;gap:.36em;white-space:nowrap;transition:transform .09s,background .09s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.ri svg{width:.95em;height:.95em;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.ri:hover{background:#b81834}.ri:hover svg{transform:rotate(90deg)}
 /* the prompt is there, it is waiting for you */
-.ri.ora{animation:ora 1.3s ease-in-out infinite}@keyframes ora{50%{transform:scale(1.035)}}.ri.ora:active{animation:none}
-.ri:active,.ri.giu{transform:scale(.92);background:#a01429}.ri.giu svg{transform:rotate(180deg)}
-
+@keyframes ora{50%{transform:scale(1.035)}}
 /* the prompt waits right above the button that makes it */
-.conta{font-size:clamp(24px,2.5vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.15;margin:clamp(22px,6.5vh,72px) 0 clamp(12px,2vh,20px);white-space:nowrap}
-.conta i{font-style:normal;color:var(--rosso)}
-.conta span::after{content:"";display:inline-block;width:3px;height:.95em;margin-left:4px;vertical-align:-.12em;background:var(--ink);animation:cu .9s steps(1) infinite}
 @keyframes cu{50%{opacity:0}}
-.cr{position:absolute;z-index:3;right:var(--m);bottom:clamp(18px,3.4vh,36px);text-align:right;font-weight:700;letter-spacing:-.04em;line-height:1}
-.cr b,.cr span{display:block}.cr p{font-size:clamp(20px,1.7vw,27px)}
-.cr b{font-size:clamp(44px,4.2vw,66px);line-height:.95;font-variant-numeric:tabular-nums}
-.cr .ze{margin-top:14px;color:var(--rosso);font-size:clamp(22px,1.9vw,30px)}
-.cr .ze b{font-size:clamp(110px,min(12.5vw,22vh),210px);line-height:.8;margin-bottom:.06em;transform-origin:100% 100%}
 .batte{animation:ba .2s ease-out}@keyframes ba{40%{transform:scale(1.09)}}
-
 /* the two questions everybody has, right after the first screen */
-.dopo{padding:var(--v) var(--m) 0}
-.dopo dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,90px)}
-.dopo dt{font-weight:700;font-size:clamp(26px,3vw,48px);letter-spacing:-.04em;line-height:1.05;margin-bottom:.4em;color:var(--pesca)}
-.dopo dd{margin:0;font-size:clamp(19px,1.75vw,27px);line-height:1.4;max-width:26em}
-
 /* the videos */
 .gal{background:var(--chiaro);padding:var(--v) var(--m)}
 .gal h2,.sv h2{margin-bottom:clamp(30px,4vw,64px)}
@@ -202,7 +171,6 @@ body:has(.pp) .sempre{display:none}
 .ferma{overflow:hidden}
 .pp.fs{position:fixed;inset:0!important;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw!important;height:100dvh;animation:none}
 .fs .co{left:50%;right:auto;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));min-width:min(100vw,320px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
-
 /* on a phone the video grows to the middle and the others almost go away */
 .velo{position:fixed;inset:0;z-index:50;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;background:var(--chiaro);animation:ve .2s}.velo::-webkit-scrollbar{display:none}
 .tl{--w:min(100vw - 20px,(100dvh - 56px)*9/16);height:calc(var(--w)*16/9 + 10px);box-sizing:border-box;display:grid;place-items:center;padding:5px 0;scroll-snap-align:center;scroll-snap-stop:always}.velo input{touch-action:none}
@@ -211,7 +179,6 @@ body:has(.pp) .sempre{display:none}
 .velo .pp{position:relative;inset:auto;width:var(--w);aspect-ratio:9/16;border-radius:20px;overflow:hidden}
 .velo .pp.fs{position:fixed;aspect-ratio:auto;border-radius:0}
 .velo .co button{width:46px;height:46px}.velo .co svg{width:25px;height:25px}
-
 /* what do I need */
 .sv{background:var(--chiaro);padding:var(--v) var(--m)}
 .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,70px)}
@@ -219,7 +186,6 @@ body:has(.pp) .sempre{display:none}
 .tre p{font-size:clamp(18px,1.45vw,22px);line-height:1.35;margin-bottom:10px}
 .tre .pi{font-size:16px;color:var(--ink2);margin-top:18px}
 .sp{margin-top:clamp(30px,3.6vw,56px);font-size:clamp(17px,1.3vw,20px);line-height:1.45;max-width:46em}
-
 /* how do I get it */
 .sp+.sp{margin-top:12px}
 .av{padding:var(--v) var(--m);border-top:1px solid #eef1f42e;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(34px,5vw,90px);align-items:end}
@@ -229,7 +195,6 @@ body:has(.pp) .sempre{display:none}
 .av li{counter-increment:a;position:relative;padding:16px 0 16px 44px;font-size:18px;border-top:2px solid var(--ink)}
 .av li:before{content:counter(a);position:absolute;left:0;font-weight:700;font-size:24px;line-height:1.2;color:var(--rosso)}
 .av li b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.035em}
-
 /* the sections of the page as it was */
 .gal h2:has(+.gu){margin-bottom:14px}.gu{color:var(--pesca);font-size:clamp(20px,1.9vw,29px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-bottom:clamp(26px,3.4vw,52px)}
 /* the offer: the zero of the first screen, three times */
@@ -255,7 +220,6 @@ body:has(.pp) .sempre{display:none}
 :lang(ja) .gal h2,:lang(ja) .sv h2,:lang(ja) .av h2,:lang(ko) .gal h2,:lang(ko) .sv h2,:lang(ko) .av h2{font-size:clamp(36px,5.2vw,84px)}
 html[lang=de]{--h1:.86}html[lang=fr]{--h1:.72}html[lang=es]{--h1:.84}html[lang=ja],html[lang=ko]{--h1:.74}
 html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
-
 @media(max-width:1150px){.topbar .langsw summary span{display:none}.gr{grid-template-columns:repeat(4,1fr)}.altri{grid-column:1/-1;grid-row:auto;padding:clamp(14px,2vw,26px) 0 0}}
 @media(max-width:800px){
 .topbar{top:12px;left:18px;right:18px;gap:16px}.topbar .no{display:none}
@@ -265,61 +229,26 @@ html:is([lang=ja],[lang=ko]) h1{line-height:1.08!important}
 /* A phone held upright: everything in the part of the screen no browser bar ever covers (100svh), whichever side the bar is on.
    The words, she whole with the numbers at her sides, the prompt, and one button: nothing else to look at. */
 @media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
-.su{--tasti:64px;--pie:calc(12px + env(safe-area-inset-bottom,0px));height:calc(100vh - 90px);height:100svh;min-height:440px;max-height:900px;padding:64px 18px var(--pie);display:flex;flex-direction:column}
-.di{display:contents}
 h1{order:1;font-size:calc(min(16.6vw,10.4svh)*var(--h1))}
-.so{order:2;margin:7px 0 0;font-size:clamp(15px,4.6vw,20px)}
-.foto{order:3;position:relative;inset:auto;flex:1;min-height:0;width:auto;margin:6px -18px 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000);mask:linear-gradient(#0000,#000 14px calc(100% - 34px),#0000)}
-.foto>*{left:50%;right:auto;width:auto;aspect-ratio:768/1344;height:142%;max-width:none;translate:-52% 0;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
-.conta{order:4;margin:10px 0 0;font-size:clamp(15px,4.6vw,20px);line-height:23px;height:23px}
-.az{order:6;margin-top:12px;max-width:none;height:var(--tasti)}.az .ri{height:100%;padding:0 8px;font-size:31px}.az.due .ri{font-size:21px}.tu{font-size:17px}
-.cr{left:18px;right:18px;bottom:calc(var(--pie) + var(--tasti) + 51px);display:flex;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
-.cr p,.cr .ze{font-size:15px;margin:0}.cr .ze{text-align:right}.cr .ze span{width:min-content;margin-left:auto}
-.cr b{font-size:clamp(34px,6.6svh,46px)}.cr .ze b{font-size:clamp(58px,12svh,84px);margin-bottom:.06em}
-html[lang=ja] .cr .ze span{width:5em}
 }
 @media(max-width:800px){.zeri div{grid-template-columns:1fr;gap:26px}.zeri p{display:grid;grid-template-columns:86px 1fr;column-gap:16px}.zeri b{font-size:132px;grid-row:1/3}.zeri strong{margin:0 0 4px;align-self:end;font-size:30px}}
 @media(max-width:350px){.topbar{gap:8px}.topbar .brand{margin-inline-end:0}.topbar .b{padding-inline:12px}}
 /* a phone on its side */
 @media(max-height:500px) and (orientation:landscape){
-.su{height:calc(100vh - 40px);height:100svh;min-height:270px}
 .topbar{top:10px}.topbar .b{padding:10px 16px}
-.di{top:58px;bottom:14px;width:60%}
 h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
-.so{font-size:clamp(15px,2.2vw,20px);margin:6px 0 0}
-.az .ri{flex:none;font-size:24px}.tu{flex:none;font-size:17px;padding:0 22px}
-.conta{margin:auto 0 8px;font-size:17px}
-.foto{right:0;width:clamp(330px,46%,420px);overflow:hidden;-webkit-mask:none;mask:none}
-.foto>*{left:44%;right:auto;width:auto;aspect-ratio:768/1344;height:112%;max-width:none;translate:-50% 0;object-position:50% 0;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000)}
 .topbar .langsw summary span{display:none}
-.cr{bottom:14px}.cr .ze span{width:min-content;margin-left:auto}html[lang=ja] .cr .ze span{width:5em}.cr p,.cr .ze{font-size:15px}.cr .ze{margin-top:8px}.cr b{font-size:32px}.cr .ze b{font-size:70px}
 }
 /* what is left out of those screens comes right after; Safari shows the page behind its floating bar, so nothing starts there */
 @media(max-width:800px),(max-height:500px) and (orientation:landscape){
-.dopo{padding-top:max(72px,100lvh - 100svh + 36px)}
-.dopo dl{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
 }
-@media(prefers-reduced-motion:reduce){.su *,.gal *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.gal *{animation:none!important;transition:none!important}}
 .b{text-align:center;white-space:nowrap}
 .opens-badge,a.dl{box-shadow:none!important}
-
 /* 2026-12-24, Vincenzo on the first screen: "feeling: only fans", "vaporware". A girl cut out on a skin-coloured page reads as her page.
    So: black as the rest, and she is a result inside a window of the app; right below, the app's real window. */
-.su{background:#15181c}.su,.topbar{--ink:#eef1f4;--ink2:#eef1f4c4;--carta:#15181c}.topbar .b:hover,.su .b:hover{background:#fff}
-.su .foto{-webkit-mask:none;mask:none;overflow:hidden;border-radius:18px;background:var(--lei);right:var(--m);top:clamp(78px,11.5vh,126px);bottom:clamp(24px,5vh,52px);width:min(40%,(100svh - 150px)*.66)}
-.su .foto>*{-webkit-mask:none;mask:none}
-.su .foto::after{content:"Anymatix";position:absolute;z-index:2;left:0;right:0;top:0;height:34px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;background:#1b1e23;color:#eef1f4;font-size:13px;font-weight:600;letter-spacing:0}
-.cr{color:#15181c;right:calc(var(--m) + 22px);bottom:calc(clamp(24px,5vh,52px) + 20px)}
+.topbar{--ink:#eef1f4;--ink2:#eef1f4c4;--carta:#15181c}.topbar .b:hover{background:#fff}
 .app{margin:var(--v) 0 0}.app img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #eef1f42e}.app figcaption{margin-top:14px;font-size:clamp(17px,1.5vw,22px);color:var(--ink2)}
-@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
-.su .foto{position:relative;inset:auto;width:auto;margin:8px 0 0;border-radius:16px}
-.su .foto::after{height:28px;font-size:12px}
-.cr{left:32px;right:32px;bottom:calc(var(--pie) + var(--tasti) + 51px)}
-}
-@media(max-height:500px) and (orientation:landscape){
-.su .foto{top:58px;bottom:14px;right:18px;width:clamp(230px,34%,340px)}
-.cr{right:34px;bottom:26px}
-}
 /* 2026-12-24, Vincenzo: "la versione ancora online era già branded". The colours are the live home's: #15181c, #1b1e23, #eef1f4, crimson #d21d3d. */
 /* the whole jobs: four things made with it, each with its example (Vincenzo, 2026-12-24: "microdrama, ugc, speak another language, tutorial sono casi d'uso") */
 .casi{padding-top:0}.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,26px)}
@@ -329,42 +258,21 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 @media(max-width:800px){.cg{grid-template-columns:1fr 1fr;row-gap:30px}}
 /* the bar's button is crimson, as on the home that is online; her picture starts under the window's bar, so her head is whole */
 .topbar .b{background:var(--rosso);color:#fff!important}.topbar .b:hover{background:#b81834}
-.su .foto>*{top:34px;height:calc(100% - 34px)}
-@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.su .foto>*{top:28px;height:142%}}
-@media(max-height:500px) and (orientation:landscape){.su .foto>*{top:34px;height:112%}}
 /* 2026-12-24, Vincenzo: no "Anymatix" caption on her picture; she looked cut at the top (her hair touches the picture's edge), so the
    picture starts lower and fades into its own backdrop on every side; the button says Create, with a play mark that does not turn. */
-.su .foto::after{content:none}
-.ri:hover svg,.ri.giu svg{transform:none}
-.su .foto>*{top:7%;height:93%;-webkit-mask:linear-gradient(#0000,#000 9%);mask:linear-gradient(#0000,#000 9%)}
-@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
-.su .foto>*{top:7%;height:138%;-webkit-mask:linear-gradient(#0000,#000 6%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 6%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-composite:intersect}
-.so{font-size:clamp(14px,4.1vw,19px);line-height:1.2}
-}
-@media(max-height:500px) and (orientation:landscape){.su .foto>*{top:6%;height:110%;-webkit-mask:linear-gradient(#0000,#000 8%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 8%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-composite:intersect}}
 .tanto .tutte{display:inline-block;margin-top:clamp(24px,3vw,44px)}
 /* 2026-12-24, Vincenzo: when "Do it yourself" appears, the red button must still say it can be pressed. It keeps calling (the pulse of .ora)
    and stays the full one; the invitation beside it is an outline. */
-.due .ri.ora{animation:ora 1.3s ease-in-out infinite}.due .ri.ora:active{animation:none}
-.su .tu{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)!important}.su .tu:hover{background:var(--ink);color:var(--carta)!important}
-@media(max-width:800px){.az.due .ri{font-size:25px;flex:1.15 1 0}.az.due .tu{flex:1 1 0;font-size:16px}}
 .app img{width:min(100%,860px)}
 /* 2026-12-24, Vincenzo: "la sfumatura in alto fa schifo". No fade and no offset at the top: the picture as it is, from its own edge. */
-.su .foto>*{top:0;height:100%;-webkit-mask:none;mask:none}
-@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.su .foto>*{top:0;height:142%;-webkit-mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000)}}
-@media(max-height:500px) and (orientation:landscape){.su .foto>*{top:0;height:112%;-webkit-mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000)}}
 /* the app itself above each of the two answers: the keyframes card, and the screen where you choose your computer (free) or a rented card */
-.dopo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#0b0b0c;border-radius:14px;border:1px solid #eef1f42e;margin-bottom:clamp(18px,2vw,30px)}
-.dopo div:nth-child(2) img{object-fit:cover}
 /* 2026-12-24, Vincenzo: the videos overflowed a 27-inch screen, and they must not change place. Five equal tiles, each shorter than the
    screen, and the words with the button under them. The two pictures of the app: each in its own shape, the same height. */
-.dopo img,.dopo div:nth-child(2) img{width:auto;max-width:100%;height:clamp(300px,46vh,520px);aspect-ratio:auto;object-fit:contain;background:none;border:0}
 @media(min-width:801px){
 .gr{grid-template-columns:repeat(5,1fr);max-width:calc((100vh - 170px)*2.8125 + 80px)}
 .bx.g{grid-column:auto;grid-row:auto;aspect-ratio:9/16}.g .pl{width:19%}.g .du{font-size:13px}
 .altri{grid-column:1/-1;grid-row:auto;align-self:auto;padding:clamp(14px,1.6vw,28px) 0 0;display:flex;align-items:center;justify-content:space-between;gap:40px}.altri p{margin:0;max-width:24em}.altri .b{flex:none}
 }
-@media(max-width:800px){.dopo img,.dopo div:nth-child(2) img{height:auto;max-height:62vh}}
 /* the end of a video inside a small tile on a computer: everything fits, sized on the tile */
 @media(min-width:801px) and (min-height:501px){
 .pp:not(.fs){container-type:inline-size}
@@ -376,6 +284,59 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .pp:not(.fs) .fi div{gap:clamp(3px,1.8cqw,6px)}
 }
 @media(min-width:801px) and (max-width:1100px){.gr{grid-template-columns:repeat(3,1fr);max-width:none}.altri{grid-column:3;align-self:end;flex-direction:column;align-items:flex-start;gap:20px;padding:0 0 0 8px}}
+
+/* ---- the first screen (the owner, 2026-12-24: "non so cosa cazzo sia, chiudo", "ma resta pro"): on the left what it is and what it costs;
+   on the right a video player: press play on her, the bar runs, zero credits used, infinite generations left ---- */
+.su{position:relative;box-sizing:border-box;min-height:min(100svh,1080px);padding:96px var(--m) 40px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(36px,4.6vw,96px);align-items:center;max-width:1900px;margin:0 auto}
+.dom{margin:0 0 .5em;font-size:clamp(19px,1.5vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#c9ced4}
+.su h1{margin:0;font-size:clamp(38px,min(4.5vw,8.6svh),92px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+.so{margin:clamp(12px,1.2vw,22px) 0 clamp(22px,min(2.8vw,4.6svh),54px);font-size:clamp(18px,1.4vw,26px);line-height:1.4;max-width:25em;color:#c9ced4}
+.cos{margin:0;font-size:clamp(32px,3.2vw,62px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.su .di .b{font-size:clamp(18px,1.2vw,22px);padding:20px 30px}
+.win{display:flex;flex-direction:column;height:min(calc(100svh - 150px),880px);min-height:430px;background:#0f1114;border:1px solid #eef1f426;border-radius:18px;overflow:hidden}
+.pal{position:relative;flex:1;min-height:0;display:flex;gap:clamp(8px,.8vw,14px);padding:clamp(12px,1.1vw,20px)}
+.fatte{flex:1;min-width:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:clamp(5px,.55vw,10px)}
+.fatte i{display:block;border-radius:8px;background:#1b1e23;overflow:hidden}.fatte img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:fa .3s cubic-bezier(.2,.8,.2,1)}@keyframes fa{from{opacity:0;transform:scale(.8)}}
+.vid{flex:none;position:relative;height:100%;aspect-ratio:768/1344}.foto{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:var(--lei)}
+.foto>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.foto>.gi{visibility:visible}.foto>.on{visibility:visible;z-index:1}.foto>.gi~.on,.foto>.on:has(~.gi){animation:sc .26s cubic-bezier(.3,0,.2,1)}
+.ri{position:absolute;z-index:3;inset:0;width:100%;border-radius:10px;border:0;background:none;padding:0;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.tondo{width:clamp(76px,13svh,124px);aspect-ratio:1;border-radius:50%;background:var(--rosso);color:#fff;display:grid;place-items:center;transition:transform .12s,background .12s,opacity .15s}
+.tondo svg{width:46%;height:46%;display:block;margin-left:5%}
+.ri:hover .tondo{background:#b81834;transform:scale(1.06)}.ri:active .tondo{background:#a01429;transform:scale(.93)}.ri:focus-visible{outline-offset:-6px}
+.ri.ora .tondo{animation:ora 1.3s ease-in-out infinite}@keyframes ora{50%{transform:scale(1.08)}}
+.ri.via .tondo{opacity:0;transform:scale(.7)}
+.barra{position:absolute;z-index:2;left:50%;top:50%;width:64%;height:10px;margin:-5px 0 0;transform:translateX(-50%);border-radius:9px;background:#0f1114;box-shadow:0 0 0 7px #0f1114;overflow:hidden}.barra[hidden]{display:none}
+.barra i{display:block;height:100%;border-radius:9px;background:var(--rosso);transform-origin:0 0;animation:ba 1.28s cubic-bezier(.3,.1,.3,1) both}@keyframes ba{0%{transform:scaleX(0)}35%{transform:scaleX(.42)}60%{transform:scaleX(.55)}100%{transform:scaleX(1)}}
+.conta{margin:0;padding:clamp(11px,.9vw,16px) clamp(16px,1.3vw,24px);background:#1b1e23;border-top:1px solid #eef1f41f;font-size:clamp(17px,1.25vw,23px);font-weight:500;line-height:1.3;color:var(--ink)}
+.conta i{font-style:normal;font-weight:500;color:#c9ced4;margin-right:.6em}
+.conta span::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.14em;background:currentColor;animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.az{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;box-sizing:border-box;padding:12px clamp(16px,1.3vw,24px);background:#1b1e23;border-top:1px solid #eef1f41f}
+.esito{margin:0;font-size:clamp(17px,1.25vw,23px);line-height:1.25;color:var(--ink)}.esito b,.esito span{display:block}.esito b{font-size:clamp(23px,1.9vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1.1}.esito b[hidden]{display:none}
+.esito.batte b{animation:es .34s cubic-bezier(.2,.8,.2,1)}@keyframes es{from{opacity:0;transform:translateY(10px)}}
+.su .tu{flex:none;text-align:center;max-width:10em;padding:14px 22px;font-size:clamp(16px,1.15vw,20px);line-height:1.12;text-wrap:balance;animation:tu .28s cubic-bezier(.2,.8,.2,1)}
+.su .tu[hidden]{display:none}@keyframes tu{from{opacity:0;transform:translateX(30px)}}
+/* a phone upright: the two answers, then the player, whole inside the first screen */
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
+.su{display:flex;flex-direction:column;align-items:stretch;gap:0;height:calc(100vh - 90px);height:100svh;min-height:440px;max-height:920px;padding:68px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.di>*{order:0!important}.esito span{font-size:14px}.di{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45em;margin-bottom:11px}.dom{margin:0;flex:0 0 auto;font-size:clamp(14px,min(4.2vw,2.5svh),19px)}.di>.dom:first-child{flex-basis:100%;margin-bottom:3px}
+.su h1{flex:0 0 100%;font-size:clamp(25px,min(8.6vw,5.2svh),50px);line-height:1;margin-bottom:9px}
+.so,.di>.b{display:none}.cos{margin:0;font-size:clamp(18px,min(5.6vw,3.3svh),28px);line-height:1.1}
+.win{flex:1;height:auto;min-height:0;border-radius:16px}.fatte{grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}.fatte i:last-child{display:none}.pal{padding:8px}.tondo{width:clamp(56px,11svh,88px)}
+.conta{padding:8px 13px;font-size:16px;white-space:nowrap;overflow:hidden}
+.az{min-height:62px;padding:8px 13px;gap:10px}.esito{font-size:15px}.esito b{font-size:20px}.su .tu{font-size:15px;padding:11px 14px;max-width:8.6em}
+}
+/* a phone on its side */
+@media(max-height:500px) and (orientation:landscape){
+.su{height:100svh;min-height:270px;padding:56px 18px 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.dom{font-size:14px;margin-bottom:2px}.su h1{font-size:clamp(22px,3.5vw,34px);margin-bottom:12px}.so,.di>.b{display:none}.cos{font-size:22px;margin:0}
+.win{height:100%;min-height:0;border-radius:12px}.pal{padding:6px}.tondo{width:58px}
+.conta{padding:4px 12px;font-size:14px}.az{min-height:48px;padding:5px 12px}.esito{font-size:13px}.esito b{font-size:17px}.su .tu{font-size:14px;padding:9px 13px;max-width:none}
+}
+@media(max-width:800px) and (max-height:560px) and (orientation:portrait){.esito b:not([hidden])+span{display:none}.esito,.esito b{font-size:16px}.az{min-height:50px;padding:5px 10px}.su .tu{font-size:13px;padding:8px 10px;max-width:9.5em}.conta{font-size:14px;padding:5px 10px}}
+.boh{font-size:clamp(20px,1.9vw,32px);line-height:1.35;max-width:32em;margin:calc(-1*clamp(10px,1.6vw,30px)) 0 clamp(30px,4vw,60px)}
+@media(prefers-reduced-motion:reduce){.su *{animation:none!important;transition:none!important}}
+@media(max-width:400px){.b.scarica:not(.sempre){white-space:normal;max-width:100%;box-sizing:border-box;text-align:center}}
 </style>
 </head>
 <body>
@@ -384,23 +345,23 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 </header>
 <a class="b sempre scarica" href="/prova/ja/download" data-from="bar">Anymatixを無料でダウンロード</a>
 <main class="su">
-  <div class="foto"></div>
   <div class="di">
-    <h1>何度でも失敗していい。</h1>
-    <p class="so">ローカルAIで写真も動画も音楽も。無料、クレジット不要。</p>
-    <p class="conta" aria-hidden="true"><i>プロンプト：</i> <span></span></p>
-    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg><span>作る</span></button><a class="b tu" href="/prova/ja/download" data-from="tries" hidden>自分でもやってみる（無料）</a></div>
+    <p class="dom">これは何？</p>
+    <h1>書いた言葉から写真、動画、曲を作るアプリ。</h1>
+    <p class="so">名前はAnymatix。ダウンロードすれば、自分のWindows、Mac、Linuxで動きます。</p>
+    <p class="dom">いくらかかる？</p>
+    <p class="cos">0円！無料です。</p>
+    <p class="so">1回ごとの料金はなし。好きなだけ失敗できます。</p>
+    <a class="b scarica" href="/prova/ja/download" data-from="hero">Anymatixを無料でダウンロード</a>
   </div>
-  <div class="cr"><p><b class="pr">1</b><span>回目</span></p><p class="ze"><b>0</b><span>クレジット使用</span></p></div>
+  <div class="win">
+    <div class="pal"><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="作る" hidden><i></i></div><button class="ri" type="button" aria-label="作る"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span></button></div><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <p class="conta" aria-hidden="true"><i>書く言葉：</i><span></span></p>
+    <div class="az"><p class="esito" aria-live="polite"><b hidden>使用クレジット0！</b><span>再生を押すと、作るところが見られます。</span></p><a class="b tu" href="/prova/ja/download" data-from="tries" hidden>自分でもやってみる（無料）</a></div>
+  </div>
 </main>
-<section class="dopo">
-    <dl>
-      <div><img src="/prova/home/casi/app-keyframes.webp" alt="" width="688" height="955" loading="lazy" decoding="async"><dt>「これは何？」</dt><dd>AIで写真、動画、声、曲を作るアプリです。ほしいものを書くと、クラウドを使わず自分のパソコンで作ります。</dd></div>
-      <div><img src="/prova/home/casi/app-costi.webp" alt="" width="1000" height="723" loading="lazy" decoding="async"><dt>「いくらかかる？」</dt><dd>0円！無料です。パソコンの性能が足りないときは、グラフィックカードを分単位で借りられます。</dd></div>
-    </dl>
-</section>
 <section class="gal" id="videos">
-  <h2>どんなことができる？</h2>
+  <h2>何ができる？</h2>
   <div class="gr">
     <div class="bx g"><a href="/prova/ja/video/photo-from-a-prompt/"><img src="/prova/home/v/ja/photo-from-a-prompt.webp" alt="プロンプトから写真を作る" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">0:33</span></a></div>
     <div class="bx"><a href="/prova/ja/video/video-from-a-prompt/"><img src="/prova/home/v/ja/video-from-a-prompt.webp" alt="プロンプトから動画を作る" width="540" height="960" loading="lazy" decoding="async"><i class="pl"></i><span class="du">1:19</span></a></div>
@@ -423,6 +384,11 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
     <div class="altri"><p>服を替える、背景を消す、キャラクターを作る、動画を文字に起こす、ほかにも。</p><a class="b" href="/prova/ja/blog#tutorials">すべてのチュートリアル</a></div>
   </div>
 </section>
+<section class="sv"><h2>でも、どんなパソコンが必要？</h2><p class="boh">自分のパソコンがわからなくても大丈夫。ダウンロードすれば、Anymatixが何ができるかを教えてくれます。</p><div class="tre">
+  <div><h3>NVIDIA搭載のパソコン</h3><p><b>16GB以上なら</b> すべてできます。</p><p><b>10GB以上なら</b> 写真、声、曲が作れます。動画は時間がかかります。</p><p>Anymatixのカードはすべてテスト済み。どれも動作します。</p><p class="pi">Windows 10、11、またはLinux。GBはグラフィックカードのメモリです。</p></div>
+  <div><h3>または Mac</h3><p><b>おすすめはグラフィックカードのレンタル。</b> アプリの中で借りて、動画も含めてすべて作れます。</p><p>Mac本体では、 <b>16GB以上で</b> Stable Diffusionの写真、 <b>48GB以上で</b> ほぼすべてができますが、動画は時間がかかります。</p><p class="pi">Appleチップ、macOS 13以降。</p></div>
+  <div><h3>ほかのパソコンなら？</h3><p><b>グラフィックカードを借りれば、</b> ノートパソコンでもアプリの中ですべてできます。</p><p class="pi">料金は自分のアカウントでRunPodに分単位で支払います。終わったら電源を切るだけです。</p></div>
+</div><p class="sp">AnymatixがComfyUIをインストールし、お使いのグラフィックボードに合ったモデルサイズをおすすめします。 </p><p class="sp"><b>ディスクの空き容量も。</b> アプリに約10GB、さらに選んだモデルの分が必要です。大きいものは1つで最大70GB。レンタルなら1GB未満で足ります。 <a href="/prova/ja/download">すべての要件</a></p></section>
 <section class="gal casi">
   <h2>Anymatixで作ったもの</h2>
   <div class="cg">
@@ -449,11 +415,6 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
   <div><p><b>0</b><strong>クレジット</strong>自分のパソコンなら、100回目でも無料。</p><p><b>0</b><strong>サブスク</strong>毎月の支払いも、クレジットカードもいりません。</p><p><b>0</b><strong>クラウド</strong>自分のパソコンで作ったものは、パソコンの中だけに。</p></div>
   <a class="b scarica" href="/prova/ja/download" data-from="zeros">Anymatixを無料でダウンロード</a>
 </section>
-<section class="sv"><h2>何が必要？</h2><div class="tre">
-  <div><h3>NVIDIA搭載のパソコン</h3><p><b>16GB以上なら</b> すべてできます。</p><p><b>10GB以上なら</b> 写真、声、曲が作れます。動画は時間がかかります。</p><p>Anymatixのカードはすべてテスト済み。どれも動作します。</p><p class="pi">Windows 10、11、またはLinux。GBはグラフィックカードのメモリです。</p></div>
-  <div><h3>または Mac</h3><p><b>おすすめはグラフィックカードのレンタル。</b> アプリの中で借りて、動画も含めてすべて作れます。</p><p>Mac本体では、 <b>16GB以上で</b> Stable Diffusionの写真、 <b>48GB以上で</b> ほぼすべてができますが、動画は時間がかかります。</p><p class="pi">Appleチップ、macOS 13以降。</p></div>
-  <div><h3>ほかのパソコンなら？</h3><p><b>グラフィックカードを借りれば、</b> ノートパソコンでもアプリの中ですべてできます。</p><p class="pi">料金は自分のアカウントでRunPodに分単位で支払います。終わったら電源を切るだけです。</p></div>
-</div><p class="sp">AnymatixがComfyUIをインストールし、お使いのグラフィックボードに合ったモデルサイズをおすすめします。 </p><p class="sp"><b>ディスクの空き容量も。</b> アプリに約10GB、さらに選んだモデルの分が必要です。大きいものは1つで最大70GB。レンタルなら1GB未満で足ります。 <a href="/prova/ja/download">すべての要件</a></p></section>
 <section class="av"><div><h2>どうすれば手に入る？</h2><a class="b scarica" href="/prova/ja/download" data-from="end">Anymatixを無料でダウンロード</a><small>Windows、Mac、Linuxに対応。 <a href="/prova/ja/download">Claudeにインストールを頼むこともできます</a></small><small>プライベート：お使いのWindows、Mac、Linuxパソコンの中で動作します。クラウドもクレジットカードも不要です。</small></div>
 <ol><li><b>ダウンロードする</b>約330MBです。</li><li><b>開く</b>必要なものは自動でインストールされます。</li><li><b>カードを選んで、ほしいものを書く</b>初回だけモデルをダウンロードします。あとは何度でも失敗していい。</li></ol></section>
 <footer class="foot2"><p class="fby">制作： <a href="https://make-become.github.io/" translate="no">make become</a></p><p class="flinks"><a href="/prova/ja/features">すべての機能</a> · <a href="/prova/ja/download">ダウンロード</a> · <a href="/prova/terms">利用規約</a> · <a href="/prova/privacy">プライバシー</a></p><p>このページの画像とクリップは、すべてAnymatixで作りました。</p><p class="legal" translate="no">Author: Vincenzo Ciancia — produced and distributed by Pagina 46 Italia S.r.l. unipersonale · VAT IT02579350469</p><p class="by" translate="no">by make become</p></footer>
@@ -529,25 +490,50 @@ function write(t, then) {
   const step = Math.max(1, Math.round(t.length / 13))
   typing = setInterval(() => { l += step; txt.textContent = t.slice(0, l); if (l >= t.length) { clearInterval(typing); then() } }, 24)
 }
-const mine = $('.tu'), next = $('.pr'), word = $('.pr+span'), zero = $('.ze b')
+const mine = $('.tu'), bar = $('.barra'), won = $('.esito b'), more = $('.esito span')
+let busy = false
+// what has been made stays beside the player: every press fills one more place
+const kept = $$('.fatte i')
+function keep(at, k) {
+  const places = kept.filter(x => x.offsetParent), m = document.createElement('img')
+  if (!places.length) return
+  m.src = `${H}${P[k][0]}.webp`; m.alt = ''
+  places[at % places.length].replaceChildren(m)
+}
+keep(0, 0)
+// pressed: the bar runs, then the picture is there and the credits are still zero
 function again() {
+  if (busy) return
+  busy = true
   n++
   const k = n % P.length
   clearInterval(typing)
   txt.textContent = P[k][1]
-  reveal(k)
-  left = P[k][2] ? P[k][2] + .7 : 1.6
-  R.classList.remove('ora')
-  next.textContent = n + 1
-  word.textContent = "回目"
-  if (n == 2) { mine.hidden = false; mine.parentElement.classList.add('due') }   // the hand is warm: now the offer
-  zero.classList.remove('batte'); void zero.offsetWidth; zero.classList.add('batte')
+  left = Infinity
+  R.classList.remove('ora'); R.classList.add('via')
+  if (P[k][2]) F[k].preload = 'auto'
+  bar.hidden = false
+  won.hidden = true
+  more.textContent = "作成中…"
+  const done = () => {
+    bar.hidden = true
+    reveal(k)
+    keep(n, k)
+    left = P[k][2] ? P[k][2] + .5 : 1.2
+    won.hidden = false
+    more.textContent = "まだ残り：無限に作れます"
+    won.parentElement.classList.remove('batte'); void won.offsetWidth; won.parentElement.classList.add('batte')
+    if (n == 2) mine.hidden = false   // the hand is warm: now the offer
+    busy = false
+  }
+  calm ? done() : setTimeout(done, 1300)
 }
 // Nothing runs by itself: after a while the next prompt is written and waits, and only the button makes the picture.
 setInterval(() => {
   if (stopped() || (left -= .1) > 0) return
   left = Infinity
-  write(P[(n + 1) % P.length][1], () => R.classList.add('ora'))
+  R.classList.remove('via')
+  write(P[(n + 1) % P.length][1], () => { if (!busy) R.classList.add('ora') })
 }, 100)
 function state() {
   const s = stopped()
@@ -560,7 +546,7 @@ document.addEventListener('visibilitychange', state)
 new IntersectionObserver(e => { out = !e[e.length - 1].isIntersecting; state() }, { threshold: .25 }).observe($('.su'))
 // the download button that stays at hand: not over the first screen, the last one or the legal line, which have their own say
 const own = new Set([$('.su')]), hand = $('.sempre'), here = new IntersectionObserver(e => { e.forEach(x => own[x.isIntersecting ? 'add' : 'delete'](x.target)); hand.classList.toggle('su-b', !own.size) }, { threshold: .3 })
-;['.su', '.dopo', '.zeri', '.av', '.foot2'].forEach(x => here.observe($(x)))
+;['.su', '.zeri', '.av', '.foot2'].forEach(x => here.observe($(x)))
 // which invitation works: the name of the button, nothing about the person
 document.addEventListener('click', e => { const a = e.target.closest('a[data-from]'); if (a && window.umami && umami.track) try { umami.track('home_cta', { from: a.dataset.from }) } catch {} })
 addEventListener('load', () => F.forEach((f, i) => { if (P[i][2]) f.preload = 'auto' }))
