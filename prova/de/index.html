@@ -100,7 +100,7 @@ a.dl:hover{background:var(--rosso);}
 /* The page above the old sections (owner, 2026-12-23): sand, flat, no shadows. Tokens shared with src/lib/site.css. */
 /* the colours of the mark: black, the neon red of the ring, the peach of the lights. The sand is only the studio she stands in. */
 /* one measure of air between the parts of the page */
-:root{--v:clamp(76px,9.5vw,160px);--sabbia:#1b1615;--chiaro:#070606;--ink:#f5eee6;--ink2:#f5eee6b8;--carta:#070606;--rosso:#ff2a1f;--pesca:#ffbe98;--lei:#debb97;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
+:root{--v:clamp(76px,9.5vw,160px);--sabbia:#1b1615;--chiaro:#070606;--ink:#f5eee6;--ink2:#f5eee6b8;--carta:#070606;--rosso:#ff2a1f;--pesca:#fff;--lei:#debb97;--m:clamp(18px,3.4vw,56px);--r:clamp(12px,1.1vw,18px);--h1:1}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 body{margin:0;padding:0;font:400 18px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--carta);-webkit-font-smoothing:antialiased}
 h1,.gal h2,.sv h2,.av h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
@@ -300,6 +300,24 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 @media(prefers-reduced-motion:reduce){.su *,.gal *{animation:none!important;transition:none!important}}
 .b{text-align:center;white-space:nowrap}
 .opens-badge,a.dl{box-shadow:none!important}
+
+/* 2026-12-24, Vincenzo on the first screen: "feeling: only fans", "vaporware". A girl cut out on a skin-coloured page reads as her page.
+   So: black as the rest, and she is a result inside a window of the app; right below, the app's real window. */
+.su{background:#070606}.su,.topbar{--ink:#f5eee6;--ink2:#f5eee6c4;--carta:#070606}.topbar .b:hover,.su .b:hover{background:#fff}
+.su .foto{-webkit-mask:none;mask:none;overflow:hidden;border-radius:18px;background:var(--lei);right:var(--m);top:clamp(78px,11.5vh,126px);bottom:clamp(24px,5vh,52px);width:min(40%,(100svh - 150px)*.66)}
+.su .foto>*{-webkit-mask:none;mask:none}
+.su .foto::after{content:"Anymatix";position:absolute;z-index:2;left:0;right:0;top:0;height:34px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;background:#1c1c20;color:#f5eee6;font-size:13px;font-weight:600;letter-spacing:0}
+.cr{color:#070606;right:calc(var(--m) + 22px);bottom:calc(clamp(24px,5vh,52px) + 20px)}
+.app{margin:var(--v) 0 0}.app img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #f5eee62e}.app figcaption{margin-top:14px;font-size:clamp(17px,1.5vw,22px);color:var(--ink2)}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
+.su .foto{position:relative;inset:auto;width:auto;margin:8px 0 0;border-radius:16px}
+.su .foto::after{height:28px;font-size:12px}
+.cr{left:32px;right:32px;bottom:calc(var(--pie) + var(--tasti) + 51px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+.su .foto{top:58px;bottom:14px;right:18px;width:clamp(230px,34%,340px)}
+.cr{right:34px;bottom:26px}
+}
 </style>
 </head>
 <body>
@@ -322,6 +340,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
       <div><dt>„Was ist das?“</dt><dd>Eine App für Fotos, Videos, Stimmen und Songs mit KI. Schreib, was du willst, und sie macht es auf deinem Computer, ohne Cloud.</dd></div>
       <div><dt>„Was kostet das?“</dt><dd>Nichts! Sie ist kostenlos. Wenn dein Computer es nicht schafft, mietest du eine Grafikkarte pro Minute.</dd></div>
     </dl>
+    <figure class="app"><img src="/screens/app-card-1440.webp" alt="" width="1440" height="818" loading="lazy" decoding="async"><figcaption>Das ist Anymatix: eine Karte, ihr Prompt, ihr Ergebnis.</figcaption></figure>
 </section>
 <section class="gal" id="videos">
   <h2>Was kann sie für mich tun?</h2>
