@@ -337,7 +337,7 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .boh{font-size:clamp(20px,1.9vw,32px);line-height:1.35;max-width:32em;margin:calc(-1*clamp(10px,1.6vw,30px)) 0 clamp(30px,4vw,60px)}
 /* ---- the first screen, version B (the owner, 2026-12-24: no cloud, your computer, no credits, big; "try me", not "play"; the invitation cannot be missed) ---- */
 html:not(.vb) :is(.sb,.prova,.tub),.vb :is(.sa,.tondo,.tu){display:none!important}
-.sb h1{font-size:clamp(40px,min(5vw,9.4svh),104px);line-height:.98}.sb h1 span,.sb h1 em{display:block}.sb h1 em{font-style:normal;color:var(--rosso);margin-top:.12em}
+.sb h1{font-size:calc(clamp(56px,min(7.6vw,15svh),160px)*var(--h1));line-height:.92}.sb .so{font-size:clamp(21px,1.9vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.25;color:#eef1f4;max-width:20em;text-wrap:balance}
 .sb .cos{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45em;margin-bottom:clamp(22px,2vw,36px);font-size:clamp(26px,2.3vw,44px)}.sb .cos span{font-size:.62em;font-weight:600;letter-spacing:-.02em;color:#c9ced4}
 .prova{display:flex;align-items:center;gap:.4em;align-self:end;margin-bottom:12%;padding:.62em 1.05em .62em .85em;border-radius:99px;background:#fff;color:#15181c;font-size:clamp(20px,1.55vw,30px);letter-spacing:-.02em;white-space:nowrap;transition:transform .12s,opacity .15s}
 .prova b{font-weight:700}.prova svg{width:1.35em;height:1.35em;flex:none}
@@ -346,15 +346,24 @@ html:not(.vb) :is(.sb,.prova,.tub),.vb :is(.sa,.tondo,.tu){display:none!importan
 .ri:not(.via) .prova{animation:ora 1.7s ease-in-out infinite}
 .tub{display:grid;place-items:center;min-height:clamp(58px,4.6vw,84px);background:#252a31;color:#eef1f4;text-decoration:none;font-size:clamp(20px,1.6vw,30px);font-weight:700;letter-spacing:-.025em;transition:background .25s}
 .fatto .tub{background:var(--rosso);color:#fff}.tub:hover{background:#b81834}.fatto .tub{animation:chiama .5s cubic-bezier(.2,.8,.2,1)}@keyframes chiama{40%{font-size:1.9em}}.tub:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sb h1{font-size:clamp(23px,min(8.2vw,4.7svh),46px);line-height:1.02;margin-bottom:7px}.sb .cos{margin:0;font-size:clamp(17px,min(5.2vw,3svh),26px)}.sb .cos span{font-size:.78em}.vb .az{min-height:52px}.tub{min-height:50px;font-size:19px}.prova{font-size:18px;margin-bottom:9%;padding:.6em .8em .6em .65em}}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.sb h1{font-size:calc(min(14.6vw,8.6svh)*var(--h1));line-height:.95;margin-bottom:7px}.sb .cos{margin:0;font-size:clamp(17px,min(5.2vw,3svh),26px)}.sb .cos span{font-size:.78em}.vb .az{min-height:52px}.tub{min-height:50px;font-size:19px}.prova{font-size:18px;margin-bottom:9%;padding:.6em .8em .6em .65em}}
 @media(max-width:800px) and (max-height:560px) and (orientation:portrait){.vb .az{min-height:32px}.tub{min-height:40px;font-size:16px}.prova{font-size:14px;margin-bottom:6%}}
-@media(max-height:500px) and (orientation:landscape){.sb h1{font-size:clamp(20px,3.3vw,32px);margin-bottom:8px}.sb .cos{font-size:20px;margin:0}.vb .az{min-height:34px}.tub{min-height:36px;font-size:16px}.prova{font-size:15px;margin-bottom:5%}}
+@media(max-height:500px) and (orientation:landscape){.sb h1{font-size:calc(clamp(30px,5.6vw,54px)*var(--h1));margin-bottom:8px}.di.sb>.so{display:block;font-size:15px;line-height:1.25;margin:0}.sb .cos{font-size:20px;margin:0}.vb .az{min-height:34px}.tub{min-height:36px;font-size:16px}.prova{font-size:15px;margin-bottom:5%}}
 html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
-@media(max-width:800px) and (min-height:600px) and (orientation:portrait){.di.sb>.so{display:block;margin:0 0 6px;font-size:15px;line-height:1.3;max-width:none}html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:14px}}
+@media(max-width:800px) and (min-height:600px) and (orientation:portrait){.di.sb>.so{display:block;margin:0 0 6px;font-size:17px;line-height:1.25;max-width:none}html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:14px}}
 @media(max-width:800px) and (max-height:560px) and (orientation:portrait){html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:9px}}
 @media(max-height:500px) and (orientation:landscape){html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.su *{animation:none!important;transition:none!important}}
 @media(max-width:400px){.b.scarica:not(.sempre){white-space:normal;max-width:100%;box-sizing:border-box;text-align:center}}
+/* version B: only her in the window, two arrows at her sides (the owner, 2026-12-24: the made ones got too thin) */
+.nav{display:none}.vb .fatte{display:none}
+.vb .win{width:100%;max-width:calc((min(100svh - 150px,880px) - 200px)*.571 + 190px);margin-inline:auto}.vb .pal{justify-content:center;align-items:center}
+.vb .nav:not([hidden]){display:grid;place-items:center;position:absolute;z-index:3;top:50%;width:52px;height:52px;margin-top:-26px;padding:0;border:0;border-radius:50%;background:#252a31;color:#fff;cursor:pointer;transition:background .15s,opacity .15s}.nav svg{width:26px;height:26px}.nav.ind{left:14px}.nav.ava{right:14px}
+.vb .nav:hover{background:#39404a}.vb .nav:disabled{opacity:.28;cursor:default;background:#252a31}.nav:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.vb .win{max-width:none}}
+@media(max-height:500px) and (orientation:landscape){.vb .win{max-width:none}.vb .nav:not([hidden]){width:44px;height:44px;margin-top:-22px}}
+.vb .conta{white-space:nowrap;overflow:hidden}
+@media(max-width:1100px){.vb .conta{font-size:15px}}@media(max-width:374px){.vb .conta{font-size:14px}.vb .conta i{display:none}}
 </style>
 </head>
 <body>
@@ -365,9 +374,8 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 <script>try{const q=new URLSearchParams(location.search).get('ab');if(/^[ab]$/.test(q))sessionStorage.ab=q;if(sessionStorage.ab=='b')document.documentElement.classList.add('vb')}catch{}</script>
 <main class="su">
   <div class="di sb">
-    <h1><span>AI를 내 컴퓨터에서.</span> <span>클라우드 없이.</span> <span>크레딧 없이.</span> <em>마음껏 틀려도 돼요.</em></h1>
-    <p class="so">Anymatix는 쓴 글로 사진, 영상, 노래를 만드는 앱이에요. Windows, Mac, Linux용.</p>
-    <p class="cos"><span>얼마예요?</span> 0원! 무료예요.</p>
+    <h1>마음껏 틀려도 돼요.</h1>
+    <p class="so">로컬 AI로 사진, 영상, 음악을 만드세요. 무료, 크레딧 없음.</p>
     <a class="b scarica" href="/prova/ko/download" data-from="hero">Anymatix 무료 다운로드</a>
   </div>
   <div class="di sa">
@@ -380,7 +388,7 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
     <a class="b scarica" href="/prova/ko/download" data-from="hero">Anymatix 무료 다운로드</a>
   </div>
   <div class="win">
-    <div class="pal"><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="만들기" hidden><i></i></div><button class="ri" type="button" aria-label="만들기"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span><span class="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>눌러 보세요</b></span></button></div><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="pal"><button class="nav ind" type="button" aria-label="이전" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="만들기" hidden><i></i></div><button class="ri" type="button" aria-label="만들기"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span><span class="prova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>눌러 보세요</b></span></button></div><button class="nav ava" type="button" aria-label="다음" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <p class="conta" aria-hidden="true"><i>내가 쓴 글:</i><span></span></p>
     <div class="az"><p class="esito" aria-live="polite"><b hidden>사용한 크레딧 0!</b><span>재생을 누르면 만드는 모습을 볼 수 있어요.</span></p><a class="b tu" href="/prova/ko/download" data-from="tries" hidden>직접 해보기, 무료</a></div>
     <a class="tub" href="/prova/ko/download" data-from="tries">직접 해보기, 무료</a>
@@ -529,11 +537,27 @@ function keep(at, k) {
   places[at % places.length].replaceChildren(m)
 }
 keep(0, 0)
+// version B keeps no places beside her: two arrows go back and forth among what has been made
+const ind = $('.nav.ind'), ava = $('.nav.ava')
+let at = 0
+function arrows() { if (!vb || !n) return; ind.hidden = ava.hidden = false; ind.disabled = busy || at <= Math.max(0, n - P.length + 1); ava.disabled = busy || at >= n }
+function go(d) {
+  if (busy) return
+  at += d
+  clearInterval(typing)
+  left = Infinity
+  txt.textContent = P[at % P.length][1]
+  R.classList.remove('via')
+  reveal(at % P.length)
+  arrows()
+}
+ind.onclick = () => go(-1); ava.onclick = () => go(1)
 // pressed: the bar runs, then the picture is there and the credits are still zero
 function again() {
   if (busy) return
   busy = true
   n++
+  arrows()
   const k = n % P.length
   clearInterval(typing)
   txt.textContent = P[k][1]
@@ -555,6 +579,8 @@ function again() {
     if (vb) $('.win').classList.add('fatto')
     else if (n == 2) mine.hidden = false   // the hand is warm: now the offer
     busy = false
+    at = n
+    arrows()
   }
   calm ? done() : setTimeout(done, 1300)
 }
