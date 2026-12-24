@@ -333,6 +333,16 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
 .su .foto>*{top:34px;height:calc(100% - 34px)}
 @media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){.su .foto>*{top:28px;height:142%}}
 @media(max-height:500px) and (orientation:landscape){.su .foto>*{top:34px;height:112%}}
+/* 2026-12-24, Vincenzo: no "Anymatix" caption on her picture; she looked cut at the top (her hair touches the picture's edge), so the
+   picture starts lower and fades into its own backdrop on every side; the button says Create, with a play mark that does not turn. */
+.su .foto::after{content:none}
+.ri:hover svg,.ri.giu svg{transform:none}
+.su .foto>*{top:7%;height:93%;-webkit-mask:linear-gradient(#0000,#000 9%);mask:linear-gradient(#0000,#000 9%)}
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
+.su .foto>*{top:7%;height:138%;-webkit-mask:linear-gradient(#0000,#000 6%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 6%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-composite:intersect}
+.so{font-size:clamp(14px,4.1vw,19px);line-height:1.2}
+}
+@media(max-height:500px) and (orientation:landscape){.su .foto>*{top:6%;height:110%;-webkit-mask:linear-gradient(#0000,#000 8%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 8%),linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-composite:intersect}}
 </style>
 </head>
 <body>
@@ -344,9 +354,9 @@ h1{font-size:calc(min(8.6vw,19svh)*var(--h1))}
   <div class="foto"></div>
   <div class="di">
     <h1>Mess up all you want.</h1>
-    <p class="so">Photos and videos with AI. Free, with no credits.</p>
+    <p class="so">Make photos, videos and music with local AI. Free, with no credits.</p>
     <p class="conta" aria-hidden="true"><i>Prompt:</i> <span></span></p>
-    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span>Do it again</span></button><a class="b tu" href="/prova/download" data-from="tries" hidden>Do it yourself, free</a></div>
+    <div class="az"><button class="ri" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg><span>Create</span></button><a class="b tu" href="/prova/download" data-from="tries" hidden>Do it yourself, free</a></div>
   </div>
   <div class="cr"><p><b class="pr">1</b><span>try</span></p><p class="ze"><b>0</b><span>credits used</span></p></div>
 </main>
