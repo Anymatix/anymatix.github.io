@@ -503,6 +503,17 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
 /* phones: Features and Blog on top; the download is right under the title (the owner, 2026-12-24) */
 @media(max-width:800px){.topbar .no{display:inline;padding:10px 0;font-size:16px}.topbar>.b{display:none}.topbar .brand{margin-inline-end:auto}.topbar .langsw{margin-inline-start:0}}
 @media(max-width:374px){.topbar{gap:12px}.topbar .no{font-size:14px}.topbar .brand{font-size:17px;gap:7px}}@media(max-width:340px){.topbar .brand{font-size:0}}
+/* phones: the red button stays under her and scrolls with the page, it never lies on her (the owner, 2026-12-24) */
+@media(max-width:800px){.vb .com{position:relative}}
+/* phones: no empty line above her before the first prompt */
+@media(max-width:800px){.vb .conta{transition:height .2s,padding .2s}.vb .conta:has(span:empty){height:0;padding-top:0}}
+/* the prompt is written over her, large and white, above the credits (the owner, 2026-12-24) */
+.vb .conta,.vb .conta:has(span:empty){position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;height:auto;margin:0;padding:72px 14px calc(clamp(13px,1.75svh,16px)*5.4 + 26px);border-radius:0 0 10px 10px;background:linear-gradient(#0f111400,#0f1114a6 62%,#0f1114c7);color:#fff;font-size:clamp(20px,min(1.75vw,3.1svh),28px);font-weight:700;line-height:1.12;letter-spacing:-.03em;text-align:center;white-space:normal;text-wrap:balance;text-shadow:0 1px 10px #0009;overflow:visible;pointer-events:none;transition:opacity .2s}
+.vb .conta:has(span:empty){opacity:0}
+.vb .pal{padding-top:14px}
+@media(max-width:800px){.vb .conta,.vb .conta:has(span:empty){font-size:clamp(23px,6.6vw,30px);padding:80px 18px 98px}.vb .pal{padding-top:12px}}
+@media(max-height:500px) and (orientation:landscape){.vb .conta,.vb .conta:has(span:empty){font-size:13px;padding:24px 6px 50px}}
+.vb .conta span::after{content:none}
 </style>
 </head>
 <body>
@@ -519,8 +530,7 @@ html:is([lang=de],[lang=fr],[lang=es]) .prova{font-size:clamp(15px,1.2vw,24px)}
     <a class="b scarica" href="/fr/download" data-from="hero">Télécharger Anymatix gratuitement</a>
   </div>
   <div class="win">
-    <div class="pal"><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="Créer" hidden><i></i></div><button class="ri" type="button" aria-label="Créer"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span></button></div><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <p class="conta" aria-hidden="true"><i>Vous écrivez :</i><span></span></p>
+    <div class="pal"><div class="vid"><div class="foto"></div><div class="barra" role="progressbar" aria-label="Créer" hidden><i></i></div><button class="ri" type="button" aria-label="Créer"><span class="tondo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span></button><p class="conta" aria-hidden="true"><span></span></p></div><div class="fatte" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="az"><p class="esito" aria-live="polite"><b hidden>Zéro crédit utilisé !</b><span>Appuyez sur play et regardez ce qu’elle crée.</span></p><a class="b tu" href="/fr/download" data-from="tries" hidden>Télécharger Anymatix</a></div>
     <div class="com"><span class="conto" hidden><span><b>0</b><i>crédit utilisé</i></span><span><b>∞</b><i>crédits restants</i></span></span><button class="nav ind" type="button" aria-label="Précédent" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="tub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.2l5.3 1.1a2.4 2.4 0 0 1 1.9 2.8l-.7 3.6A4 4 0 0 1 14.800 21h-2.300a4 4 0 0 1-3.100-1.500L5.600 14.900a1.500 1.500 0 0 1 2.200-2z"/></svg><b>Essayez-moi</b></button><button class="nav ava" type="button" aria-label="Suivant" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
