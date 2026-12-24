@@ -474,7 +474,8 @@ const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill
 const PLAY = 'M8 5v14l11-7z', PAU = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'
 
 // [still, prompt, seconds of the clip]: the clips are cut from the keyframes video of the same person
-const P = [['fermo', "緑のワンピースの女性"], ['ab1', "赤いミニスカートとシャツ"], ['fuoco', "手のひらに炎", 1], ['blu', "青いワンピース"], ['palloncino', "赤い風船", 1.3], ['colomba', "手に白い鳩", 1.4], ['ab4', "上品な黒のスーツ"], ['salto', "紙吹雪の中で大喜び", 1.5], ['giallo', "黄色いワンピース"], ['rosso', "ワンピースが赤に変わる", 2.05], ['ab2', "ジーンズと白いシャツ"], ['saluta', "手を振ってあいさつ", 1.45], ['ab3', "花柄のサマードレス"]]
+// the first tries are videos (confetti, balloon, dove): the owner, 2026-12-24
+const P = [['fermo', "緑のワンピースの女性"], ['salto', "紙吹雪の中で大喜び", 1.5], ['palloncino', "赤い風船", 1.3], ['colomba', "手に白い鳩", 1.4], ['ab1', "赤いミニスカートとシャツ"], ['fuoco', "手のひらに炎", 1], ['blu', "青いワンピース"], ['saluta', "手を振ってあいさつ", 1.45], ['ab4', "上品な黒のスーツ"], ['rosso', "ワンピースが赤に変わる", 2.05], ['giallo', "黄色いワンピース"], ['ab2', "ジーンズと白いシャツ"], ['ab3', "花柄のサマードレス"]]
 const H = '/prova/home/tries/', F = P.map(([s, t, d]) => {
   const e = document.createElement(d ? 'video' : 'img')
   if (d) { e.muted = true; e.playsInline = true; e.preload = 'none'; e.poster = `${H}${s}.webp`; e.src = `${H}${s}.mp4`; e.setAttribute('aria-label', t) }

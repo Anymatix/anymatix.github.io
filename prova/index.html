@@ -475,7 +475,8 @@ const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill
 const PLAY = 'M8 5v14l11-7z', PAU = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'
 
 // [still, prompt, seconds of the clip]: the clips are cut from the keyframes video of the same person
-const P = [['fermo', "A girl in a green dress"], ['ab1', "A red miniskirt and a shirt"], ['fuoco', "Fire in her hands", 1], ['blu', "The blue dress"], ['palloncino', "A red balloon", 1.3], ['colomba', "A dove on her hand", 1.4], ['ab4', "An elegant black suit"], ['salto', "Confetti, and she celebrates", 1.5], ['giallo', "The yellow dress"], ['rosso', "The dress turns red", 2.05], ['ab2', "Jeans and a white shirt"], ['saluta', "She waves hello", 1.45], ['ab3', "A summer dress with flowers"]]
+// the first tries are videos (confetti, balloon, dove): the owner, 2026-12-24
+const P = [['fermo', "A girl in a green dress"], ['salto', "Confetti, and she celebrates", 1.5], ['palloncino', "A red balloon", 1.3], ['colomba', "A dove on her hand", 1.4], ['ab1', "A red miniskirt and a shirt"], ['fuoco', "Fire in her hands", 1], ['blu', "The blue dress"], ['saluta', "She waves hello", 1.45], ['ab4', "An elegant black suit"], ['rosso', "The dress turns red", 2.05], ['giallo', "The yellow dress"], ['ab2', "Jeans and a white shirt"], ['ab3', "A summer dress with flowers"]]
 const H = '/prova/home/tries/', F = P.map(([s, t, d]) => {
   const e = document.createElement(d ? 'video' : 'img')
   if (d) { e.muted = true; e.playsInline = true; e.preload = 'none'; e.poster = `${H}${s}.webp`; e.src = `${H}${s}.mp4`; e.setAttribute('aria-label', t) }

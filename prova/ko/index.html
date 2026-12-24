@@ -474,7 +474,8 @@ const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill
 const PLAY = 'M8 5v14l11-7z', PAU = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'
 
 // [still, prompt, seconds of the clip]: the clips are cut from the keyframes video of the same person
-const P = [['fermo', "초록 원피스를 입은 여자"], ['ab1', "빨간 미니스커트와 셔츠"], ['fuoco', "손에서 불꽃", 1], ['blu', "파란 원피스"], ['palloncino', "빨간 풍선", 1.3], ['colomba', "손 위에 흰 비둘기", 1.4], ['ab4', "우아한 검은 정장"], ['salto', "색종이 속에서 환호", 1.5], ['giallo', "노란 원피스"], ['rosso', "원피스가 빨갛게 변해요", 2.05], ['ab2', "청바지와 흰 셔츠"], ['saluta', "손 흔들며 인사", 1.45], ['ab3', "꽃무늬 여름 원피스"]]
+// the first tries are videos (confetti, balloon, dove): the owner, 2026-12-24
+const P = [['fermo', "초록 원피스를 입은 여자"], ['salto', "색종이 속에서 환호", 1.5], ['palloncino', "빨간 풍선", 1.3], ['colomba', "손 위에 흰 비둘기", 1.4], ['ab1', "빨간 미니스커트와 셔츠"], ['fuoco', "손에서 불꽃", 1], ['blu', "파란 원피스"], ['saluta', "손 흔들며 인사", 1.45], ['ab4', "우아한 검은 정장"], ['rosso', "원피스가 빨갛게 변해요", 2.05], ['giallo', "노란 원피스"], ['ab2', "청바지와 흰 셔츠"], ['ab3', "꽃무늬 여름 원피스"]]
 const H = '/prova/home/tries/', F = P.map(([s, t, d]) => {
   const e = document.createElement(d ? 'video' : 'img')
   if (d) { e.muted = true; e.playsInline = true; e.preload = 'none'; e.poster = `${H}${s}.webp`; e.src = `${H}${s}.mp4`; e.setAttribute('aria-label', t) }
